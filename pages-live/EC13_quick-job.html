@@ -1,150 +1,2432 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE HTML>
+<html>
 <head><base href="https://e-contract.com.au/">
-  <meta charset="utf8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <script nonce="CvxnuFPSRNQP+ulDjKdpMg==">
-      (function(){
-          setTimeout(function(){
-              window.location.reload();
-          }, 5000);
-      }())
-  </script>
-  <link rel="icon" href="data:,">
-  <title>One moment, please...</title>
-  <style nonce="CvxnuFPSRNQP+ulDjKdpMg==">
-.spinner {
-    -webkit-animation: spin 1s ease-out;
-    animation: spin 1s ease-out;
-}
-@keyframes spin {
-    0% {
-        -webkit-transform: rotate(0deg);
-        -moz-transform: rotate(0deg);
-        -ms-transform: rotate(0deg);
-        -o-transform: rotate(0deg);
-        transform: rotate(0deg);
-    }
-    100% {
-        -webkit-transform: rotate(360deg);
-        -moz-transform: rotate(360deg);
-        -ms-transform: rotate(360deg);
-        -o-transform: rotate(360deg);
-        transform: rotate(360deg);
-    }
-}
-#outer-container {
-    text-align: center;
-}
-#container {
-        display: inline-block;
-        height: 100px;
-    }
-#text {
-    float: left;
-    height: 100px;
-    line-height: 100px;
-    font-size: 3rem;
-    font-family: "Montserrat", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
-    padding: 0 .4em 0 .2em;
-    letter-spacing: 0.06em;
-    color: rgba(38, 122, 72, 0.86);
-}
-@media (min-height: 180px) {
-    #outer-container {
-        margin-top: 0;
-    }
-}
-@media (min-height: 360px) {
-    #outer-container {
-        margin-top: 5%;
-    }
-}
-@media (min-height: 540px) {
-    #outer-container {
-        margin-top: 10%;
-    }
-}
-@media (min-height: 720px) {
-    #outer-container {
-        margin-top: 20%;
-    }
-}
-@media (min-width: 1450px) {
-    .throbber {
-        width: 90px;
-        height: 90px;
-        float: left;
-        padding: 5px 0 5px 5px;
-        opacity: 0.86;
-    }
-    #container {
-        display: inline-block;
-        border: 3px solid rgb(38, 122, 72, 0.86);
-        border-radius: 51px;
-        height: 100px;
-    }
-}
+<title>e-contract - Create a Job</title>
+<!-- Manifest is served per-host so staging/beta/live install as separately
+     labelled apps instead of three identical "e-contract" icons. -->
+<link rel="manifest" href="/pwa/manifest">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!-- iOS takes the home-screen name from THIS meta, not the manifest. -->
+<meta name="apple-mobile-web-app-title" content="e-contract">
+<link rel="apple-touch-icon" href="/application/images/logo_icon.png">
 
-  </style>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta property="og:image" content="https://e-contract.com.au/application/images/logo.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="479" />
+<meta property="og:image:height" content="100" />
+<meta content="e-contract" property="og:title" />
+<meta property="og:description" content="" />
+
+<!--link href='http://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' type='text/css'-->
+
+<link href="https://e-contract.com.au/favicon.ico" rel="icon" type="image/x-icon" />
+<link href="https://e-contract.com.au/application/css/front_css/style.css?v=1793371492" rel="stylesheet" type="text/css" /><script type="text/javascript" src="https://e-contract.com.au/application/js/front_js/jquery.min.1.11.0.js" charset="utf-8"></script>
+<!--script src="http://code.jquery.com/jquery-1.11.0.min.js?id=1795989810"></script-->
+
+<script>
+$( document ).ready(function() {
+	 $("input:radio:checked").data("chk",true);
+    $("input:radio").click(function(){
+        $("input[name='"+$(this).attr("name")+"']:radio").not(this).removeData("chk");
+        $(this).data("chk",!$(this).data("chk"));
+        $(this).prop("checked",$(this).data("chk"));
+    });
+$( ".menuitem" ).click(function() {
+	var id=this.id;
+  $( "#"+id+"_mydiv" ).toggle('slow');
+});
+});
+</script>
+<script type="text/javascript" src="https://e-contract.com.au/application/js/front_js/function.js?v=1792669105" charset="utf-8"></script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "unizw151vx");
+</script>
+<script>
+$(function(){
+
+    $('.mobile-menu-btn').on('click', function(){
+        $('body').addClass('mobile-menu-open');
+    });
+
+    $('.mobile-menu-overlay').on('click', function(){
+        $('body').removeClass('mobile-menu-open');
+    });
+
+});
+</script>
+
+<script defer src="https://e-contract.com.au/application/js/front_js/push-messaging.js?v=1792669105"></script>
+<script defer src="/pwa-android.js?v=1793371492"></script>
+<script defer src="/pwa-ios.js?v=1792669105"></script>
+<script>
+/* CSRF: auto-attach token to AJAX POSTs AND form POSTs (security P1; inert until csrf_protection=TRUE) */
+(function(){ if(typeof jQuery==='undefined'){return;} var name='ci_csrf_token';
+  function tok(){ var m=document.cookie.match(/(?:^|; )ci_csrf_token=([^;]+)/); return m?decodeURIComponent(m[1]):'f08569aa44a579b2aceb00d1f5704a01'; }
+  jQuery.ajaxSetup({ beforeSend:function(xhr,s){ if((s.type||s.method||'').toUpperCase()==='POST'){ var v=tok();
+    if(typeof s.data==='string'){ s.data+=(s.data?'&':'')+name+'='+encodeURIComponent(v); }
+    else if(window.FormData && s.data instanceof FormData){ s.data.append(name,v); }
+    else if(s.data&&typeof s.data==='object'){ s.data[name]=v; } } } });
+  function addTok(f){ var $f=jQuery(f); if(($f.attr('method')||'').toLowerCase()!=='post'){return;}
+    var $i=$f.find('input[name="'+name+'"]'); if($i.length){ $i.val(tok()); }
+    else { jQuery('<input>',{type:'hidden',name:name,value:tok()}).appendTo($f); } }
+  jQuery(function($){ $('form').each(function(){ addTok(this); }); });
+  jQuery(document).on('submit','form',function(){ addTok(this); });
+  /* helper to POST a state-changing action with the CSRF token (replaces GET links) */
+  window.ec_post=function(url,data){ var $f=jQuery('<form>',{method:'POST',action:url});
+    jQuery.each(data||{},function(k,v){ $f.append(jQuery('<input>',{type:'hidden',name:k,value:String(v)})); });
+    $f.append(jQuery('<input>',{type:'hidden',name:name,value:tok()}));
+    jQuery('body').append($f); $f[0].submit(); };
+})();
+</script>
 </head>
-<body>
-  <div id="outer-container">
-    <div id="container">
-<div class="throbber">
-    <svg class="spinner" width="90px" height="90px" viewBox="0 0 47 47"
-         version="1.1"
-         xmlns="http://www.w3.org/2000/svg"
-         xmlns:xlink="http://www.w3.org/1999/xlink">
-        <title>Loader</title>
-        <defs>
-            <polygon id="path-1"
-                     points="0 0.375484146 0 15.7255695 15.7013244 15.7255695 15.7013244 0.375484146 0 0.375484146"></polygon>
-        </defs>
-        <g id="Page-1" stroke="none" stroke-width="1" fill="none"
-           fill-rule="evenodd">
-            <g id="Logo" transform="translate(-5.000000, -2.000000)">
-                <g id="Group-2" transform="translate(5.000000, 2.000000)">
-                    <path d="M22.6150244,4.52988293 C23.1538049,3.06256585 23.6031707,1.59582195 24.231939,0.158882927 C25.1902805,2.22459024 25.8190488,4.43989512 26.7768171,6.47579756 C29.1417195,7.40376098 31.7164024,7.7929439 34.1116829,8.69110244 C28.9623171,11.2663585 23.7229634,13.7510537 18.4836098,16.176139 C19.7709512,12.2545049 21.2382683,8.4217122 22.6150244,4.52988293 L22.6150244,4.52988293 Z"
-                          id="Fill-1" fill="#467C45"></path>
-                    <path d="M13.7718598,8.94461585 C16.1424939,7.68077439 18.4500793,6.28968902 20.8207134,5.02527439 C18.9240915,10.8412378 16.7747012,16.5614817 14.8465549,22.3774451 C12.7292622,18.3950549 10.895689,14.2544695 8.9044939,10.2090305 C8.27228659,8.85004268 7.5455061,7.55353049 7.00844512,6.16359146 C9.31545732,6.95342073 11.4648476,8.24935976 13.7718598,8.94461585"
-                          id="Fill-3" fill="#467C45"></path>
-                    <path d="M24.2134256,15.0745049 C29.4602305,12.4969561 34.7379866,9.91940732 40.0157427,7.4031878 C39.1565598,9.61276098 38.1747183,11.7300537 37.2232549,13.9086756 C38.4504134,16.2099561 39.9544134,18.388578 41.0898646,20.7511878 C35.4435598,18.9405415 29.8287793,17.0381878 24.2134256,15.0745049"
-                          id="Fill-5" fill="#467C45"></path>
-                    <g id="Group-9"
-                       transform="translate(0.000000, 11.919659)">
-                        <mask id="mask-2" fill="white">
-                            <use xlink:href="#path-1"></use>
-                        </mask>
-                        <g id="Clip-8"></g>
-                        <path d="M8.34869024,0.375484146 C9.93064146,3.33419146 11.2781659,6.43963049 12.7426171,9.45622805 C13.7387878,11.5362646 14.793422,13.5876427 15.7013244,15.7255695 C10.4579585,13.9091915 5.21401951,12.03435 -0.000114634146,10.0718134 C2.05069024,9.1341061 4.21842195,8.4898622 6.29845854,7.61119146 C6.97193415,5.17980122 7.67521463,2.77706951 8.34869024,0.375484146"
-                              id="Fill-7" fill="#467C45"
-                              mask="url(#mask-2)"></path>
-                    </g>
-                    <path d="M29.1793195,18.0496049 C33.5600634,19.4670561 37.9081366,21.0776659 42.2888805,22.5593122 C43.6742341,23.0745927 45.1558805,23.4609098 46.5085634,24.1372512 C44.2216122,25.039422 41.9025634,25.9100683 39.6477098,26.8110927 C38.8103073,29.4195927 38.2302585,32.1261049 37.3607585,34.7346049 C35.5890878,31.4497634 34.0432463,28.0353854 32.3684415,24.6852024 C31.3052098,22.4945439 30.1456854,20.3044585 29.1793195,18.0496049"
-                          id="Fill-10" fill="#467C45"></path>
-                    <path d="M28.9972232,29.3489207 C29.5789915,27.69475 30.0684793,26.0113476 30.7419549,24.3887012 C31.538089,25.7660305 32.1811866,27.2356402 32.9154183,28.6444939 C34.7220524,32.4709817 36.68115,36.205189 38.4568329,40.0316768 C36.2827963,39.1449817 34.1402841,38.1654329 31.9364427,37.2460671 C29.6403207,38.4709329 27.4662841,39.9405427 25.1094061,41.1035061 C26.3033207,37.1549329 27.7419793,33.2671159 28.9972232,29.3489207"
-                          id="Fill-12" fill="#467C45"></path>
-                    <path d="M4.97133902,25.64555 C9.93385122,27.1873793 14.7737049,29.036428 19.6748878,30.6705378 C20.4148512,30.9170012 21.1542415,31.1944159 21.8328756,31.5337329 C16.5304732,33.9685622 11.3214976,36.6498549 5.95776585,38.99355 C6.82096098,36.8355622 7.89966829,34.7698549 8.7319122,32.581489 C7.68358293,30.1764646 6.11194878,28.01905 4.97133902,25.64555"
-                          id="Fill-14" fill="#467C45"></path>
-                    <path d="M15.4549183,35.8770488 C19.4671134,33.9317073 23.4483573,31.8952317 27.4915037,30.0433171 C26.4110768,33.6542927 25.0222841,37.203939 23.8186256,40.8143415 C23.1090402,42.7275854 22.5530646,44.7033049 21.7511988,46.5855976 C20.7630524,44.4866463 20.0534671,42.2650366 19.1277963,40.1351341 C16.6276256,39.2094634 14.0042232,38.684439 11.4736744,37.9748537 C12.6773329,37.0801341 14.1584061,36.586061 15.4549183,35.8770488"
-                          id="Fill-16" fill="#467C45"></path>
-                </g>
-            </g>
-        </g>
-    </svg>
+
+<body class="ecp-myaccount-create_quick_job">
+    <!-- EMAIL VERIFICATION BANNER removed: the verify reminder now lives in the login + signup pop-ups. -->
+
+
+<div class="header">
+  <div class="header_top">
+    <div class="wrap">
+            <a href="javascript:void(0);" class="ec-back aanimate" aria-label="Go back"
+         onclick="if(window.history.length&gt;1){window.history.back();}else{location.href='https://e-contract.com.au/';}return false;">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg><span>Back</span>
+      </a>
+      <style>
+      .header .ec-back{float:left;display:inline-flex;align-items:center;gap:3px;margin:13px 10px 0 0;
+        padding:4px 8px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:7px;
+        font-size:12px;font-weight:600;line-height:1;color:#374151;text-decoration:none;white-space:nowrap;}
+      .header .ec-back:hover{background:#e9ebee;}
+      .header .ec-back svg{width:15px;height:15px;fill:#374151;display:block;}
+      @media (max-width:759px){
+        .header .header_top .wrap{display:flex;align-items:center;}
+        .header .ec-back{float:none;margin:0 7px 0 0;padding:4px 7px;font-size:11px;flex:0 0 auto;}
+        .header .ec-back svg{width:14px;height:14px;}
+      }
+      </style>
+            <div class="logo aanimate"> <a href="https://e-contract.com.au/"><img src="https://e-contract.com.au/application/images/logo.png" /></a> </div>
+            <div class="header-phone aanimate">
+                <h2><a href="https://e-contract.com.au/user/login">Login</a> | <a href="https://e-contract.com.au/signup?open=signup">Sign Up</a></h2>
+              </div>
+      <style>
+      .header-phone .acct-bell{position:relative;display:inline-block;vertical-align:middle;margin-right:12px;color:#333;line-height:0;}
+      .header-phone .acct-bell:hover{color:#000;}
+      .header-phone .acct-bell-badge{position:absolute;top:-7px;right:-8px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff4136;color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center;}
+      .top-nav li a{position:relative;}
+      .top-nav .ec-topnav-badge{position:absolute;top:-7px;right:-8px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff4136;color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center;}
+      .header-phone .acct-menu{position:relative;display:inline-block;vertical-align:middle;}
+      .header-phone .acct-toggle{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:8px 14px;font-family:inherit;font-size:14px;font-weight:500;color:#333;line-height:1;cursor:pointer;}
+      .header-phone .acct-caret{display:inline-block;color:#8a8f98;font-size:11px;margin-left:5px;transition:transform .2s ease;}
+      .header-phone .acct-menu.open .acct-caret{transform:rotate(180deg);}
+      .header-phone .acct-dropdown{position:absolute;top:calc(100% + 8px);right:0;min-width:190px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);list-style:none;margin:0;padding:6px 0;display:none;z-index:1200;text-align:left;}
+      .header-phone .acct-menu.open .acct-dropdown{display:block;}
+      .header-phone .acct-dropdown li{margin:0;}
+      .header-phone .acct-dropdown a{display:block;padding:11px 18px;font-size:14px;font-weight:500;color:#333;text-decoration:none;white-space:nowrap;}
+      .header-phone .acct-dropdown a:hover{background:#f6f6f7;}
+      /* Account dropdown Gov Forms — expands in place to the gov links (Rob 2026-10-24). */
+      .header-phone .acct-dropdown .acct-grp-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 18px;background:none;border:0;font-family:inherit;font-size:14px;font-weight:500;color:#333;text-align:left;white-space:nowrap;cursor:pointer;}
+      .header-phone .acct-dropdown .acct-grp-toggle:hover{background:#f6f6f7;}
+      .header-phone .acct-dropdown .acct-caret-g{color:#8a8f98;font-size:12px;margin-left:10px;transition:transform .2s ease;}
+      .header-phone .acct-dropdown .acct-grp.open .acct-caret-g{transform:rotate(90deg);}
+      .header-phone .acct-dropdown .acct-sub{list-style:none;margin:0;padding:0 0 4px;display:none;}
+      .header-phone .acct-dropdown .acct-grp.open .acct-sub{display:block;}
+      .header-phone .acct-dropdown .acct-sub a{display:block;padding:8px 18px 8px 30px;font-size:13px;font-weight:500;color:#555;white-space:normal;}
+      /* Desktop top-nav dropdowns — My Jobs / Notifications (mirror the phone drawers). */
+      .top-nav li.tn-has-dd{position:relative;}
+      .top-nav li.tn-has-dd .tn-caret{font-size:10px;color:#9aa0a6;margin-left:3px;}
+      /* position:fixed so the dropdown escapes .header_bottom's overflow:hidden clearfix; JS sets top/left from the toggle. */
+      .top-nav li.tn-has-dd .tn-dropdown{position:fixed;min-width:176px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.14);list-style:none;margin:0;padding:6px;display:none;z-index:1200;text-align:left;}
+      .top-nav li.tn-has-dd.tn-open .tn-dropdown{display:block;}
+      .top-nav li.tn-has-dd .tn-dropdown li{display:block;float:none;margin:0;width:auto;}
+      .top-nav li.tn-has-dd .tn-dropdown a{display:block;margin:0;padding:9px 14px;border-radius:7px;font-size:14px;font-weight:500;line-height:1.2;color:#222;white-space:nowrap;}
+      .top-nav li.tn-has-dd .tn-dropdown a:hover{background:#f6f6f7;}
+      </style>
+      <script>
+      (function(){
+        var t = document.querySelector('.header-phone .acct-toggle');
+        if(!t){return;}
+        var m = t.parentNode;
+        t.addEventListener('click', function(e){ e.stopPropagation(); var op = m.className.indexOf('open')===-1; m.className = op?'acct-menu open':'acct-menu'; t.setAttribute('aria-expanded', op?'true':'false'); if(op){ var tn=document.querySelectorAll('.top-nav li.tn-has-dd.tn-open'); for(var j=0;j<tn.length;j++){ tn[j].className = tn[j].className.replace(/\s*tn-open/g,''); } } });
+        document.addEventListener('click', function(){ if(m.className.indexOf('open')!==-1){ m.className='acct-menu'; t.setAttribute('aria-expanded','false'); } });
+        // Gov Forms expand inside the account dropdown (does not close the account menu).
+        var gt = document.querySelector('.header-phone .acct-dropdown .acct-grp-toggle');
+        if(gt){ gt.addEventListener('click', function(e){ e.stopPropagation(); var g=this.parentNode; var op=g.className.indexOf('open')===-1; g.className = op?'acct-grp open':'acct-grp'; this.setAttribute('aria-expanded', op?'true':'false'); }); }
+      })();
+      </script>
+      <div class="clear"> </div>
+    </div>
+  </div>
+  <div class="header_bottom phone-slogan">
+    <div class="wrap">
+      <div class="top-nav aanimate">
+        <ul>
+                    <li class=""><a href="https://e-contract.com.au/">Home</a></li>
+                    
+          <!--li ><a href="https://e-contract.com.au/contact">Contact</a></li-->
+          
+        </ul>
+      </div>
+      <script>
+      /* Desktop top-nav dropdowns (My Jobs / Notifications): the caret/link opens the
+         dropdown in place; one open at a time; outside click closes. */
+      (function(){
+        var toggles = document.querySelectorAll('.top-nav li.tn-has-dd .tn-dd-toggle');
+        if(!toggles.length){ return; }
+        function closeAll(){ var o = document.querySelectorAll('.top-nav li.tn-has-dd.tn-open'); for(var k=0;k<o.length;k++){ o[k].className = o[k].className.replace(/\s*tn-open/g,''); } }
+        for(var i=0;i<toggles.length;i++){
+          toggles[i].addEventListener('click', function(e){
+            e.preventDefault(); e.stopPropagation();
+            var li = this.parentNode; var willOpen = li.className.indexOf('tn-open') === -1;
+            closeAll();
+            var am = document.querySelector('.header-phone .acct-menu.open'); if(am){ am.className = 'acct-menu'; }
+            if(willOpen){
+              li.className += ' tn-open';
+              var dd = li.querySelector('.tn-dropdown'); var r = this.getBoundingClientRect();
+              dd.style.left = Math.round(r.left) + 'px'; dd.style.top = Math.round(r.bottom + 6) + 'px';
+            }
+          });
+        }
+        document.addEventListener('click', closeAll);
+        window.addEventListener('scroll', closeAll, true);
+      })();
+      </script>
+
+     <!-- MOBILE MENU BUTTON -->
+<div class="mobile-menu-btn">
+    <span></span>
+    <span></span>
+    <span></span>
 </div>
-      <div id="text">
-        Please wait while your request is being verified...
+
+<!-- MOBILE MENU OVERLAY -->
+<div class="mobile-menu-overlay"></div>
+
+<!-- MOBILE MENU DRAWER -->
+<div class="mobile-menu-drawer">
+    <ul>
+                    <li><a href="https://e-contract.com.au/">Home</a></li>
+                    <li><a href="https://e-contract.com.au/tips-hints">Site Info</a></li>
+        
+                    <li class="divider"></li>
+            <li><a href="https://e-contract.com.au/user/login?open=login">Login</a></li>
+            <li><a href="https://e-contract.com.au/signup?open=signup">Sign Up</a></li>
+            </ul>
+</div>
+
+<style>
+.mobile-menu-drawer .mm-group-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;padding:0;margin:0;font-family:inherit;font-size:16px;font-weight:600;color:#333;text-align:left;cursor:pointer;}
+.mobile-menu-drawer .mm-caret{color:#999;font-size:18px;line-height:1;transition:transform .2s ease;}
+.mobile-menu-drawer .mm-group.open .mm-caret{transform:rotate(90deg);}
+.mobile-menu-drawer .mm-sub{list-style:none;margin:12px 0 0;padding:0;display:none;}
+.mobile-menu-drawer .mm-group.open .mm-sub{display:block;}
+.mobile-menu-drawer .mm-sub li{margin:0 0 22px;padding-left:16px;}
+.mobile-menu-drawer .mm-sub{margin-top:16px;}
+.mobile-menu-drawer .mm-sub a{font-weight:600;font-size:15px;}
+.mobile-menu-drawer .mm-notif-badge{display:inline-block;min-width:18px;height:18px;padding:0 5px;margin-left:8px;border-radius:9px;background:#ff4136;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;vertical-align:middle;}
+</style>
+<script>
+(function(){
+  var tg = document.querySelectorAll('.mobile-menu-drawer .mm-group-toggle');
+  for (var i = 0; i < tg.length; i++) {
+    tg[i].addEventListener('click', function(){
+      var g = this.parentNode, open = g.className.indexOf('open') === -1;
+      g.className = open ? 'mm-group open' : 'mm-group';
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+})();
+</script>
+
+      
+      <!--div class="header-search">
+
+
+
+
+
+
+
+							<form action="https://e-contract.com.au/search/find_me_work" method="get"><input type="text" value="" placeholder="Search" name="s" /><input type="hidden" name="search" value="work" /></form>
+
+
+
+
+
+
+
+						</div--> 
+      
+    </div>
+  </div>
+</div>
+
+<!---End-header---> 
+
+<!---start-content---->
+
+<div class="content">
+<div class="signnup-pop ec-hidden"><span id="errorVal">
+    </span> <a href="javascript:void(0);" class="pop-close"><img src="https://e-contract.com.au/application/images/cross.png" alt="" /></a> </div>
+<div id="invitef" class="my_availability">
+  <form onSubmit="return check_friend();" class="contact-form" method="post" action="#">
+    <table>
+      <tbody>
+        <tr>
+          <td>&nbsp;</td>
+          <td align="right"><a class="ec-popup-close" href="javascript:void(0);" onClick="$('.my_availability').hide();">X</a></td>
+        </tr>
+        <tr></tr>
+        <tr>
+          <td class="text-bold">Invite friend to join your network</td>
+        </tr>
+        <tr>
+          <td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td>Email Friend&nbsp;&nbsp;
+            <input placeholder="Enter friends e-mail" type="text" value="" id="to" name="to"></td>
+        </tr>
+        <tr>
+          <td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td>Friends Name&nbsp;&nbsp;
+            <input placeholder="Enter friends name" type="text" value="" id="toname" name="toname"></td>
+        </tr>
+        <tr>
+          <td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td>Message&nbsp;&nbsp;
+            <textarea placeholder="Enter message here" name="message" id="message" cols="29"></textarea></td>
+        </tr>
+        <tr>
+          <td>&nbsp;</td>
+          <td align="right">&nbsp;</td>
+        </tr>
+        <tr> </tr>
+        <tr>
+          <td><input type="hidden" name="url" class="url" />
+            <input type="submit" value="Send" class="mybutton" name="submit"></td>
+        </tr>
+      </tbody>
+    </table>
+  </form>
+</div>
+
+
+
+
+<div id="fsearch" class="my_availability">
+  <form onsubmit="return check_avail();" method="post" action="https://e-contract.com.au/search/find_me_worker?search=worker">
+    <table>
+      <tbody>
+        <tr>
+          <td>&nbsp;</td>
+          <td align="right"><a class="ec-popup-close ec-popup-close-borderless" href="javascript:void(0);" onclick="$('.my_availability').hide();">X</a></td>
+        </tr>
+        <tr></tr>
+        <tr>
+          <td class="text-bold">Locate contacts on <span class="bcolor">e-</span>contract</td>
+        </tr>
+        <tr>
+          <td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td>
+            <input placeholder="Enter email" type="text" name="email" ></td>
+        </tr>
+        <tr>
+          <td>&nbsp;</td>
+          <td align="right">&nbsp;</td>
+        </tr>
+        <tr> </tr>
+        <tr>
+          <td><input type="submit" value="Find" class="mybutton" name="Find"></td>
+        </tr>
+      </tbody>
+    </table>
+  </form>
+</div>
+<div class="wrap create_job form-page">
+  <div class="content_top">
+    <div class="grid1">
+<style>
+/* choose-first action gate — shared across Hire/Find flow pages. Reuses brand colours,
+   aligned to page content width, responsive (wide = 3 across / mobile = stacked). */
+.cfg-gate,.cfg-gate *{box-sizing:border-box;}
+.cfg-gate{margin:4px 0 20px;font-family:'Roboto',sans-serif;max-width:100%;}
+.cfg-gate-title{font-size:21px;font-weight:700;color:#111;text-align:left;margin:0 0 3px;line-height:1.2;}
+.cfg-gate-sub{font-size:13.5px;color:#6b7280;text-align:left;margin:0 0 15px;}
+.cfg-cards{display:flex;flex-direction:column;gap:13px;}
+.cfg-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,.07);padding:18px 16px;cursor:pointer;text-decoration:none;font-family:inherit;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;}
+.cfg-card:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(0,0,0,.12);border-color:#ff4136;text-decoration:none;}
+.cfg-card.cfg-active{border-color:#ff4136;background:#fff5f3;}
+.cfg-tx{flex:1;min-width:0;}
+.cfg-tt{display:block;font-size:16px;font-weight:700;color:#111;margin:0 0 2px;}
+.cfg-ss{display:block;font-size:12.5px;color:#6b7280;line-height:1.4;}
+.cfg-arr{color:#c9c9c9;font-size:22px;flex-shrink:0;line-height:1;}
+.cfg-card:hover .cfg-arr{color:#ff4136;}
+@media (min-width:880px){
+  .cfg-cards{flex-direction:row;align-items:stretch;gap:14px;}
+  .cfg-card{flex:1 1 0;min-width:0;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:10px;padding:22px 18px;}
+  .cfg-card .cfg-tx{flex:0 0 auto;width:100%;}
+  .cfg-card .cfg-tt{font-size:17px;}
+  .cfg-card .cfg-ss{font-size:13px;}
+  .cfg-card .cfg-arr{display:none;}
+}
+@media (max-width:600px){
+  .cfg-gate{margin:4px 0 16px;}
+  .cfg-card{padding:14px;gap:12px;}
+}
+</style>
+<div class="cfg-gate">
+  <h1 class="cfg-gate-title">Hire Sub-Contractors</h1>
+  <p class="cfg-gate-sub">What would you like to do?</p>
+  <div class="cfg-cards">
+        <a href="https://e-contract.com.au/search/find_me_worker#cfg-browse" class="cfg-card">
+          <span class="cfg-tx"><span class="cfg-tt">Search</span><span class="cfg-ss">Find + Hire Sub-Contractors</span></span>
+      <span class="cfg-arr">&rsaquo;</span>
+    </a>
+    <a href="https://e-contract.com.au/myaccount/create_job#cfg-jobform" class="cfg-card">
+      <span class="cfg-tx"><span class="cfg-tt">Create a Job</span><span class="cfg-ss">Post a job and let Sub-Contractors find you</span></span>
+      <span class="cfg-arr">&rsaquo;</span>
+    </a>
+      </div>
+    <script>
+  /* arriving on a create page via the gate: scroll down to that page's form.
+     Fire after full load (mobile-safe: layout settled, no early-scroll snap-back). */
+  (function(){
+    if(window.location.hash!=='#cfg-jobform'){return;}
+    function go(){var el=document.getElementById('cfg-jobform');if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}}
+    if(document.readyState==='complete'){setTimeout(go,150);}
+    else{window.addEventListener('load',function(){setTimeout(go,150);});}
+  })();
+  </script>
+</div>
+<div id="cfg-jobform"></div>
+<style>
+.rate-field{display:flex;align-items:center;gap:6px;}
+.rate-field input.rate{flex:0 0 130px;width:130px;text-align:right;}
+.rate-field .rate-currency,.rate-field .rate-suffix{color:#666;}
+</style>
+      <div class="grides">
+                <h1 class="page-title">URGENT - JOB POST <span class="page-title-variant">&mdash; find a sub-contractor</span></h1>
+        <h4 class="mb10 text-bold">This job will be emailed to Sub-Contractors who match the 'Region' + 'Job Title'. Start date within 5 days.</h4>
+                <div class="contact-form">
+          <div class="signnup-pop" style="display:none;"><span id="errorVal">
+                        </span> <a href="javascript:void(0);" class="pop-close"><img src="../application/images/cross.png" alt="" /></a> </div>
+          <form action="https://e-contract.com.au/myaccount/insert_update_quick_job" method="post" enctype="multipart/form-data" onsubmit="return checkForm();">
+            <input type="hidden" name="job_for" value="for_contractor" />
+            <input type="hidden" name="labour_type" value="0" />
+            <div class="full_grid">
+              <div id="error_creat_job" class="form-error-banner"></div>
+
+<div class="form-section">
+  <div class="form-section-title">Job Details</div>
+  <div class="form-grid">
+    <div class="form-field full-width">
+      <label class="field-label">Job Title</label>
+      <input type="text" placeholder="Enter job title" name="title" id="title" />
+    </div>
+  </div>
+  <div class="form-grid" style="margin-top:16px;">
+    <div class="form-field">
+      <label class="field-label">State</label>
+      <select id="state_id" name="state_id">
+        <option value="0">Any State</option>
+        <option value="2">Australian Capital Territory</option><option value="3">New South Wales</option><option value="4">Northern Territory</option><option value="5">Other Territories</option><option value="7">Queensland</option><option value="8">South Australia</option><option value="9">Tasmania</option><option value="10">Victoria</option><option value="11">Western Australia</option>      </select>
+    </div>
+    <div class="form-field location-search-field" style="position:relative;">
+      <label class="field-label">Location</label>
+      <input type="text" id="location_search" placeholder="Type region or suburb..." autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <input type="hidden" name="region_id" id="region_id">
+      <input type="hidden" name="suburb_id" id="suburb_id">
+      <input type="hidden" name="selected_type" id="selected_type">
+      <ul id="location_list" style="border:1px solid #ccc; display:none; max-height:200px; overflow:auto;position: absolute;top:68px;left:0;right:0;background: #FFF;z-index: 10;"></ul>
+    </div>
+  </div>
+  <div class="form-grid" style="margin-top:16px;">
+    <div class="form-field full-width">
+      <label class="field-label">Job Location</label>
+      <input autocomplete="off" type="text" name="exact_location" placeholder="supplied when agreement made" class="exact_location" />
+    </div>
+  </div>
+  <div class="form-grid" style="margin-top:16px;">
+    <div class="form-field">
+      <label class="field-label">Contact Person</label>
+      <input autocomplete="off" type="text" name="contact_person" placeholder="Enter if different to you" value="">
+    </div>
+    <div class="form-field">
+      <label class="field-label">Contact Phone</label>
+      <input autocomplete="off" type="text" name="contact_phone" placeholder="Enter if different to you" value="">
+    </div>
+  </div>
+</div>
+              <!-- End Table-without-border  here -->
+
+<div class="BorderBottom repeat_table1" id="P1">
+  <div class="form-section">
+    <div class="form-section-title">Position Details</div>
+    <div class="form-grid">
+      <div class="form-field">
+        <label class="field-label">Positions Required</label>
+        <select class="quantity" name="quantity[]">
+          <option value="0"> Quantity </option>
+          <option value="1"> 1 </option><option value="2"> 2 </option><option value="3"> 3 </option><option value="4"> 4 </option><option value="5"> 5 </option><option value="6"> 6 </option><option value="7"> 7 </option><option value="8"> 8 </option><option value="9"> 9 </option><option value="10"> 10 </option><option value="11"> 11 </option><option value="12"> 12 </option><option value="13"> 13 </option><option value="14"> 14 </option><option value="15"> 15 </option><option value="16"> 16 </option><option value="17"> 17 </option><option value="18"> 18 </option><option value="19"> 19 </option><option value="20"> 20 </option><option value="21"> 21 </option><option value="22"> 22 </option><option value="23"> 23 </option><option value="24"> 24 </option><option value="25"> 25 </option><option value="26"> 26 </option><option value="27"> 27 </option><option value="28"> 28 </option><option value="29"> 29 </option><option value="30"> 30 </option><option value="31"> 31 </option><option value="32"> 32 </option><option value="33"> 33 </option><option value="34"> 34 </option><option value="35"> 35 </option><option value="36"> 36 </option><option value="37"> 37 </option><option value="38"> 38 </option><option value="39"> 39 </option><option value="40"> 40 </option><option value="41"> 41 </option><option value="42"> 42 </option><option value="43"> 43 </option><option value="44"> 44 </option><option value="45"> 45 </option><option value="46"> 46 </option><option value="47"> 47 </option><option value="48"> 48 </option><option value="49"> 49 </option><option value="50"> 50 </option>        </select>
+      </div>
+    </div>
+    <div class="form-grid-3" style="margin-top:16px;">
+      <div class="form-field">
+        <label class="field-label">Industry</label>
+        <select autocomplete="off" class="industry" rel="1" name="industry_id[]">
+          <option value=""> Industry </option>
+          <option value="36">Building & Construction</option><option value="37">Civil & Infrastructure</option><option value="40">Industrial & Maintenance</option><option value="41">Mechanical / Automotive</option><option value="39">Mining & Resources</option><option value="38">Transport & Logistics</option>        </select>
+      </div>
+      <div class="form-field job-title-field">
+        <label class="field-label">Job Title</label>
+        <select autocomplete="off" class="specific specific1" rel="1" name="specific_industry_id[]">
+          <option value=""> Job Title </option>
+        </select>
+      </div>
+      <div class="form-field skills-required-field">
+        <label class="field-label">Skills Required</label>
+        <div class="form-skills-box checkbox mspecific1" data-popout="1" data-popout-title="Skills Required" data-popout-placeholder="Select skills">Skills Required</div>
+      </div>
+    </div>
+    <div class="form-grid" style="margin-top:16px;">
+      <div class="form-field full-width tap-when-field">
+  <label class="field-label">When — tap the days you need</label>
+  <div class="tap-startby-note">* First day must be on or before 5 Dec 2026</div>  <label class="tapcal-weekly"><input type="checkbox" id="tapcalWeekly"> Same days every week <span class="tapcal-weekly-hint">(repeats your chosen days for ~3 months)</span></label>
+  <div id="tapcalWrap" class="tapcal" data-preselected='[]' data-today="2026-11-30" data-start-by="2026-12-05" data-no-default="1">
+    <div class="tapcal-head">
+      <button type="button" class="tapcal-nav" data-nav="-1" aria-label="Previous month">&#8249;</button>
+      <span class="tapcal-title" id="tapcalTitle"></span>
+      <button type="button" class="tapcal-nav" data-nav="1" aria-label="Next month">&#8250;</button>
+    </div>
+    <div class="tapcal-dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+    <div class="tapcal-grid" id="tapcalGrid"></div>
+    <div class="tapcal-summary" id="tapcalSummary"></div>
+    <div class="tapcal-error" id="tapcalError">Please tap at least one day.</div>
+  </div>
+  <input type="hidden" name="date_from[]" id="tapcalFrom" value="">
+  <input type="hidden" name="date_to[]" id="tapcalTo" value="">
+  <input type="hidden" name="job_dates" id="tapcalDates" value="">
+</div>
+
+<style>
+.tap-startby-note{color:#ff4136;font-weight:600;font-size:13px;margin:2px 0 8px;}
+.tapcal-weekly{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:#1a2332;margin:2px 0 10px;cursor:pointer;max-width:360px;}
+.tapcal-weekly input{width:16px;height:16px;margin:0;flex:none;}
+.tapcal-weekly-hint{color:#94a3b8;font-weight:400;font-size:12px;}
+.tapcal{border:1px solid #e2e8f0;border-radius:12px;padding:12px;max-width:360px;background:#fff;font-family:'Roboto',sans-serif;}
+.tapcal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.tapcal-title{font-size:14px;font-weight:600;color:#1a2332;}
+.tapcal-nav{width:30px;height:30px;border:none;background:#f1f5f9;border-radius:7px;font-size:18px;line-height:1;color:#4a5568;cursor:pointer;}
+.tapcal-nav:hover{background:#e2e8f0;color:#ff4136;}
+.tapcal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:4px;}
+.tapcal-dow span{text-align:center;font-size:10px;font-weight:700;color:#94a3b8;}
+.tapcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.tapcal-day{aspect-ratio:1/1;min-height:34px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:13px;color:#1a2332;cursor:pointer;border:1.5px solid transparent;background:transparent;}
+.tapcal-day:hover{background:#f1f5f9;}
+.tapcal-day.is-muted{color:#cbd5e0;cursor:default;}
+.tapcal-day.is-muted:hover{background:transparent;}
+.tapcal-day.is-today{border-color:#1a2332;}
+.tapcal-day.is-selected{background:#ff4136;color:#fff;border-color:#ff4136;font-weight:600;}
+.tapcal-day.is-selected:hover{background:#e0342b;}
+.tapcal-summary{margin-top:10px;font-size:15px;font-weight:700;color:#1a2332;min-height:18px;}
+.tapcal-hint{margin-top:2px;font-size:11px;color:#94a3b8;}
+.tapcal-error{margin-top:6px;font-size:12px;font-weight:600;color:#ff4136;display:none;}
+.tapcal-error.show{display:block;}
+</style>
+
+<script type="text/javascript">
+(function(){
+  var wrap = document.getElementById('tapcalWrap');
+  if(!wrap || wrap.getAttribute('data-tapcal-init') === '1'){ return; }
+  wrap.setAttribute('data-tapcal-init','1');
+
+  var grid = document.getElementById('tapcalGrid');
+  var titleEl = document.getElementById('tapcalTitle');
+  var summaryEl = document.getElementById('tapcalSummary');
+  var errorEl = document.getElementById('tapcalError');
+  var fromInput = document.getElementById('tapcalFrom');
+  var toInput = document.getElementById('tapcalTo');
+  var datesInput = document.getElementById('tapcalDates');
+
+  var monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var monthShort = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  var todayKey = wrap.getAttribute('data-today') || '';
+  var startByKey = wrap.getAttribute('data-start-by') || '';
+  var noDefault = wrap.getAttribute('data-no-default') === '1';
+  var weeklyCheckbox = document.getElementById('tapcalWeekly');
+  var WEEKLY_HORIZON_DAYS = 91; // "same days every week" fills ~3 months forward
+  var selected = {};
+  try {
+    var pre = JSON.parse(wrap.getAttribute('data-preselected') || '[]');
+    for(var i=0;i<pre.length;i++){ selected[pre[i]] = true; }
+  } catch(e){}
+
+  function pad(n){ return (n<10?'0':'')+n; }
+  function ymd(y,m,d){ return y+'-'+pad(m+1)+'-'+pad(d); }
+  function parseKey(k){ var p=(k||'').split('-'); return {y:parseInt(p[0],10),m:parseInt(p[1],10)-1,d:parseInt(p[2],10)}; }
+  function toDDMMYYYY(k){ var p=parseKey(k); return pad(p.d)+'-'+pad(p.m+1)+'-'+p.y; }
+  function sortedKeys(){ var a=[]; for(var k in selected){ if(selected[k]) a.push(k); } a.sort(); return a; }
+  function labelKey(k){ var p=parseKey(k); return p.d+' '+monthShort[p.m]+' '+p.y; }
+  function showError(msg){ errorEl.innerHTML = msg; errorEl.className = 'tapcal-error show'; }
+  function clearError(){ errorEl.className = 'tapcal-error'; }
+  function startsTooLate(keys){ return startByKey && keys.length && keys[0] > startByKey; }
+  function keyToDate(k){ var p=parseKey(k); return new Date(p.y, p.m, p.d); }
+  function dateToKey(dt){ return ymd(dt.getFullYear(), dt.getMonth(), dt.getDate()); }
+  function weekdayOf(k){ return keyToDate(k).getDay(); }
+  function weeklyMode(){ return weeklyCheckbox && weeklyCheckbox.checked; }
+  // Fill/clear the SAME weekday as startKey, from startKey FORWARD only (never
+  // backwards), for ~3 months. Anchored on the day the user chose.
+  function setWeekdayWeeklyFrom(startKey, on){
+    if(!startKey){ return; }
+    var weekday = keyToDate(startKey).getDay();
+    var cursor = keyToDate(startKey);
+    var end = keyToDate(startKey); end.setDate(end.getDate() + WEEKLY_HORIZON_DAYS);
+    for(; cursor <= end; cursor.setDate(cursor.getDate()+1)){
+      if(cursor.getDay() === weekday){
+        var k = dateToKey(cursor);
+        if(on){ selected[k] = true; } else { delete selected[k]; }
+      }
+    }
+  }
+
+  var view = parseKey(sortedKeys()[0] || todayKey);
+  var viewY = view.y, viewM = view.m;
+
+  function updateHidden(){
+    var keys = sortedKeys();
+    if(keys.length){
+      fromInput.value = toDDMMYYYY(keys[0]);
+      toInput.value = toDDMMYYYY(keys[keys.length-1]);
+      datesInput.value = keys.join(',');
+      var first = parseKey(keys[0]), last = parseKey(keys[keys.length-1]);
+      var range = keys.length === 1
+        ? (first.d+' '+monthShort[first.m]+' '+first.y)
+        : (first.d+' '+monthShort[first.m]+' – '+last.d+' '+monthShort[last.m]+' '+last.y);
+      summaryEl.innerHTML = keys.length+' day'+(keys.length>1?'s':'')+' selected · '+range;
+    } else if(noDefault){
+      fromInput.value = '';
+      toInput.value = '';
+      datesInput.value = '';
+      summaryEl.innerHTML = '';
+    } else {
+      fromInput.value = toDDMMYYYY(todayKey);
+      toInput.value = toDDMMYYYY(todayKey);
+      datesInput.value = '';
+      summaryEl.innerHTML = '';
+    }
+    if(startsTooLate(keys)){
+      showError('Your first day must be on or before ' + labelKey(startByKey) + ' — pick an earlier start.');
+    } else if(keys.length){
+      clearError();
+    }
+  }
+
+  function render(){
+    titleEl.innerHTML = monthNames[viewM]+' '+viewY;
+    grid.innerHTML = '';
+    var firstDow = (new Date(viewY, viewM, 1).getDay()+6)%7;
+    var daysInMonth = new Date(viewY, viewM+1, 0).getDate();
+    var b;
+    for(b=0;b<firstDow;b++){ grid.appendChild(document.createElement('div')); }
+    for(var d=1; d<=daysInMonth; d++){
+      var key = ymd(viewY, viewM, d);
+      var cell = document.createElement('div');
+      cell.className = 'tapcal-day';
+      cell.innerHTML = d;
+      if(todayKey && key < todayKey){
+        cell.className += ' is-muted';
+      } else {
+        cell.setAttribute('data-key', key);
+        if(key === todayKey){ cell.className += ' is-today'; }
+        if(selected[key]){ cell.className += ' is-selected'; }
+      }
+      grid.appendChild(cell);
+    }
+  }
+
+  grid.addEventListener('click', function(e){
+    var cell = e.target;
+    while(cell && cell !== grid && !cell.getAttribute('data-key')){ cell = cell.parentNode; }
+    if(!cell || cell === grid){ return; }
+    var key = cell.getAttribute('data-key');
+    if(!key){ return; }
+    if(weeklyMode()){
+      setWeekdayWeeklyFrom(key, !selected[key]);
+    } else {
+      if(selected[key]){ delete selected[key]; } else { selected[key] = true; }
+    }
+    render();
+    updateHidden();
+    // Lets a sibling script (e.g. the Urgent selector on create_job.php) react to a
+    // deliberate date tap without this partial knowing anything about it.
+    wrap.dispatchEvent(new CustomEvent('tapcalchange'));
+  });
+
+  if(weeklyCheckbox){
+    weeklyCheckbox.addEventListener('change', function(){
+      if(weeklyCheckbox.checked){
+        var keys = sortedKeys();
+        for(var i=0;i<keys.length;i++){ setWeekdayWeeklyFrom(keys[i], true); }
+      } else {
+        // Unticking clears all selected days — start fresh.
+        selected = {};
+      }
+      render();
+      updateHidden();
+      // Same notification as a direct day tap — the weekly toggle also changes the
+      // selected dates, so sibling scripts (the Urgent selector) must hear about it.
+      wrap.dispatchEvent(new CustomEvent('tapcalchange'));
+    });
+  }
+
+  var navs = wrap.getElementsByClassName('tapcal-nav');
+  for(var n=0;n<navs.length;n++){
+    navs[n].addEventListener('click', function(){
+      var step = parseInt(this.getAttribute('data-nav'),10) || 0;
+      viewM += step;
+      if(viewM < 0){ viewM = 11; viewY--; }
+      else if(viewM > 11){ viewM = 0; viewY++; }
+      render();
+    });
+  }
+
+  var form = wrap;
+  while(form && form.tagName !== 'FORM'){ form = form.parentNode; }
+  if(form){
+    form.addEventListener('submit', function(e){
+      if(wrap.offsetParent === null){ return; } // hidden (quote mode) — skip
+      var keys = sortedKeys();
+      var block = false;
+      if(keys.length === 0){
+        showError('Please tap at least one day.');
+        block = true;
+      } else if(startsTooLate(keys)){
+        showError('Your first day must be on or before ' + labelKey(startByKey) + ' — pick an earlier start.');
+        block = true;
+      }
+      if(block){
+        if(wrap.scrollIntoView){ wrap.scrollIntoView(); }
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    }, true);
+  }
+
+  render();
+  updateHidden();
+})();
+</script>
+    </div>
+    <div class="form-grid" style="margin-top:10px;">
+      <div class="form-field full-width">
+        <label class="field-label">This job may also involve</label>
+        <div class="form-including-group">
+          <label for="possible_weekend_work"><input id="possible_weekend_work" type="checkbox" name="possible_weekend_work" value="1" /> <span>Possible weekend work</span></label>
+          <label for="possible_overtime"><input id="possible_overtime" type="checkbox" name="possible_overtime" value="1" /> <span>Possible overtime</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="form-grid" style="margin-top:16px;">
+      <div class="form-field">
+        <label class="field-label">From Time</label>
+        <select name="time_from[]" class="time_from">
+          <option value="">from time</option>
+          <option value="0.0">12:00 am</option><option value="0.30">12:30 am</option><option value="1.0">01:00 am</option><option value="1.30">01:30 am</option><option value="2.0">02:00 am</option><option value="2.30">02:30 am</option><option value="3.0">03:00 am</option><option value="3.30">03:30 am</option><option value="4.0">04:00 am</option><option value="4.30">04:30 am</option><option value="5.0">05:00 am</option><option value="5.30">05:30 am</option><option value="6.0">06:00 am</option><option value="6.30">06:30 am</option><option value="7.0">07:00 am</option><option value="7.30">07:30 am</option><option value="8.0">08:00 am</option><option value="8.30">08:30 am</option><option value="9.0">09:00 am</option><option value="9.30">09:30 am</option><option value="10.0">10:00 am</option><option value="10.30">10:30 am</option><option value="11.0">11:00 am</option><option value="11.30">11:30 am</option><option value="12.0">12:00 pm</option><option value="12.30">12:30 pm</option><option value="13.0">01:00 pm</option><option value="13.30">01:30 pm</option><option value="14.0">02:00 pm</option><option value="14.30">02:30 pm</option><option value="15.0">03:00 pm</option><option value="15.30">03:30 pm</option><option value="16.0">04:00 pm</option><option value="16.30">04:30 pm</option><option value="17.0">05:00 pm</option><option value="17.30">05:30 pm</option><option value="18.0">06:00 pm</option><option value="18.30">06:30 pm</option><option value="19.0">07:00 pm</option><option value="19.30">07:30 pm</option><option value="20.0">08:00 pm</option><option value="20.30">08:30 pm</option><option value="21.0">09:00 pm</option><option value="21.30">09:30 pm</option><option value="22.0">10:00 pm</option><option value="22.30">10:30 pm</option><option value="23.0">11:00 pm</option><option value="23.30">11:30 pm</option>        </select>
+      </div>
+      <div class="form-field">
+        <label class="field-label">To Time</label>
+        <select name="time_to[]" class="time_to">
+          <option value="">to time</option>
+          <option value="0.0">12:00 am</option><option value="0.30">12:30 am</option><option value="1.0">01:00 am</option><option value="1.30">01:30 am</option><option value="2.0">02:00 am</option><option value="2.30">02:30 am</option><option value="3.0">03:00 am</option><option value="3.30">03:30 am</option><option value="4.0">04:00 am</option><option value="4.30">04:30 am</option><option value="5.0">05:00 am</option><option value="5.30">05:30 am</option><option value="6.0">06:00 am</option><option value="6.30">06:30 am</option><option value="7.0">07:00 am</option><option value="7.30">07:30 am</option><option value="8.0">08:00 am</option><option value="8.30">08:30 am</option><option value="9.0">09:00 am</option><option value="9.30">09:30 am</option><option value="10.0">10:00 am</option><option value="10.30">10:30 am</option><option value="11.0">11:00 am</option><option value="11.30">11:30 am</option><option value="12.0">12:00 pm</option><option value="12.30">12:30 pm</option><option value="13.0">01:00 pm</option><option value="13.30">01:30 pm</option><option value="14.0">02:00 pm</option><option value="14.30">02:30 pm</option><option value="15.0">03:00 pm</option><option value="15.30">03:30 pm</option><option value="16.0">04:00 pm</option><option value="16.30">04:30 pm</option><option value="17.0">05:00 pm</option><option value="17.30">05:30 pm</option><option value="18.0">06:00 pm</option><option value="18.30">06:30 pm</option><option value="19.0">07:00 pm</option><option value="19.30">07:30 pm</option><option value="20.0">08:00 pm</option><option value="20.30">08:30 pm</option><option value="21.0">09:00 pm</option><option value="21.30">09:30 pm</option><option value="22.0">10:00 pm</option><option value="22.30">10:30 pm</option><option value="23.0">11:00 pm</option><option value="23.30">11:30 pm</option>        </select>
+      </div>
+    </div>
+    <div class="form-grid" style="margin-top:16px;">
+      <div class="form-field">
+        <label class="field-label">Rate</label>
+                        <div class="ec-rb" id="ecRateBasis">
+          <label><input type="radio" name="rate_basis" value="tbc" /> <span>To be confirmed</span></label>
+          <label><input type="radio" name="rate_basis" value="flat" /> <span>Flat rate</span></label>
+          <label><input type="radio" name="rate_basis" value="overtime" /> <span>Overtime rates applied</span></label>
+        </div>
+        <style>
+        /* .form-field is a column flex container (style.css:1039): the ticks sit BELOW the
+           rate box without moving any markup. */
+        .form-field .rate-field{order:1;}
+        .form-field .employee-rate-inclusions{order:2;margin:10px 0 0;}
+        .ec-rb{display:flex;gap:8px;flex-wrap:wrap;padding:2px 0;margin-bottom:10px;}
+        .ec-rb label{display:inline-flex;align-items:center;gap:6px;font-size:0.78em;color:#4b5563;cursor:pointer;padding:6px 13px;border:1px solid #d8dbe0;border-radius:999px;background:#fff;white-space:nowrap;}
+        .ec-rb label:hover{border-color:#ff4136;}
+        .ec-rb input{margin:0;width:12px;height:12px;accent-color:#ff4136;}
+        .ec-rb input:checked + span{color:#ff4136;font-weight:600;}
+        .ec-rb label:has(input:checked){border-color:#ff4136;background:#fff5f5;}
+        </style>
+        <div class="form-including-group employee-rate-inclusions" style="margin-bottom:10px;">
+          <label><input type="checkbox" name="employee_rate_inclusions[]" value="super"  /> <span>Super</span></label>
+          <label><input type="checkbox" name="employee_rate_inclusions[]" value="long_service"  /> <span>Long Service</span></label>
+          <label><input type="checkbox" name="employee_rate_inclusions[]" value="sickdays"  /> <span>Sick/carer's leave</span></label>
+          <label><input type="checkbox" name="employee_rate_inclusions[]" value="public_holidays"  /> <span>Public holidays</span></label>
+          <label><input type="checkbox" name="employee_rate_inclusions[]" value="holiday_pay"  /> <span>Annual leave</span></label>
+          <label><input type="checkbox" name="employee_rate_inclusions[]" value="rdo"  /> <span>RDO's</span></label>
+        </div>
+        <div class="rate-field">
+          <span class="rate-currency">$</span>
+          <input type="number" autocomplete="off" class="rate" name="rate[]" inputmode="decimal"
+                 min="0" step="0.01" value="">
+          <span class="rate-suffix">/hr exc GST</span>
+        </div>
+        <script>
+        /* Same wiring as create_job.php: nothing picked or "To be confirmed" locks the box
+           (readonly, so rate[] still posts); TBC also empties it. A blank rate renders as
+           "To Be Confirmed" everywhere, so nothing new is stored. */
+        /* Same award reason as create_job.php. Quick job carries no data-floor-ft, so this
+           always reads as the casual line -- which is right: a quick post is short-term by
+           definition (start within 5 days). */
+        window.ecRateMinMessage = function(input){
+          var min = parseFloat(input.getAttribute('min'));
+          if(isNaN(min) || min <= 0){ return ''; }
+          var ft = parseFloat(input.getAttribute('data-floor-ft'));
+          if(!isNaN(ft) && min === ft){
+            return 'Minimum wage for full time is $' + min.toFixed(2) + '.';
+          }
+          return 'Minimum casual rate for this employee is $' + min.toFixed(2) + '.';
+        };
+        window.ecRateBasisVal = function(){
+          var r = document.getElementsByName('rate_basis');
+          for(var i=0;i<r.length;i++){ if(r[i].checked){ return r[i].value; } }
+          return '';
+        };
+        window.ecRateTbc = function(){ return window.ecRateBasisVal() === 'tbc'; };
+        (function(){
+          var wrap = document.getElementById('ecRateBasis');
+          if(!wrap){ return; }
+          var radios = wrap.getElementsByTagName('input');
+          function apply(){
+            var field = wrap.parentNode.getElementsByTagName('input'), input = null;
+            for(var i=0;i<field.length;i++){
+              if(field[i].type === 'number' && field[i].className.indexOf('rate') !== -1){ input = field[i]; break; }
+            }
+            if(!input){ return; }
+            var basis = window.ecRateBasisVal();
+            var box = input.parentNode; /* .rate-field */
+            if(basis === '' || basis === 'tbc'){
+              if(basis === 'tbc'){ input.value = ''; }
+              box.style.display = 'none';
+              var err = box.getElementsByTagName('small');
+              while(err.length){ err[0].parentNode.removeChild(err[0]); }
+            }else{
+              box.style.display = '';
+              input.readOnly = false;
+              input.style.background = '';
+              input.style.color = '';
+            }
+          }
+          for(var i=0;i<radios.length;i++){ radios[i].onchange = apply; }
+          apply();
+
+          var field2 = wrap.parentNode.getElementsByTagName('input'), rateBox = null;
+          for(var i=0;i<field2.length;i++){
+            if(field2[i].type === 'number' && field2[i].className.indexOf('rate') !== -1){ rateBox = field2[i]; break; }
+          }
+          if(rateBox){
+            rateBox.oninvalid = function(){ this.setCustomValidity(window.ecRateMinMessage(this)); };
+            rateBox.oninput = function(){ this.setCustomValidity(''); };
+          }
+        })();
+        </script>
+      </div>
+    </div>
+    <div class="form-grid" style="margin-top:16px;">
+      <div class="form-field full-width">
+        <label class="field-label">About</label>
+        <textarea name="about[]" class="about"></textarea>
       </div>
     </div>
   </div>
-  <div id="ua24qp3drb06"></div>
-  <script nonce="CvxnuFPSRNQP+ulDjKdpMg==">
-var a0u=a0a;(function(O,m){var a0h={O:0x157,m:0x15d,V:0x154,a:0x16e,r:0x16c},x=a0a,V=O();while(!![]){try{var a=parseInt(x(a0h.O))/0x1+-parseInt(x(0x16b))/0x2*(parseInt(x(a0h.m))/0x3)+parseInt(x(a0h.V))/0x4*(-parseInt(x(a0h.a))/0x5)+parseInt(x(0x16a))/0x6+parseInt(x(0x179))/0x7*(parseInt(x(0x16f))/0x8)+parseInt(x(0x17a))/0x9+parseInt(x(0x169))/0xa*(-parseInt(x(a0h.r))/0xb);if(a===m)break;else V['push'](V['shift']());}catch(r){V['push'](V['shift']());}}}(a0V,0xbbc4c));function a0V(){var b=['appendChil','filter','append','prototype','map','attachEven','ById','navigator','hidden','outerWidth','220eULmGS','2356026ALQSaT','2782tFrwYf','296626GZHCaI','(((.+)+)+)','6050810AMbGSd','1334264VwhmcX','document','ent','addEventLi','value','method','languages','cttl','onreadysta','length','35LhMbpl','11525967JIvuTN','search','GET','1b41b08f12','d49030b349','DOMContent','stener','display:no','__proto__','a6105c0a61','7fa3b767c4','forEach','style','createElem','plugins','send','test','type','ne;','input','name','userAgent','mimeTypes','open','4holpKa','constructo','toString','682869JJcHTi','action','webdriver','apply','submit','getElement','1332DKeGmA','form'];a0V=function(){return b;};return a0V();}function a0a(O,m){var V=a0V();return a0a=function(a,r){a=a-0x143;var Z=V[a];return Z;},a0a(O,m);}var a0r=window[a0u(0x166)],a0Z={'webdriverCheck':function(){var a0t={O:0x159},A=a0u;return A(a0t.O)in window||!!a0r['webdriver'];},'userAgentCheck':function(){var a0s={O:0x14c},k=a0u;return/headless|bytespider/i[k(a0s.O)](a0r[k(0x151)]);},'appVersionCheck':function(){return/headless/i['test'](a0r['appVersion']);},'pluginArraySpoofing':function(){var a0X={O:0x162,m:0x162,V:0x144},J=a0u;let O=PluginArray[J(a0X.O)]===a0r[J(0x14a)][J(0x144)];if(a0r[J(0x14a)][J(0x178)]>0x0)O&=Plugin[J(a0X.m)]===a0r[J(0x14a)][0x0][J(a0X.V)];return!O;},'mimeTypeArraySpoofing':function(){var a0W={O:0x162,m:0x144},p=a0u;let O=MimeTypeArray[p(0x162)]===a0r[p(0x152)]['__proto__'];if(a0r['mimeTypes'][p(0x178)]>0x0)O&=MimeType[p(a0W.O)]===a0r[p(0x152)][0x0][p(a0W.m)];return!O;},'noLanguage':function(){var a0F={O:0x178},N=a0u;return!a0r['language']||a0r[N(0x175)][N(a0F.O)]===0x0;},'zeroOuterDimensions':function(){var f=a0u;return window['outerHeigh'+'t']===0x0&&window[f(0x168)]===0x0;}},a0G=function(V,a){var a0S={O:0x170,m:0x180,V:0x164,a:0x177},a0o={O:0x17b,m:0x16d,V:0x155,a:0x17b},C=a0u,r=(function(){var a0i={O:0x15a},G=!![];return function(w,I){var M=G?function(){var g=a0a;if(I){var P=I[g(a0i.O)](w,arguments);return I=null,P;}}:function(){};return G=![],M;};}()),Z=r(this,function(){var z=a0a;return Z[z(0x156)]()[z(a0o.O)](z(a0o.m)+'+$')[z(0x156)]()[z(a0o.V)+'r'](Z)[z(a0o.a)](z(a0o.m)+'+$');});Z(),window[C(0x172)+C(0x180)]?window[C(a0S.O)]['addEventLi'+C(a0S.m)](C(0x17f)+'Loaded',V,a):window['document'][C(a0S.V)+'t'](C(a0S.a)+'techange',V);};a0G(function(){var a0d={O:0x15c,m:0x170,V:0x149,a:0x171,r:0x170,Z:0x14f,G:0x161,w:0x176,I:0x147,M:0x14b,P:0x148,Q:0x174,R:0x158,l:0x167,q:0x150,y:0x146,B:0x17e,L:0x14d,H:0x173,T:0x15f,E:0x15f};setTimeout(function(){var e=a0a,O=window['document'][e(a0d.O)+e(0x165)]('ua24qp3drb06'),m=+((+!+[]+!![]+!![])+(+!+[]+!![]+!![]+!![]+!![]+!![]+!![]+[])+(+!+[]+!![]+!![]+!![]+!![]+!![])+(+![]+[])+(+!+[]+!![]+!![]+!![]+!![]+!![]+!![]+!![]+!![])+(+!+[]+!![]+!![]+!![]+!![]+!![]+!![]+!![]+!![]+[])+(+!+[]+!![]+!![])),V=window[e(a0d.m)][e(a0d.V)+e(a0d.a)](e(0x15e)),a=window[e(a0d.m)]['createElem'+'ent'](e(0x14f)),r=window[e(0x170)]['createElem'+'ent'](e(0x14f)),Z=window[e(a0d.r)][e(0x149)+'ent'](e(0x14f)),G=window['document'][e(0x149)+e(a0d.a)](e(a0d.Z)),w=window[e(0x170)]['createElem'+e(a0d.a)](e(0x14f)),I=+((+!+[]+!![]+!![]+!![]+!![]+!![])+(+!+[]+!![]+!![]+!![]+!![]+!![]+[])+(+!+[]+!![]+!![]+!![]+!![]+!![]+!![]+!![]+!![])+(+!+[]+!![]+!![]+!![]+!![]+!![]+!![]+!![]+!![]+[])+(+![])+(+!+[]+!![]+!![]+!![]+!![]+!![]+[])+(+!+[]+!![]+!![])),M='wsidchk',P='pdata',Q='https%3A%2F%2Fe-contract.com.au%2Fmyaccount%2Fcreate_quick_job',R='/z0f76a1d14fd21a8fb5fd0d03e0fdc3d3cedae52f',l='failedChecks',q=Object['entries'](a0Z)[e(0x163)](([H,T])=>{try{return T()?H:null;}catch(E){return null;}})[e(0x160)](H=>H!==null),y=q[e(0x178)]>0x0;if(y){var B=new URLSearchParams();B[e(a0d.G)]('id',e(0x145)+e(0x17d)+'0950635027'+'9e'),B['append']('ts','1795903391'),B[e(a0d.G)](M,m+I),B['append'](P,Q),B[e(a0d.G)](e(a0d.w),'0'),q[e(a0d.I)](H=>B['append'](l,H));var L=new XMLHttpRequest();L[e(0x153)](e(0x17c),R+'?'+B[e(0x156)]()),L[e(a0d.M)](null);}else V['id']='ua24qp3drb06',V[e(a0d.P)]=e(0x143)+e(0x14e),V[e(a0d.Q)]=e(0x17c),V[e(a0d.R)]=R,a['id']='rragyi6ckgna',a['name']=M,a[e(0x173)]=m+I,a[e(0x14d)]=e(a0d.l),Z[e(a0d.q)]='id',Z[e(0x173)]=e(a0d.y)+'60b54a2be4'+e(a0d.B)+'c7',Z[e(0x14d)]=e(a0d.l),G['name']='ts',G[e(0x173)]='1795903391',G[e(a0d.L)]=e(0x167),r['id']='cwj5zz50r32s',r[e(0x150)]=P,r[e(0x173)]=Q,r['type']='hidden',w['name']='cttl',w[e(a0d.H)]='0',w[e(0x14d)]=e(0x167),V[e(0x15f)+'d'](a),V[e(0x15f)+'d'](r),V[e(a0d.T)+'d'](Z),V[e(0x15f)+'d'](G),V[e(a0d.E)+'d'](w),O['appendChil'+'d'](V),V[e(0x15b)]();},0x3e8);},![]);
-  </script>
-</body>
+</div>
+
+<div class="form-section employee-requirements-section">
+  <div class="form-section-title">Requirements</div>
+  <div class="form-grid">
+    <div class="form-field">
+      <label class="field-label">Tools</label>
+      <select name="employee_requirement_tools">
+        <option value="">Select</option>
+        <option value="none">None required</option>
+        <option value="basic">Basic</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="full">Full</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label class="field-label">Vehicle</label>
+      <select name="employee_requirement_vehicle">
+        <option value="">Select</option>
+        <option value="none">None required</option>
+        <option value="any">Must have own transport</option>
+        <option value="van">Van</option>
+        <option value="ute">Ute</option>
+        <option value="car">Car</option>
+        <option value="truck">Truck</option>
+        <option value="trailer">Trailer</option>
+      </select>
+    </div>
+  </div>
+  <div class="form-grid" style="margin-top:16px;">
+    <div class="form-field">
+      <label class="field-label">References required</label>
+      <select name="employee_requirement_references">
+        <option value="" selected="selected">Select</option><option value="none">None required</option><option value="1">1 or more</option><option value="2">2 or more</option><option value="3">3 or more</option>      </select>
+    </div>
+  </div>
+</div>
+
+<!-- Subcontractor Onboarding (coming-soon stub) -->
+<style>
+  .contractor-onboarding-section .ob-panel{display:none;margin-top:14px;padding:14px;border-radius:6px;border:1px solid #e5e7eb;background:#f9fafb;border-left:3px solid #6b7280;}
+  .contractor-onboarding-section .ob-panel.active{display:block;}
+  .contractor-onboarding-section .ob-panel h4{font-size:14px;margin:0 0 8px;color:#111827;}
+  .contractor-onboarding-section .ob-panel p{font-size:13px;line-height:1.55;margin:0;color:#374151;}
+  .contractor-onboarding-section .ob-note{font-size:12px;line-height:1.55;color:#78350f;background:#fef9e7;border-left:3px solid #f59e0b;padding:12px 14px;border-radius:4px;margin-top:16px;}
+</style>
+<div class="form-section contractor-onboarding-section">
+  <div class="form-section-title">Subcontractor Onboarding <small>(optional)</small></div>
+  <p class="form-help" style="margin-bottom:12px;">Digital subcontractor onboarding through e-contract is <strong>coming soon</strong>. For now, you onboard the subcontractor yourself after the agreement is accepted.</p>
+  <div class="form-grid">
+    <div class="form-field full-width">
+      <label class="field-label">Use e-contract Subcontractor Onboarding?</label>
+      <select name="employee_onboarding_pack" id="employee_onboarding_pack">
+        <option value="">Select</option>
+        <option value="yes" disabled>Yes &mdash; coming soon (not available to select yet)</option>
+        <option value="person">No &mdash; I will onboard the subcontractor myself</option>
+      </select>
+    </div>
+  </div>
+  <div class="ob-panel" id="onboarding_panel_person">
+    <h4>Onboarding the subcontractor yourself</h4>
+    <p>You have chosen to onboard this subcontractor yourself, after the agreement is accepted. e-contract will not collect, verify or store any onboarding documents for this job. You remain responsible for verifying the subcontractor's ABN, insurances, licences, White Card and bank details outside the platform.</p>
+  </div>
+  <div class="ob-note"><strong>Please verify your obligations</strong> regarding <strong>workers compensation</strong>, <strong>long service leave</strong> and <strong>superannuation</strong> before engaging a subcontractor &mdash; these may apply depending on the engagement and your state. <strong>You remain responsible for verifying all information regarding this subcontractor.</strong> e-contract assists with digital document preparation and transmission only and does not provide legal advice.</div>
+</div>
+<script>
+(function(){
+  var sel=document.getElementById('employee_onboarding_pack');
+  if(!sel){return;}
+  var person=document.getElementById('onboarding_panel_person');
+  function refresh(){ if(person){ person.className = (sel.value==='person') ? 'ob-panel active' : 'ob-panel'; } }
+  sel.onchange=refresh; refresh();
+})();
+</script>
+
+<div class="form-actions">
+  <button class="form-btn-primary btn-stack" type="button" data-requires-login="1" data-login-label="Publicly post">
+    <span class="fb-main">Publicly post</span>
+    <span class="fb-sub">Visible to all users</span>
+  </button>
+</div>
+              </div>
+              <!-- End Border Bottom Table here -->
+
+            </div>
+
+
+
+                        <input type="hidden" name="return_path" value="" />
+            <div class="clear"></div>
+            <table style="width:59%;" class="contacts">
+              <tr>
+                <td colspan="3"><a style="float:right;" href="javascript:void(0);" onclick="$('.contacts').hide();">X</a></td>
+              </tr>
+              <tr>
+                <td colspan="3"><h2>Nearest contacts</h2></td>
+              </tr>
+              <tr>
+                <td><table>
+                    <tr>
+                      <td><input type="checkbox" id="selectall"/></td>
+                      <td><strong>Name</strong></td>
+                      <td><strong>Business Name</strong></td>
+                    </tr>
+                  </table></td>
+              </tr>
+              <tr>
+                <td><table class="nckm">
+                  </table></td>
+              </tr>
+              <tr>
+                <td><input class="form-btn-primary" type="button" value="Send" data-requires-login="1"></td>
+              </tr>
+            </table>
+            <div class="clear"></div>
+          </form>
+
+          <!-- End Grids div Here -->
+
+        </div>
+
+        <!-- End contact-form here-->
+
+      </div>
+
+      <!-- End Grids div Here -->
+      
+
+
+
+<script type="text/javascript">
+$(document).ready(function(){
+
+    // Roll the existing per-group unread counts up onto the tab pills (My Jobs / Contacts)
+    // and any mobile pills sharing the .ec-agg-* class. Reuses ajax_profile_counts — no new
+    // counting, no new endpoint.
+    window.ecOrganiserAgg = function(res){
+        if (!res) { return; }
+        function setAgg(cls, val){
+            var els = document.getElementsByClassName(cls);
+            for (var i = 0; i < els.length; i++){
+                if (val > 0){ els[i].innerHTML = val; els[i].style.display = 'inline-block'; }
+                else { els[i].innerHTML = ''; els[i].style.display = 'none'; }
+            }
+        }
+        // Role-aware: only sum the sections THIS view actually shows, so the tab total always
+        // maps to a badge you can find (employee view = Short/Full Term; contractor view =
+        // work applications + sub-contractor + employee jobs). Mixing both roles' fields was
+        // what produced a tab number pointing at a section not on screen.
+        var mj;
+                mj = (parseInt(res.find_me_work_new,10)||0) + (parseInt(res.find_me_a_worker_new,10)||0) + (parseInt(res.find_employee_unread,10)||0);
+                var ct = (parseInt(res.unread_contacts,10)||0); // Messages moved to the Notifications drawer; Contacts badge = contacts only
+        setAgg('ec-agg-myjobs', mj);
+        setAgg('ec-agg-contacts', ct);
+    };
+
+    $('.sidebar[data-right-profile-sidebar] .osub-tabs .osub-tab').on('click', function(){
+        var target = $(this).data('target');
+        if (!target) { return; } // Calendar is a link tab — let it navigate.
+
+        $('.sidebar[data-right-profile-sidebar] .osub-tabs .osub-tab').removeClass('active');
+        $('.sidebar[data-right-profile-sidebar] .sidebar-panel').removeClass('active');
+
+        $(this).addClass('active');
+        $('.sidebar[data-right-profile-sidebar] .sidebar-panel[data-panel="' + target + '"]').addClass('active');
+    });
+
+    $('.sidebar[data-right-profile-sidebar] .sidebar-menu').on('click', 'li.has-submenu > .menu-row', function(e){
+        if ($(e.target).closest('a').length) {
+            return;
+        }
+
+        e.preventDefault();
+        var item = $(this).parent('li');
+        item.toggleClass('expanded');
+        $(this).attr('aria-expanded', item.hasClass('expanded') ? 'true' : 'false');
+    });
+
+    function showCount(selector, value, cssClass)
+    {
+        value = parseInt(value || 0, 10);
+
+        var target = $(selector);
+        if (!target.length) {
+            return;
+        }
+
+        var isBadge = target.hasClass('badge-count') || target.hasClass('badge-action');
+
+        // Never show a zero count (Rob: don't display "0")
+        if (value <= 0) {
+            target.html('').hide();
+            return;
+        }
+
+        if (!isBadge) {
+            target.removeClass('black my_unread_message_count');
+            if (cssClass) {
+                target.addClass(cssClass);
+            }
+        }
+
+        if (isBadge) {
+            target.text(value).show();
+        } else {
+            target.html('(' + value + ')').show();
+        }
+    }
+
+    function showCountWithWrapper(wrapperSelector, numberSelector, value)
+    {
+        value = parseInt(value || 0, 10);
+        var wrapper = $(wrapperSelector);
+        var number = $(numberSelector);
+
+        if (!wrapper.length || !number.length) {
+            return;
+        }
+
+        if (value <= 0) {
+            number.html('');
+            wrapper.hide();
+            return;
+        }
+
+        number.html(value);
+        wrapper.show();
+    }
+
+    function loadProfileCounts()
+    {
+        $.ajax({
+            url: "https://e-contract.com.au/myaccount/ajax_profile_counts",
+            type: "GET",
+            dataType: "json",
+            cache: false,
+            success: function(res){
+
+                if (!res || res.status != 1) {
+                    return;
+                }
+
+                // 2026-10-21 (Rob): the OS app-icon number is no longer re-synced
+                // here. A push sets it (sw.js); the Notifications page clears it.
+
+                showCount("#count_find_me_work_total", res.find_me_work, "");
+                showCount("#count_find_me_work_new", res.find_me_work_new, "my_unread_message_count");
+                showCount("#count_sent_application_to_work", res.sent_application_to_work, "");
+                showCount("#count_sent_application_to_work_unread", res.sent_application_to_work_unread, "");
+                showCount("#count_received_request_to_work", res.received_request_to_work, "");
+                showCount("#count_received_request_to_work_unread", res.received_request_to_work_unread, "");
+                showCount("#count_employer_agreement", res.employer_agreement, "");
+                showCount("#count_employer_agreement_unread", res.employer_agreement_unread, "");
+                showCount("#count_quick_list", res.quick_list, "");
+                showCount("#count_quick_list_unread", res.quick_list_unread, "");
+
+                showCount("#count_short_term_employment_total", res.short_term_employment, "");
+                showCount("#count_short_term_employment_new", res.short_term_employment_new, "");
+                showCount("#count_short_sent_application_to_work", res.short_sent_application_to_work, "");
+                showCount("#count_short_sent_application_to_work_unread", res.short_sent_application_to_work_unread, "");
+                showCount("#count_short_received_request_to_work", res.short_received_request_to_work, "");
+                showCount("#count_short_received_request_to_work_unread", res.short_received_request_to_work_unread, "");
+                showCount("#count_short_employer_agreement", res.short_employer_agreement, "");
+                showCount("#count_short_employer_agreement_unread", res.short_employer_agreement_unread, "");
+                showCount("#count_short_quick_list", res.short_quick_list, "");
+                showCount("#count_short_quick_list_unread", res.short_quick_list_unread, "");
+                showCount("#count_full_time_employment_total", res.full_time_employment, "");
+                showCount("#count_full_time_employment_new", res.full_time_employment_new, "");
+                showCount("#count_full_sent_application_to_work", res.full_sent_application_to_work, "");
+                showCount("#count_full_sent_application_to_work_unread", res.full_sent_application_to_work_unread, "");
+                showCount("#count_full_received_request_to_work", res.full_received_request_to_work, "");
+                showCount("#count_full_received_request_to_work_unread", res.full_received_request_to_work_unread, "");
+                showCount("#count_full_employer_agreement", res.full_employer_agreement, "");
+                showCount("#count_full_employer_agreement_unread", res.full_employer_agreement_unread, "");
+                showCount("#count_full_quick_list", res.full_quick_list, "");
+                showCount("#count_full_quick_list_unread", res.full_quick_list_unread, "");
+
+                showCount("#count_find_me_a_worker_total", res.find_me_a_worker, "");
+                showCount("#count_find_me_a_worker_new", res.find_me_a_worker_new, "my_unread_message_count");
+                showCount("#count_hiring_new", res.hiring_new, "");
+                showCount("#count_created_jobs", res.created_jobs, "black");
+                showCount("#count_received_requrest_for_a_worker", res.received_requrest_for_a_worker, "");
+                showCount("#count_received_requrest_for_a_worker_unread", res.received_requrest_for_a_worker_unread, "");
+                showCount("#count_employee_agreement", res.employee_agreement, "");
+                showCount("#count_employee_agreement_unread", res.employee_agreement_unread, "");
+                showCount("#count_previous_jobs", res.previous_jobs, "");
+                showCount("#count_quicklist_worker", res.quicklist_worker, "");
+                showCount("#count_quicklist_worker_unread", res.quicklist_worker_unread, "");
+                showCount("#count_find_employee_total", res.find_employee, "");
+                showCount("#count_find_employee_unread", res.find_employee_unread, "");
+                showCount("#count_find_employee_short_total", res.find_employee_short_total, "");
+                showCount("#count_find_employee_short_total_unread", res.find_employee_short_total_unread, "");
+                showCount("#count_find_employee_short_created_jobs", res.find_employee_short_created_jobs, "");
+                showCount("#count_find_employee_short_received_requests", res.find_employee_short_received_requests, "");
+                showCount("#count_find_employee_short_received_requests_unread", res.find_employee_short_received_requests_unread, "");
+                showCount("#count_find_employee_short_agreements", res.find_employee_short_agreements, "");
+                showCount("#count_find_employee_short_agreements_unread", res.find_employee_short_agreements_unread, "");
+                showCount("#count_find_employee_short_previous_jobs", res.find_employee_short_previous_jobs, "");
+                showCount("#count_find_employee_short_quick_list", res.find_employee_short_quick_list, "");
+                showCount("#count_find_employee_short_quick_list_unread", res.find_employee_short_quick_list_unread, "");
+                showCount("#count_find_employee_full_total", res.find_employee_full_total, "");
+                showCount("#count_find_employee_full_total_unread", res.find_employee_full_total_unread, "");
+                showCount("#count_find_employee_full_created_jobs", res.find_employee_full_created_jobs, "");
+                showCount("#count_find_employee_full_received_requests", res.find_employee_full_received_requests, "");
+                showCount("#count_find_employee_full_received_requests_unread", res.find_employee_full_received_requests_unread, "");
+                showCount("#count_find_employee_full_agreements", res.find_employee_full_agreements, "");
+                showCount("#count_find_employee_full_agreements_unread", res.find_employee_full_agreements_unread, "");
+                showCount("#count_find_employee_full_previous_jobs", res.find_employee_full_previous_jobs, "");
+                showCount("#count_find_employee_full_quick_list", res.find_employee_full_quick_list, "");
+                showCount("#count_find_employee_full_quick_list_unread", res.find_employee_full_quick_list_unread, "");
+
+                showCountWithWrapper("#wrap_total_message", "#count_total_message", res.total_message);
+                showCount("#count_unread_message", res.unread_message, "my_unread_message_count");
+                showCount("#count_contacts", res.contacts, "");
+                showCount("#count_unread_contacts", res.unread_contacts, "my_unread_message_count");
+                showCount("#count_contact_requests_new", res.contact_requests, "");
+                showCount("#count_contacts_contractor", res.contacts_contractor, "");
+                showCount("#count_unread_contacts_contractor", res.unread_contacts_contractor, "my_unread_message_count");
+                showCount("#count_contacts_employee", res.contacts_employee, "");
+                showCount("#count_unread_contacts_employee", res.unread_contacts_employee, "my_unread_message_count");
+
+                if (window.ecOrganiserAgg) { window.ecOrganiserAgg(res); }
+            }
+        });
+    }
+
+    
+});
+</script>
+    </div>
+    <!-- End Grid1 div Here -->
+
+
+  </div>
+  <!-- End Contetn Top div Here -->
+
+
+  <div class="clear"></div>
+</div>
+<!-- End wrap Top div Here -->
+
+
+<script type="text/javascript">
+function hasSelectableOption($select){
+    return $select.find('option').filter(function(){
+        var optionValue = $.trim($(this).val());
+        return optionValue !== '' && optionValue !== '0';
+    }).length > 0;
+}
+
+function toggleLocationField(){
+    var hasState = $('#state_id').val() !== '' && $('#state_id').val() !== '0';
+    var hasLocation = $.trim($('#location_search').val()) !== '';
+
+    $('.location-search-field').toggle(hasState || hasLocation);
+
+    if(!(hasState || hasLocation)){
+        $('#location_list').hide();
+    }
+}
+
+function toggleJobMetaFields(scope){
+    var $scope = scope ? $(scope) : $(document);
+
+    $scope.find('.job-title-field').each(function(){
+        var $field = $(this);
+        var $select = $field.find('.specific');
+        var selectedValue = $.trim($select.val());
+        var showField = $select.length && (hasSelectableOption($select) || (selectedValue !== '' && selectedValue !== '0'));
+        $field.toggle(showField);
+    });
+
+    $scope.find('.skills-required-field').each(function(){
+        var $field = $(this);
+        var $skillsBox = $field.find('.form-skills-box');
+        var showField = $skillsBox.find("input[type='checkbox']").length > 0;
+        $field.toggle(showField);
+    });
+}
+
+$("#location_search").keyup(function(){
+    var state_id = $("#state_id").val();
+    var q = $(this).val();
+
+    $("#region_id").val('');
+    $("#suburb_id").val('');
+    $("#selected_type").val('');
+
+    if(state_id=="" || q.length < 3){
+        $("#location_list").hide();
+        return;
+    }
+
+    $.ajax({
+        url: "https://e-contract.com.au/api/search-location",
+        type: "GET",
+        dataType: "json",
+        data: { state_id: state_id, q: q },
+        success: function(res){
+            var html = "";
+
+            if(res.status == 1 && res.data.length > 0){
+
+                $.each(res.data, function(i, row){
+
+                    html += '<li style="padding:6px; cursor:pointer;" '+
+                            'data-type="'+row.type+'" '+
+                            'data-region="'+row.region_id+'" '+
+                            'data-suburb="'+row.suburb_id+'" '+
+                            'data-name="'+row.display_name+'">'+
+                            row.display_f +
+                            '</li>';
+                });
+
+                $("#location_list").html(html).show();
+
+            } else {
+                $("#location_list").hide();
+            }
+        }
+
+
+    });
+});
+
+// select from dropdown
+$(document).on("click", "#location_list li", function(){
+
+    $("#location_search").val($(this).data("name"));
+
+    var type = $(this).data("type");
+    var region_id = $(this).data("region");
+    var suburb_id = $(this).data("suburb");
+
+    $("#selected_type").val(type);
+    $("#region_id").val(region_id);
+
+    if(type == "suburb"){
+        $("#suburb_id").val(suburb_id);
+    } else {
+        $("#suburb_id").val('');
+    }
+
+    $("#location_list").hide();
+    toggleLocationField();
+});
+
+function runkm(){
+
+		$('.nckm tr').remove();
+
+		msi = 0;
+
+		$(".skills-required-field input[type=checkbox]").each(function(dt){
+
+			if($(this).prop("checked")){ msi = msi+','+$(this).val(); }
+
+		});
+
+
+
+		if($('.industry').val()!=''){
+
+
+
+$('.contacts').append('<tr><td><span class="loading"><img class="e-loading" src="https://e-contract.com.au/application/images/e-loading.gif" /></span></td></tr>');
+
+
+
+$.post("https://e-contract.com.au/search/near_km",{msi:msi, industry:$('.industry').val(), specific:$('.specific').val()},function (data){
+
+ 		if(data){ $('.nckm').append(data); }
+
+
+
+		$('.contacts .loading').parent().parent().remove();
+
+  });
+
+}else{$('.nckm').append('<tr><td><span style="color:#f06060">Please select Category</span></td></tr>');}
+
+}
+
+
+
+
+
+
+
+function checkForm(){
+
+
+
+$('.error_signup').remove();
+
+// Subcontractor onboarding choice is mandatory before posting (Yes is disabled until the feature launches)
+if($('#employee_onboarding_pack').length && $('#employee_onboarding_pack').is(':visible')){
+    if($('#employee_onboarding_pack').val() == ''){
+        $('#employee_onboarding_pack').after('<small class="error_signup">Please choose an onboarding option.</small>');
+    }
+}
+
+
+
+/*$( ".about" ).each(function() {
+
+	if(!$(this).is(":hidden")){
+
+		if($(this).val() == ''){
+
+            $(this).after('<small class="error_signup">Required.</small>');
+
+  		}
+
+	}
+
+}); */
+
+
+
+//checking date from to
+
+if($('.from_date').val() != '' && $('.to_date').val() != ''){
+
+ 	 fromdate = $('.from_date').val();   todate = $('.to_date').val(); dt1 = parseInt(fromdate.substring(0, 2), 10);  mon1 = parseInt(fromdate.substring(3, 5), 10);  yr1 = parseInt(fromdate.substring(6, 10), 10); dt2 = parseInt(todate.substring(0, 2), 10); mon2 = parseInt(todate.substring(3, 5), 10); yr2 = parseInt(todate.substring(6, 10), 10);  date1 = new Date(yr1, mon1, dt1);  date2 = new Date(yr2, mon2, dt2);
+
+                    if (date2 < date1) {
+
+						$('.repeat_table1 .from_date').after('<small class="error_signup">To date should be greater than From date.</small>');}
+
+
+
+
+
+}
+
+
+
+//checking date from to
+
+if($('.time_from').val() != '' && $('.time_to').val() != ''){
+
+	if(parseFloat($('.time_from').val()) > parseFloat($('.time_to').val())){
+
+		$('.time_from').after('<small class="error_signup">To time should be greater than From time.</small>');
+
+	}
+
+}
+
+
+
+if($('#title').val() == ''){
+
+	$('#title').after('<small class="error_signup">Required.</small>');
+
+}
+
+if($('#state_id').val() == '0'){
+
+	$('#state_id').after('<small class="error_signup">Required.</small>');
+
+}
+
+if($('#region_id').val() == '' || $('#region_id').val() == '0' || $('#region_id').val() == null){
+
+	$('#location_search').after('<small class="error_signup">Please select location.</small>');
+
+}
+
+if($('.exact_location').val() == ''){
+
+	$('.exact_location').after('<small class="error_signup">Required.</small>');
+
+}
+
+// About / Tools / Vehicle / References / Skills — now optional per locked decisions 2026-06-27
+
+
+
+
+$( ".quantity" ).each(function() {
+
+	if(!$(this).is(":hidden")){
+
+		if($(this).val() == '0'){
+
+            $(this).after('<small class="error_signup">Required.</small>');
+
+  		}
+
+	}
+
+});
+
+
+
+
+$( ".specific" ).each(function() {
+	if(!$(this).is(":hidden")){
+		if($(this).val() == ''){
+            $(this).after('<small class="error_signup">Required.</small>');
+  		}
+	}
+});
+
+
+$( ".industry" ).each(function() {
+	if(!$(this).is(":hidden")){
+		if($(this).val() == ''){
+            $(this).after('<small class="error_signup">Required.</small>');
+  		}
+	}
+});
+
+$( ".from_date" ).each(function() {
+	if(!$(this).is(":hidden")){
+		if($(this).val() == ''){
+            $(this).after('<small class="error_signup">Required.</small>');
+  		}
+	}
+});
+
+$( ".to_date" ).each(function() {
+	if(!$(this).is(":hidden")){
+		if($(this).val() == ''){
+            $(this).after('<small class="error_signup">Required.</small>');
+  		}
+	}
+});
+
+
+$( ".time_from" ).each(function() {
+	if(!$(this).is(":hidden")){
+		if($(this).val() == ''){
+            $(this).after('<small class="error_signup">Required.</small>');
+  		}
+	}
+});
+
+$( ".time_to" ).each(function() {
+	if(!$(this).is(":hidden")){
+		if($(this).val() == ''){
+            $(this).after('<small class="error_signup">Required.</small>');
+  		}
+	}
+});
+
+// A rate basis must be chosen. Outside the .rate loop below on purpose -- with nothing
+// picked the box is hidden, so that loop skips it and would let the job through with no
+// rate answer at all.
+if($('#ecRateBasis:visible').length && (typeof ecRateBasisVal === 'function') && ecRateBasisVal() === ''){
+	$('#ecRateBasis').after('<small class="error_signup">Please choose a rate option.</small>');
+}
+$( ".rate" ).each(function() {
+	if(!$(this).is(":hidden")){
+		// "To be confirmed" posts a deliberately blank rate -- don't demand a number.
+		if(typeof ecRateTbc === 'function' && ecRateTbc()){ return; }
+		var floor = parseFloat($(this).attr('min')) || 0;
+		var v = parseFloat($(this).val());
+		if($(this).val() === '' || isNaN(v) || v < floor){
+            $(this).after('<small class="error_signup">' + ((typeof ecRateMinMessage === 'function') ? ecRateMinMessage(this) : ('Minimum rate is $'+floor.toFixed(2)+'/hr.')) + '</small>');
+  		}
+	}
+});
+
+
+
+
+
+
+	// red-highlight the field wrapper of every flagged message
+	$('.create_job .error_signup').each(function(){ var $ff=$(this).closest('.form-field'); $ff.addClass('has-error'); $ff.find('.field-label .ec-req').first().addClass('ec-fail'); });
+
+	if($('.create_job .error_signup').length > 0){
+		var ecN = $('.create_job .error_signup').length;
+		$('#error_creat_job').addClass('show').text(ecN + ' field' + (ecN > 1 ? 's' : '') + ' still need completing — they’re highlighted in red below.');
+		var $ecFirst = $('.create_job .has-error, .create_job .error_signup').first();
+		if($ecFirst.length){ $("html, body").animate({ scrollTop: $ecFirst.offset().top - 120 }, "slow"); }
+		return false;
+	}
+
+	$('#error_creat_job').removeClass('show').text('');
+	return true;
+
+}
+
+
+
+
+
+$(function() {
+
+$( ".from_date" ).datepicker({ dateFormat: "dd-mm-yy", changeMonth: true, changeYear: true,minDate: '0', maxDate: 5});
+$( 'input[name="date_to[]"]' ).datepicker({ dateFormat: "dd-mm-yy", changeMonth: true, changeYear: true,minDate: '0'});
+
+});
+
+// Required-field "Required" pills + live error-clearing (job-form standard, 2026-06-27)
+$(function(){
+    function ecPill($lbl){ if($lbl.length && $lbl.find('.ec-req').length == 0){ $lbl.append('<span class="ec-req">Required</span>'); } }
+    function ecPillFor(sel){ $(sel).each(function(){ ecPill($(this).closest('.form-field').find('.field-label').first()); }); }
+    ecPillFor('#title, #state_id, #location_search, .exact_location, .industry, .specific, .quantity, .rate, .from_date, .to_date, .time_from, .time_to');
+});
+$('.create_job').on('input change', 'input, select, textarea', function(){
+    var $ff = $(this).closest('.form-field');
+    if($ff.hasClass('has-error')){
+        var v = $.trim('' + $(this).val());
+        if(v != '' && v != '0'){ $ff.removeClass('has-error'); $ff.find('.field-label .ec-req').removeClass('ec-fail'); $ff.find('.error_signup').remove(); $ff.children('.error_signup').remove(); }
+    }
+    var ecN = $('.create_job .error_signup').length;
+    if(ecN == 0){ $('#error_creat_job').removeClass('show').text(''); }
+    else if($('#error_creat_job').hasClass('show')){ $('#error_creat_job').text(ecN + ' field' + (ecN > 1 ? 's' : '') + ' still need completing — they’re highlighted in red below.'); }
+});
+
+
+
+
+
+
+
+
+$(document).ready(function(){
+
+toggleLocationField();
+toggleJobMetaFields(document);
+
+$('#state_id').on('change', function(){
+    toggleLocationField();
+});
+
+$('#location_search').on('change blur', function(){
+    toggleLocationField();
+});
+
+
+
+$('.recived-request-icon a').click(function(){
+
+
+
+   if($(this).children('input.checkbox').is(':checked')){
+
+	   $(this).children('input.checkbox').prop('checked', false);
+
+	   $(this).children('i').removeClass('active');
+
+	 }else{
+
+		$(this).children('input.checkbox').prop('checked', true);
+
+   		$(this).children('i').addClass('active');
+
+	}
+
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$('#state').change(function(){ $('#suburb').html('<option value="0">Any Suburb </option>');
+
+if($(this).val() != ''){ var pmid = $(this).parent();$(pmid).append('<span class="loading"><img class="e-loading" src="../application/images/e-loading.gif" /></span>');
+ $.post("https://e-contract.com.au/myaccount/suburb",{state_id:$(this).val(),id:''},function (data){ $('#suburb').html(data); });
+ $.post("https://e-contract.com.au/myaccount/region",{state_id:$(this).val(),id:''},function (data){ $('#region').html(data); $(pmid).children('.loading').remove();});
+
+ }
+
+});
+
+
+
+$('#region').change(function(){
+
+if($(this).val() != ''){ var pmid = $(this).parent();$(pmid).append('<span class="loading"><img class="e-loading" src="../application/images/e-loading.gif" /></span>');
+
+ $.post("https://e-contract.com.au/myaccount/suburb",{region_id:$(this).val(),id:''},function (data){ $('#suburb').html(data);$(pmid).children('.loading').remove();}); }
+
+});
+
+
+
+
+
+//industry
+
+$('.industry').change(function(){ var cln = $(this).attr('rel'); var $grid = $(this).closest('.form-grid-3'); $('.mspecific'+cln).html('Skills Required');
+
+$('.specific'+cln).html('<option value="0"> Job Title </option>');
+toggleJobMetaFields($grid);
+
+if($(this).val() != ''){ var pmid = $(this).parent();$(pmid).append('<span class="loading"><img class="e-loading" src="../application/images/e-loading.gif" /></span>');
+
+ $.post("https://e-contract.com.au/myaccount/specific",{industry_id:$(this).val(),id:''},function (data){ $('.specific'+cln).html(data);toggleJobMetaFields($grid);$(pmid).children('.loading').remove(); }); }
+
+});
+
+
+
+$('.specific').change(function(){
+
+ var cln = $(this).attr('rel');
+ var $grid = $(this).closest('.form-grid-3');
+ $('.mspecific'+cln).html('Skills Required');
+ toggleJobMetaFields($grid);
+
+ if($(this).val() != ''){ var pmid = $(this).parent();$(pmid).append('<span class="loading"><img class="e-loading" src="../application/images/e-loading.gif" /></span>');
+
+ $.post("https://e-contract.com.au/myaccount/mspecific",{specific_id:$(this).val(),id:''},function (data){ $('.mspecific'+cln).html(data);toggleJobMetaFields($grid);$(pmid).children('.loading').remove();}); }
+
+});
+
+
+
+
+
+});
+
+
+
+$(function(){
+
+
+
+    // add multiple select / deselect functionality
+
+    $("#selectall").click(function () {
+
+          $('.case').prop('checked', this.checked);
+
+    });
+
+
+
+    // if all checkbox are selected, check the selectall checkbox
+
+    // and viceversa
+
+    $(".case").click(function(){
+
+
+
+        if($(".case").length == $(".case:checked").length) {
+
+            $("#selectall").attr("checked", "checked");
+
+        } else {
+
+            $("#selectall").removeAttr("checked");
+
+        }
+
+
+
+    });
+
+});
+
+</script>
+<link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css">
+<script src="//code.jquery.com/ui/1.10.4/jquery-ui.js"></script>
+<style>
+/* --- pop-out multi-select: collapsed trigger --- */
+.ec-msp-trigger{
+  display:flex; flex-wrap:nowrap; align-items:center; gap:6px;
+  /* Rob 2026-08-07 ("make the same change everywhere"): the single-line
+     36px treatment that started on the phone find pages is now the DEFAULT
+     for every page using this picker. */
+  min-height:36px; padding:5px 38px 5px 12px;
+  border:1.5px solid #d1d5db; border-radius:8px; background:#fff;
+  cursor:pointer; position:relative; box-sizing:border-box;
+}
+.ec-msp-trigger:hover, .ec-msp-trigger:focus{ border-color:#ff4136; outline:none; }
+.ec-msp-trigger:after{
+  content:''; position:absolute; right:15px; top:50%;
+  width:8px; height:8px; margin-top:-6px;
+  border-right:2px solid #6b7280; border-bottom:2px solid #6b7280;
+  transform:rotate(45deg);
+}
+.ec-msp-placeholder{ color:#9ca3af; font-size:.9em; }
+/* Real chips (or the placeholder) render inside this wrap, never directly
+   inside .ec-msp-trigger. SINGLE LINE everywhere (Rob 2026-08-07): at most
+   2 real chips, each truncating with an ellipsis instead of wrapping, the
+   "+N" badge carrying the rest -- the treatment born on the phone find
+   pages, now the default for every page. */
+.ec-msp-chips-wrap{
+  display:flex; flex-wrap:nowrap; align-items:center; gap:6px;
+  flex:1 1 auto; min-width:0;
+  max-height:30px; /* 1 chip row; backstop only -- nowrap already prevents a 2nd row */
+  overflow:hidden;
+}
+.ec-msp-chip{
+  display:inline-flex; align-items:center; padding:4px 10px;
+  font-size:.8125em; font-weight:500; line-height:1.3;
+  /* Rob 2026-08-07: the chips shown in the TRIGGER are plain -- no colour
+     once selected and displayed here. The red selected-state stays inside
+     the pop-out modal only (.ec-msp-sel below, untouched). */
+  color:#374151; background:#fff;
+  border:1.5px solid #d1d5db; border-radius:6px;
+}
+.ec-msp-chips-wrap .ec-msp-chip{
+  flex:0 1 auto; min-width:0;
+  max-width:calc(50% - 3px); /* 2 chips share the row so each truncates instead of wrapping */
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.ec-msp-chips-wrap .ec-msp-chip:nth-child(n+3){ display:none; }
+/* "+N" overflow badge, shown everywhere the real-chip cap bites (Rob
+   2026-08-07). It is a flex SIBLING of .ec-msp-chips-wrap (not a child
+   inside it), so the wrap's height clip can never clip the badge. The
+   :empty rule keeps it hidden whenever 2 or fewer chips are selected --
+   syncTrigger() only writes text past the cap, and MSP_MOBILE_CHIP_CAP
+   matches the :nth-child cap above so the number is always honest. */
+.ec-msp-chip-overflow{ display:inline-flex; flex:0 0 auto; }
+.ec-msp-chip-overflow:empty{ display:none !important; }
+
+/* --- pop-out multi-select: overlay + modal (mirrors ec-fmodal) --- */
+.ec-msp-overlay{
+  display:none; position:fixed; top:0; left:0; right:0; bottom:0;
+  background:rgba(17,24,39,.55); z-index:100000;
+  align-items:center; justify-content:center; padding:20px; box-sizing:border-box;
+}
+.ec-msp-overlay.ec-msp-open{ display:flex; }
+.ec-msp{
+  background:#fff; border-radius:14px; box-shadow:0 12px 48px rgba(0,0,0,.28);
+  width:100%; max-width:680px; max-height:85vh;
+  display:flex; flex-direction:column; overflow:hidden;
+  border-top:5px solid #e8281e; box-sizing:border-box;
+}
+.ec-msp-head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:15px 20px; border-bottom:1px solid #eef0f2; flex:0 0 auto;
+}
+.ec-msp-title{ font-size:1rem; font-weight:600; color:#111827; margin:0; }
+.ec-msp-close{
+  background:none; border:none; font-size:1.6rem; line-height:1;
+  color:#9ca3af; cursor:pointer; padding:0 4px;
+}
+.ec-msp-close:hover{ color:#111827; }
+.ec-msp-body{ padding:14px 18px; overflow-y:auto; -webkit-overflow-scrolling:touch; flex:1 1 auto; }
+/* empty-state hint (opt-in via data-popout-empty), e.g. Skills box before a Trade/Role is chosen */
+.ec-msp-empty{ padding:6px 2px; color:#6b7280; font-size:.9em; line-height:1.4; }
+.ec-msp-foot{ padding:14px 18px; border-top:1px solid #eef0f2; flex:0 0 auto; }
+.ec-msp-apply{
+  display:block; width:100%; padding:13px;
+  background:#e8281e; color:#fff; font-size:.95rem; font-weight:700;
+  text-align:center; border:none; border-radius:9px; cursor:pointer;
+}
+.ec-msp-apply:hover{ background:#c41e16; }
+
+/* The moved box shows its FULL list inside the modal (no cramped scroll window).
+   NB: the box also carries the .checkbox class, which pins height:105px + its own
+   scroll — we must unset height/overflow here so the box grows to its content and
+   the modal body handles any scrolling. */
+.ec-msp-body .form-skills-box{
+  height:auto !important; max-height:none !important; width:auto !important;
+  overflow:visible !important;
+  border:none !important; background:transparent !important;
+  padding:0 !important; opacity:1 !important; z-index:auto !important;
+  display:block !important;
+}
+
+/* The whole chip is the tap target, and it shows a reliable "selected" highlight
+   via the .ec-msp-sel class (not the CSS :has() selector, which some browsers
+   lack) so you can see what's ticked without hunting for the small checkbox. */
+.ec-msp-body .form-skills-box label{ cursor:pointer; }
+.ec-msp-body .form-skills-box label input[type="checkbox"]{ pointer-events:none; }
+.ec-msp-body .form-skills-box label.ec-msp-sel{
+  border-color:#ff4136 !important; background:#fff5f5 !important;
+  color:#ff4136 !important; font-weight:500;
+}
+
+body.ec-msp-noscroll{ overflow:hidden; }
+
+@media (max-width:560px){
+  /* Phone: box grows to fit the options shown, but is capped at 577px tall so
+     it stays inside the screen with the page still visible behind it. */
+  .ec-msp-overlay{ padding:10px; align-items:center; }
+  /* AGREED SPEC (tag popout-final-2026-07-04): 10px margin, 577px max height.
+     max-width is the ONLY change (Rob 2026-08-07, "still wider than the
+     screen"): 100% resolves against the PAGE, so if anything on the page is
+     wider than the phone the fixed overlay stretches with it and the modal
+     follows. 100vw is the SCREEN, so the modal can never exceed it -- minus
+     the same 10px margin each side. Height and margin untouched. */
+  .ec-msp{ max-width:calc(100vw - 20px); max-height:577px; border-radius:14px; }
+}
+</style>
+<script type="text/javascript">
+(function($){
+  if(typeof $ === 'undefined'){ return; }
+
+  function chipText($lbl){
+    var $c = $lbl.clone();
+    $c.find('input').remove();
+    return $.trim($c.text());
+  }
+
+  // Remove stray text nodes (e.g. AJAX "Select Regions" / "Skills I Have" labels)
+  // so only the option chips show inside the pop-out.
+  function stripStrayText($box){
+    $box.contents().filter(function(){
+      return this.nodeType === 3 && $.trim(this.nodeValue) !== '';
+    }).remove();
+  }
+
+  // Reflect each checkbox's state onto its whole chip (label) so the selected
+  // state is visible regardless of :has() support.
+  function markSelected($box){
+    $box.find('label').each(function(){
+      var $l = $(this);
+      $l.toggleClass('ec-msp-sel', $l.find('input[type="checkbox"]').prop('checked') === true);
+    });
+  }
+
+  function syncTrigger($chipsWrap, $overflowBadge, $box, placeholder){
+    var chips = [];
+    $box.find('input[type="checkbox"]:checked').each(function(){
+      var $lbl = $(this).closest('label');
+      var t = $lbl.length ? chipText($lbl) : '';
+      if(t !== ''){ chips.push(t); }
+    });
+    $chipsWrap.empty();
+    if(chips.length === 0){
+      $chipsWrap.append($('<span class="ec-msp-placeholder"></span>').text(placeholder));
+      $overflowBadge.text('');
+    } else {
+      for(var i = 0; i < chips.length; i++){
+        $chipsWrap.append($('<span class="ec-msp-chip"></span>').text(chips[i]));
+      }
+      // Additive, opt-in "+N" overflow badge for pages that cap how many REAL
+      // chips they show (e.g. phone Find Work / Find Worker). Text stays empty
+      // (and so hidden, see the :empty rule) unless a page's CSS both reveals
+      // the badge AND hides real chips past the same cap -- MSP_MOBILE_CHIP_CAP
+      // must match that page's CSS :nth-child cap so the number stays honest
+      // (exactly this many real chips are ever shown, so total-cap is exact,
+      // never an over- or under-count).
+      var MSP_MOBILE_CHIP_CAP = 2;
+      if(chips.length > MSP_MOBILE_CHIP_CAP){
+        $overflowBadge.text('+' + (chips.length - MSP_MOBILE_CHIP_CAP));
+      } else {
+        $overflowBadge.text('');
+      }
+    }
+  }
+
+  function enhance($box){
+    if($box.data('ecMspDone')){ return; }
+    $box.data('ecMspDone', true);
+
+    var title = $box.attr('data-popout-title');
+    if(!title){ title = $box.closest('.form-field').find('.field-label').first().text(); }
+    title = $.trim(title) || 'Select';
+    var placeholder = $box.attr('data-popout-placeholder') || ('Select ' + title.toLowerCase());
+
+    var $trigger = $('<div class="ec-msp-trigger" tabindex="0" role="button" aria-haspopup="dialog"></div>');
+    var $chipsWrap = $('<div class="ec-msp-chips-wrap"></div>');
+    var $overflowBadge = $('<span class="ec-msp-chip ec-msp-chip-overflow"></span>');
+    $trigger.append($chipsWrap).append($overflowBadge);
+    var $overlay = $(
+      '<div class="ec-msp-overlay">' +
+        '<div class="ec-msp" role="dialog" aria-modal="true">' +
+          '<div class="ec-msp-head"><h3 class="ec-msp-title"></h3>' +
+            '<button type="button" class="ec-msp-close" aria-label="Close">&times;</button></div>' +
+          '<div class="ec-msp-body"></div>' +
+          '<div class="ec-msp-foot"><button type="button" class="ec-msp-apply">Apply</button></div>' +
+        '</div>' +
+      '</div>');
+    $overlay.find('.ec-msp-title').text(title);
+
+    // Insert the trigger AND the overlay right where the box lives, then move the
+    // (unchanged) box into the overlay body. Keeping everything in the box's
+    // original spot means the box stays a descendant of its own field/wrapper, so
+    // any page logic that shows/hides the field by looking for .form-skills-box
+    // inside it (e.g. toggleJobMetaFields) — and the form submission — keeps working.
+    $box.before($trigger);
+    $box.before($overlay);
+    $overlay.find('.ec-msp-body').append($box);
+
+    // Optional empty-state hint: shown in the body ONLY while the box has no
+    // checkboxes yet (e.g. the Skills box before a Trade/Role is picked, so the
+    // user knows why it's empty). Opt-in per box via data-popout-empty. It is a
+    // body sibling of the box (not a child), so AJAX .html() refills of the box
+    // never remove it; refresh() toggles its visibility by the checkbox count.
+    var emptyMsg = $.trim($box.attr('data-popout-empty') || '');
+    var $emptyHint = null;
+    if(emptyMsg){
+      $emptyHint = $('<div class="ec-msp-empty"></div>').text(emptyMsg);
+      $overlay.find('.ec-msp-body').append($emptyHint);
+    }
+
+    var observer = null;
+    function refresh(){
+      if(observer){ observer.disconnect(); }
+      stripStrayText($box);
+      markSelected($box);
+      syncTrigger($chipsWrap, $overflowBadge, $box, placeholder);
+      if($emptyHint){ $emptyHint.toggle($box.find('input[type="checkbox"]').length === 0); }
+      if(observer){ observer.observe($box.get(0), { childList:true }); }
+    }
+
+    function open(){ $overlay.addClass('ec-msp-open'); $('body').addClass('ec-msp-noscroll'); }
+    function close(){
+      $overlay.removeClass('ec-msp-open');
+      $('body').removeClass('ec-msp-noscroll');
+      refresh(); // every close reflects the current ticks in the collapsed trigger
+    }
+
+    // Toggle THIS chip's own checkbox on click. We do NOT rely on the native
+    // label/for behaviour: job forms render several boxes with duplicate ids
+    // (a hidden repeat template + the visible rows), so a label's for= can target
+    // the wrong, hidden checkbox. Toggling the nested input directly is
+    // duplicate-id-proof and makes the whole chip one reliable tap target.
+    // (The checkbox has pointer-events:none, so every click lands on the label.)
+    $box.on('click', 'label', function(e){
+      var cb = $(this).find('input[type="checkbox"]').get(0);
+      if(!cb){ return; }
+      e.preventDefault();
+      cb.checked = !cb.checked;
+      $(cb).trigger('change');
+    });
+
+    // Reflect the checkbox state onto the whole chip immediately.
+    $box.on('change', 'input[type="checkbox"]', function(){
+      $(this).closest('label').toggleClass('ec-msp-sel', this.checked);
+    });
+
+    $trigger.on('click', open);
+    $trigger.on('keydown', function(e){
+      if(e.which === 13 || e.which === 32){ e.preventDefault(); open(); }
+    });
+    $overlay.find('.ec-msp-apply').on('click', close);
+    $overlay.find('.ec-msp-close').on('click', close);
+    $overlay.on('click', function(e){ if(e.target === this){ close(); } });
+    $(document).on('keydown', function(e){
+      if(e.which === 27 && $overlay.hasClass('ec-msp-open')){ close(); }
+    });
+
+    // Re-sync the collapsed trigger whenever AJAX refills the box.
+    if(window.MutationObserver){
+      observer = new MutationObserver(function(){ refresh(); });
+    }
+    refresh();
+  }
+
+  // Enhance every un-enhanced pop-out box within root (default: whole document).
+  function enhanceWithin(root){
+    var $root = (root && root.jquery) ? root : $(root || document);
+    $root.find('.form-skills-box[data-popout]').each(function(){ enhance($(this)); });
+    if($root.is('.form-skills-box[data-popout]')){ enhance($root); }
+  }
+
+  // Strip the pop-out wrapping from any enhanced boxes inside root and restore the
+  // plain box to its place. Use this on a freshly-cloned block (whose cloned trigger
+  // is dead) so it can be re-enhanced cleanly with enhanceWithin().
+  function resetWithin(root){
+    $(root).find('.ec-msp-trigger').each(function(){
+      var $trigger = $(this);
+      var $overlay = $trigger.next('.ec-msp-overlay');
+      var $box = $overlay.find('.form-skills-box').first();
+      if($box.length){
+        $box.removeData('ecMspDone');
+        $trigger.before($box);
+      }
+      $overlay.remove();
+      $trigger.remove();
+    });
+  }
+
+  window.ecPopoutMultiselect = { enhance: enhanceWithin, reset: resetWithin };
+
+  $(function(){ enhanceWithin(document); });
+
+})(window.jQuery);
+</script>
+ <!---End-content---->
+
+	 </div>
+
+	  <!---Footer---->
+<footer class="ec-footer">
+                <div class="ec-footer-main">
+        <div class="ec-footer-wrap">
+            <div class="ec-footer-grid">
+                <div class="ec-footer-brand">
+                    <a class="ec-footer-logo" href="https://e-contract.com.au/">
+                        <img src="https://e-contract.com.au/application/images/logo-footer-transparent.png" alt="e-contract.com.au">
+                    </a>
+                    <p class="ec-footer-summary">Find Work or Labour when you need it. Our goal is to assist YOU &mdash; connecting contractors, workers and employees across Australia.</p>
+                    <p class="ec-footer-copy">e-contract.com.au &copy; 2026 All Rights Reserved</p>
+                </div>
+
+                <div class="ec-footer-column">
+                    <h3 class="ec-footer-title">Help &amp; Info</h3>
+                    <ul class="ec-footer-links">
+                        <li><a href="https://e-contract.com.au/tips-hints">Site Info / FAQ</a></li>
+                        <li><a href="https://e-contract.com.au/terms-condition">Terms and Conditions</a></li>
+                        <li><a href="https://e-contract.com.au/privacy-policy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                
+                <div class="ec-footer-column">
+                    <h3 class="ec-footer-title">Contact Us</h3>
+                    <a class="ec-footer-button" href="https://e-contract.com.au/feedback">Feedback</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script type="text/javascript">
+
+window.ecUserLoggedIn = false;
+
+window.ecRequireLoginAlert = function(event){
+    if(window.ecUserLoggedIn){
+        return false;
+    }
+
+    if(event){
+        if(typeof event.preventDefault === 'function'){
+            event.preventDefault();
+        }
+        if(typeof event.stopImmediatePropagation === 'function'){
+            event.stopImmediatePropagation();
+        }
+        if(typeof event.stopPropagation === 'function'){
+            event.stopPropagation();
+        }
+    }
+
+    if(typeof window.show_msg === 'function'){
+        window.show_msg('body', '<a href="https://e-contract.com.au/user/login">Please Sign up / Login</a>');
+    }else{
+        alert('Please Login / Sign up');
+    }
+
+    return true;
+};
+
+window.ecFindLoginRequiredTarget = function(target){
+    var current = target;
+
+    while(current && current !== document){
+        if(current.nodeType !== 1){
+            current = current.parentNode;
+            continue;
+        }
+
+        if(current.disabled){
+            return null;
+        }
+
+        if(current.hasAttribute('data-requires-login')){
+            return current;
+        }
+
+        if(typeof current.matches === 'function' && current.matches('button.send_message, button.send_message_button, button.job_apply, button.hire_worker, a.hire_worker')){
+            return current;
+        }
+
+        var href = (typeof current.getAttribute === 'function' && current.getAttribute('href')) || '';
+        var onclick = (typeof current.getAttribute === 'function' && current.getAttribute('onclick')) || '';
+        var label = (typeof current.getAttribute === 'function' && current.getAttribute('data-login-label')) || current.value || current.textContent || '';
+
+        href = href.toLowerCase();
+        onclick = onclick.toLowerCase();
+        label = label.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').toLowerCase();
+
+        // NOTE: links TO create_job / create_quick_job are intentionally NOT gated here.
+        // Guests are allowed to view those pages to see what they'll get; the gate now
+        // lives on the on-page "Publicly post" / "Send to contacts" buttons, which carry
+        // data-requires-login (matched above).
+
+        if(href.indexOf('send=hire') !== -1 || onclick.indexOf('send=hire') !== -1){
+            return current;
+        }
+
+        current = current.parentElement || current.parentNode;
+    }
+
+    return null;
+};
+
+document.addEventListener('click', function(event){
+    var target = event.target;
+
+    if(!target){
+        return;
+    }
+
+    if(target.nodeType === 3){
+        target = target.parentNode;
+    }
+
+    if(!target){
+        return;
+    }
+
+    var actionButton = window.ecFindLoginRequiredTarget(target);
+
+    if(!actionButton || actionButton.disabled){
+        return;
+    }
+
+    window.ecRequireLoginAlert(event);
+}, true);
+
+
+ function check_friend(){
+
+	  $('.error_signup').remove();
+
+	  	
+
+		if($('#to').val() == ''){			
+
+			$('#to').after('<small class="error_signup">Please enter friends email.</small>');
+
+		}
+
+		if($('#toname').val() == ''){			
+
+			$('#toname').after('<small class="error_signup">Please enter friends name.</small>');
+
+		}
+
+		if($('#message').val() == ''){			
+
+			$('#message').after('<small class="error_signup">Please enter message.</small>');
+
+		}	
+
+		
+
+		if($('.error_signup').length>0){ return false; }else{ 
+
+            $('#message').after('<small class="error_signup">Sending...</small>');
+
+			$.post("https://e-contract.com.au/myaccount/friend_network",{to:$('#to').val(),toname:$('#toname').val(),url:$('.url').val(),message:$('#message').val()},function (data){ $('.error_signup').remove();
+
+				if(data == 1) $('#to').after('<small class="error_signup">E-mail is not valid</small>');
+
+				else if(data == 2){ $('#to').val('');$('#toname').val(''); $('#message').val(''); $('#message').after('<small class="error_signup">Message has been sent</small>'); }
+
+				else if(data == 3) $('#message').after('<small class="error_signup">Please login</small>');else alert(data);
+
+			});
+
+		
+
+		}
+
+		return false;
+
+	}
+
+ 
+
+$(document).ready(function(){
+
+
+
+
+
+	$('.invitef').click(function(){ $("html, body").animate({ scrollTop: 100 }, "slow");
+
+	   $('#invitef').show(); $('.url').val($(this).attr('rel'));
+
+	
+
+	});
+
+var aAnimate = $(".aanimate");
+aAnimate.each(function (i) {
+			var li = $(this);
+			if (li.is(':visible')) {
+    			setTimeout(function () {
+    				li.addClass('visible-animation');
+    			}, 200 * i); // delay 200 ms	
+		    }
+		});
+
+
+});
+
+
+var allMods = $(".animate");
+	$(document).scroll(function (event) {
+		
+		allMods.each(function (i) {
+			var li = $(this);
+			if (li.is(':visible')) {
+    			setTimeout(function () {
+    				li.addClass('visible-animation');
+    			}, 200 * i); // delay 200 ms	
+		    }
+		});
+		
+
+	});
+
+</script>
+
+
+<img class="ec-preload-image" src="https://e-contract.com.au/application/images/e-loading.gif" alt="" />
+
+<script async src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+$(document).ready(function(){
+    function showFallbackLoader(){
+        if($('#ec-page-loader').length){
+            return;
+        }
+
+        $('body').append('<div id="ec-page-loader" class="ec-page-loader"><img src="https://e-contract.com.au/application/images/e-loading.gif" alt="Loading..."></div>');
+    }
+
+    function closeFallbackLoader(){
+        $('#ec-page-loader').remove();
+    }
+
+    // Hard backstop: close any loader that is still up. Called on the safety timer
+    // and on hashchange so the loader can never get permanently stuck even if it was
+    // opened on a navigation that never actually unloaded the page.
+    function forceCloseLoader(){
+        if(typeof Swal !== 'undefined' && typeof Swal.close === 'function'){
+            Swal.close();
+        }
+        closeFallbackLoader();
+    }
+
+    // Global helper – any page can call this before programmatic redirects
+    window.showPageLoader = function(){
+        // Safety net: if a real navigation happens the page unloads and this timer
+        // dies with it. If it does NOT (blocked nav, same-page link, JS error), the
+        // timer fires and clears the loader so it is never stuck on screen forever.
+        window.clearTimeout(window.ecLoaderSafetyTimer);
+        window.ecLoaderSafetyTimer = window.setTimeout(forceCloseLoader, 12000);
+
+        if(typeof Swal === 'undefined' || typeof Swal.fire !== 'function'){
+            showFallbackLoader();
+            return;
+        }
+
+        closeFallbackLoader();
+
+        Swal.fire({
+            html: '<img class="ec-loader-image" src="https://e-contract.com.au/application/images/e-loading.gif" alt="Loading...">',
+            allowOutsideClick:  false,
+            allowEscapeKey:     false,
+            showConfirmButton:  false,
+            background:         'transparent',
+            backdrop:           'rgba(255,255,255,0.8)',
+            customClass:        {
+                container: 'swal-loader-container',
+                popup: 'swal-no-shadow'
+            }
+        });
+    };
+
+    // Show loader on internal link clicks
+    $(document).on('click', 'a', function(e){
+
+        // Skip if another handler already prevented navigation
+        if(e.isDefaultPrevented()) return;
+
+        var href = $(this).attr('href');
+
+        // Skip non-navigation links
+        if(!href || href === '#' || href === '' || href.indexOf('javascript:') === 0) return;
+
+        // Skip links that open in a new tab
+        if($(this).attr('target') === '_blank') return;
+
+        // Allow individual links to opt-out with data-no-loader
+        if($(this).data('no-loader')) return;
+
+        // Skip same-document navigations: a link whose only difference from the
+        // current URL is the #fragment (e.g. myaccount/contacts#employees) does NOT
+        // reload the page, it just scrolls. Showing the loader here would leave it on
+        // screen forever because no page-unload ever tears it down. Compare the
+        // anchor's RESOLVED location parts (the browser fills these in for <a>).
+        if(this.hash &&
+           this.pathname === window.location.pathname &&
+           this.search   === window.location.search &&
+           this.hostname === window.location.hostname){
+            return;
+        }
+
+        window.showPageLoader();
+    });
+
+    // Show loader on form submissions
+    $(document).on('submit', 'form', function(e){
+        if(e.isDefaultPrevented()) return;
+        window.showPageLoader();
+    });
+
+    // A #fragment navigation does not unload the page, so close the loader the moment
+    // the hash changes — instant backstop in case a loader was ever shown for one.
+    $(window).on('hashchange', function(){
+        window.clearTimeout(window.ecLoaderSafetyTimer);
+        forceCloseLoader();
+    });
+
+});
+
+// Close loader when returning via back / forward button (bfcache)
+window.addEventListener('pageshow', function(event){
+    if(event.persisted){
+        if(typeof Swal !== 'undefined'){
+            Swal.close();
+        }
+
+        var fallback = document.getElementById('ec-page-loader');
+        if(fallback && fallback.parentNode){
+            fallback.parentNode.removeChild(fallback);
+        }
+    }
+});
+</script>
+
+
+<!-- Enable browser-native spellcheck on every free-text textarea that hasn't opted out -->
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var t = document.querySelectorAll('textarea:not([spellcheck])');
+  for (var i = 0; i < t.length; i++){ t[i].spellcheck = true; }
+});
+</script>
+
+  </body>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZNR5GHQBC6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-ZNR5GHQBC6');
+  
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "q1fi0c91nl");
+</script>
+
+
 </html>
