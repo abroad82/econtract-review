@@ -24,8 +24,8 @@
 <!--link href='http://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' type='text/css'-->
 
 <link href="https://e-contract.com.au/favicon.ico" rel="icon" type="image/x-icon" />
-<link href="https://e-contract.com.au/application/css/front_css/style.css?v=1793371492" rel="stylesheet" type="text/css" /><link href="https://e-contract.com.au/application/css/front_css/font-awesome.css?v=1.0" rel="stylesheet" type="text/css" /><link href="https://e-contract.com.au/application/css/front_css/font-awesome.min.css?v=1.0" rel="stylesheet" type="text/css" /><script type="text/javascript" src="https://e-contract.com.au/application/js/front_js/jquery.min.1.11.0.js" charset="utf-8"></script>
-<!--script src="http://code.jquery.com/jquery-1.11.0.min.js?id=1796421797"></script-->
+<link href="https://e-contract.com.au/application/css/front_css/style.css?v=1796464335" rel="stylesheet" type="text/css" /><link href="https://e-contract.com.au/application/css/front_css/font-awesome.css?v=1.0" rel="stylesheet" type="text/css" /><link href="https://e-contract.com.au/application/css/front_css/font-awesome.min.css?v=1.0" rel="stylesheet" type="text/css" /><script type="text/javascript" src="https://e-contract.com.au/application/js/front_js/jquery.min.1.11.0.js" charset="utf-8"></script>
+<!--script src="http://code.jquery.com/jquery-1.11.0.min.js?id=1796508183"></script-->
 
 <script>
 $( document ).ready(function() {
@@ -69,7 +69,7 @@ $(function(){
 <script>
 /* CSRF: auto-attach token to AJAX POSTs AND form POSTs (security P1; inert until csrf_protection=TRUE) */
 (function(){ if(typeof jQuery==='undefined'){return;} var name='ci_csrf_token';
-  function tok(){ var m=document.cookie.match(/(?:^|; )ci_csrf_token=([^;]+)/); return m?decodeURIComponent(m[1]):'9fb76fbe12b5a98ebf105c8b2720a735'; }
+  function tok(){ var m=document.cookie.match(/(?:^|; )ci_csrf_token=([^;]+)/); return m?decodeURIComponent(m[1]):'4e777473210be8bcedbb027b1a6403f6'; }
   jQuery.ajaxSetup({ beforeSend:function(xhr,s){ if((s.type||s.method||'').toUpperCase()==='POST'){ var v=tok();
     if(typeof s.data==='string'){ s.data+=(s.data?'&':'')+name+'='+encodeURIComponent(v); }
     else if(window.FormData && s.data instanceof FormData){ s.data.append(name,v); }
@@ -147,6 +147,8 @@ $(function(){
       .top-nav li.tn-has-dd .tn-dropdown li{display:block;float:none;margin:0;width:auto;}
       .top-nav li.tn-has-dd .tn-dropdown a{display:block;margin:0;padding:9px 14px;border-radius:7px;font-size:14px;font-weight:500;line-height:1.2;color:#222;white-space:nowrap;}
       .top-nav li.tn-has-dd .tn-dropdown a:hover{background:#f6f6f7;}
+      /* Row count badge — same look + counts as the phone sheet's .ec-psheet-dot (Rob 2026-11-07). */
+      .top-nav li.tn-has-dd .tn-dropdown .tn-dd-dot{display:none;float:right;margin-left:14px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff4136;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-sizing:border-box;}
       </style>
       <script>
       (function(){
@@ -355,6 +357,59 @@ $(function(){
     </table>
   </form>
 </div>
+<style>
+.ec-pgb{position:sticky;top:0;z-index:900;background:#fff;border-bottom:1px solid #e5e7eb;height:44px;box-sizing:border-box;margin:-35px 0 20px;}
+/* Inner row reuses the real .wrap > .content_top > .grid1 so it lines up with the page's content column at every width; only vertical spacing is neutralised. */
+.ec-pgb .ec-pgb-in{margin-top:0;margin-bottom:0;transition:none;-moz-transition:none;-webkit-transition:none;}
+.ec-pgb .ec-pgb-in .content_top{margin-top:0;margin-bottom:0;padding:0;}
+.ec-pgb .ec-pgb-in .grid1{display:flex;align-items:center;height:43px;box-sizing:border-box;gap:6px;margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0;}
+.ec-pgb .ec-pgb-back{display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:#374151;text-decoration:none;white-space:nowrap;}
+.ec-pgb .ec-pgb-back{margin-left:-7px;}
+.ec-pgb .ec-pgb-back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.ec-pgb .ec-pgb-div{width:1px;height:16px;background:#d1d5db;margin:0 6px;flex:0 0 auto;}
+.ec-pgb h1.ec-pgb-t,.ec-pgb div.ec-pgb-t{margin:0;padding:0;border:0;font-size:17px;line-height:1.2;font-weight:700;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;text-transform:none;letter-spacing:0;}
+.ec-pgb .ec-pgb-me{display:none;}
+.ec-pgb .ec-pgb-auto{display:none;}
+@media (max-width:768px){
+.ec-pgb{margin:-15px 0 12px;}
+.ec-pgb .ec-pgb-in{width:auto;margin:0;}
+.ec-pgb .ec-pgb-in .content_top{display:block;max-width:none;}
+.ec-pgb .ec-pgb-in .grid1{width:auto;margin:0;padding:0 12px 0 14px;}
+.ec-pgb .ec-pgb-back{margin-left:0;}
+.ec-pgb h1.ec-pgb-t,.ec-pgb div.ec-pgb-t{font-size:16px;}
+.ec-pgb a.ec-pgb-auto{display:inline-flex;}
+.ec-pgb span.ec-pgb-auto{display:block;}
+.ec-pgb .ec-pgb-me{display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#FDE8E6;color:#A31A12;font-weight:800;font-size:13px;text-decoration:none;}
+.ec-pgb .ec-pgb-me svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.ec-pgb ~ .wrap{margin-top:0;padding-top:0;}
+.ec-pgb ~ .wrap .content_top{margin-top:0;padding-top:0;}
+}
+/* sticky rows on the pages that carry the banner stick just below it */
+.ec-pgb ~ .wrap .mj2-chips{top:44px;}
+.ec-pgb ~ .wrap .hj-ss{top:44px;}
+.ec-pgb ~ .wrap .mj2-ss{top:44px;}
+.ec-pgb ~ .fsub{top:52px;}
+/* Optional callers' classes (pgb_wrap_class / pgb_top_class / pgb_col_class): computer-width mirrors of each page's own narrowed column. Vertical spacing stays neutral. */
+.ec-pgb .ec-pgb-in.wrap{padding-top:0;padding-bottom:0;min-height:0;background:none;border:0;box-shadow:none;}
+@media (min-width:769px){
+.ec-pgb .ec-pgb-in.ec-pgb-w640{width:100%;max-width:640px;box-sizing:border-box;}
+.ec-pgb .ec-pgb-in.ec-pgb-pad16{padding-left:16px;padding-right:16px;}
+.ec-pgb .ec-pgb-in.ec-pgb-w640 .content_top{display:block;gap:0;}
+.ec-pgb .ec-pgb-in.ec-pgb-w640 .grid1{width:100%;}
+.ec-pgb .ec-pgb-in .grid1.ec-pgb-w720{width:100%;max-width:720px;margin-left:auto;margin-right:auto;padding-left:12px;padding-right:12px;box-sizing:border-box;}
+.ec-pgb .ec-pgb-in .content_top.ec-pgb-flat{gap:0;}
+.ec-pgb .ec-pgb-in .grid1.ec-pgb-w560{width:100%;max-width:560px;}
+.ec-pgb .ec-pgb-in .grid1.ec-pgb-w560.ec-pgb-mid{margin-left:auto;margin-right:auto;}
+}
+/* Create a Job prints no .wrap: close the gap under the banner (was .cjv3 padding-top 20 + .cjv3-body padding-top 14 on top of the banner's own 12 phone / 20 computer). */
+.ec-pgb ~ .cjv3{padding-top:0;}
+.ec-pgb ~ .cjv3 > .cjv3-card > .cjv3-body{padding-top:0;}
+</style>
+<div class="ec-pgb">
+<div class="ec-pgb-in wrap"><div class="content_top ec-pgb-flat"><div class="grid1 ec-pgb-w560">
+<h1 class="ec-pgb-t">Create a Job</h1>
+<a class="ec-pgb-me" href="https://e-contract.com.au/user/edit_profile" aria-label="My profile" onclick="var b=document.querySelector('.ec-bottombar .ec-bb-profile');if(b&amp;&amp;b.offsetHeight&gt;0){b.click();return false;}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+</div><div class="clear"></div></div></div></div>
 <style>
 .cjv3{ --bg:#F7F6F3; --card:#FFFFFF; --ink:#2B2B2B; --ink-2:#6B6B66; --ink-3:#9A9A93;
   --line:#E4E2DC; --red:#C7362B; --green:#4A6741; --radius:12px;
@@ -584,17 +639,18 @@ body.cjv3-modal-open{ overflow:hidden; }
 .cjv3-typebtn:disabled, .cjv3-whobtn:disabled{ cursor:default; opacity:.45; background:#fff !important; }
 .cjv3-typebtn.cjv3-on:disabled, .cjv3-whobtn.cjv3-on:disabled{ opacity:1; }
 .cjv3-lock-note{ font-weight:400; color:var(--ink-3); font-size:11px; margin-left:4px; }
+/* DP1 29 Nov 2026: after the first real submit the post buttons grey out (no colour change). */
+.cjv3-sending #ecPublishBtn, .cjv3-sending .stc-send, .cjv3-sending #cjv3SaveEditBtn{ opacity:.55; pointer-events:none; cursor:default; }
 </style>
 <div class="cjv3">
   <div class="cjv3-card">
     <div class="cjv3-body">
-                  <h1 class="cjv3-h1">Create a Job</h1>
-            
+                        
       <div class="signnup-pop" style="display:none;">
         <span id="errorVal"></span>
       </div>
 
-            <form id="cjv3Form" action="https://e-contract.com.au/myaccount/insert_update_job" method="post" enctype="multipart/form-data" novalidate onsubmit="return cjv3CheckForm();">
+            <form id="cjv3Form" action="https://e-contract.com.au/myaccount/insert_update_job" method="post" enctype="multipart/form-data" novalidate onsubmit="return cjv3CheckForm() && cjv3LockSubmit();">
         <input type="hidden" name="return_path" value="" />
         <input type="hidden" name="job_for" id="cjv3JobFor" value="for_contractor" />
         <input type="hidden" name="job_type" id="cjv3JobType" value="4" />
@@ -604,13 +660,14 @@ body.cjv3-modal-open{ overflow:hidden; }
         <div id="cjv3FormBody">
 
                     <div class="cjv3-jb">
+                        <div class="cjv3-sec cjv3-sec-basics">
             <div class="cjv3-jb-title">Job basics</div>
 
             <div class="cjv3-jb-fieldgap">
               <label class="field-label">Primary Role <span class="cjv3-req">*</span> <span class="cjv3-fl-hint">Select 1</span></label>
               <div id="trade-field" class="cjv3-pick form-field">
                                 <input type="text" id="trade_finder"
-                       name="ec_tradefind_0bd924752f" value=""
+                       name="ec_tradefind_3277901dbf" value=""
                        placeholder="Type trade, skill or ticket" autocomplete="off" autocorrect="off" autocapitalize="off"
                        spellcheck="false" readonly onfocus="this.removeAttribute('readonly');" ontouchstart="this.removeAttribute('readonly');" />
                 <div id="trade_pill" class="cjv3-pill" style="display:none;"><span id="trade_pill_label"></span><span class="cjv3-pill-x" id="trade_pill_x">&times;</span></div>
@@ -636,7 +693,7 @@ body.cjv3-modal-open{ overflow:hidden; }
 
             <div id="location-field" class="form-field location-search-field" style="position:relative;margin-top:7px;">
               <label class="field-label">Job Location <span class="cjv3-req">*</span></label>
-              <input type="text" id="location_search" name="ec_locfind_78251a7ef6" value="" placeholder="Type a suburb..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly');" ontouchstart="this.removeAttribute('readonly');" />
+              <input type="text" id="location_search" name="ec_locfind_a851fa9291" value="" placeholder="Type a suburb..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly');" ontouchstart="this.removeAttribute('readonly');" />
               <input type="hidden" name="state_id" id="state_id" value="">
               <input type="hidden" name="region_id" id="region_id" value="">
               <input type="hidden" name="suburb_id" id="suburb_id" value="">
@@ -644,7 +701,7 @@ body.cjv3-modal-open{ overflow:hidden; }
               <ul id="location_list" style="border:1px solid #ccc; display:none; max-height:200px; overflow:auto; position:absolute; top:62px; left:0; right:0; background:#FFF; z-index:9999;"></ul>
             </div>
 
-                        <div class="form-field" id="cjv3TypeRow" style="margin-top:7px;">
+                                    <div class="form-field" id="cjv3TypeRow" style="margin-top:7px;">
               <label class="field-label">Job Type <span class="cjv3-req">*</span></label>
               <div class="cjv3-typeseg" id="cjv3TypeSeg">
                 <button type="button" class="cjv3-typebtn" data-cjtype="short">Short Term</button>
@@ -670,6 +727,8 @@ body.cjv3-modal-open{ overflow:hidden; }
               <input type="hidden" name="cj_who" id="cjv3Who" value="both" disabled="disabled" />
             </div>
             
+            </div>
+            <div class="cjv3-sec cjv3-sec-when">
             <div class="form-field" style="margin-top:7px;">
               <label class="field-label">When <span class="cjv3-req">*</span></label>
               <button type="button" class="cjv3-when-btn" id="cjv3WhenBtn" onclick="window.cjv3Open('When');">
@@ -677,6 +736,8 @@ body.cjv3-modal-open{ overflow:hidden; }
               </button>
             </div>
 
+            </div>
+            <div class="cjv3-sec cjv3-sec-desc">
             <div class="form-grid cjv3-lh labour_hire" style="margin-top:7px;">
               <div class="form-field full-width">
                 <label class="field-label">Job Description</label>
@@ -689,7 +750,8 @@ body.cjv3-modal-open{ overflow:hidden; }
                 <textarea name="quote_about" class="about" id="quote_about" rows="3" placeholder="Small job description here" style="width:100%;resize:vertical;"></textarea>
               </div>
             </div>
-                      </div>
+                        </div>
+          </div>
 
                               <style>
           #cjv3RowDetails{ background:#fff; border-radius:14px; padding:12px 14px; gap:12px; margin:6px 0 14px;
@@ -730,6 +792,14 @@ body.cjv3-modal-open{ overflow:hidden; }
           .cjv3-wsec.cjv3-wsec-on{ border:1px solid var(--line); border-radius:14px; padding:14px; margin-top:12px; }
           .cjv3-wsec-h{ display:none; font-size:13.5px; font-weight:700; color:#4b5563; margin:0 0 10px; padding-bottom:8px; border-bottom:1px solid #f0f0f0; }
           .cjv3-wsec.cjv3-wsec-on > .cjv3-wsec-h{ display:block; }
+          /* Rob 15 Nov 2026 (R95 A): separate white boxes on the grey page, like the mock-up sections. Same fields, words, colours and buttons. */
+          .cjv3-card{ background:transparent; border:0; box-shadow:none; }
+          .cjv3-card > .cjv3-body{ padding-left:0; padding-right:0; }
+          .cjv3-card .cjv3-h1{ padding-left:4px; }
+          .cjv3-jb{ margin-bottom:0; }
+          .cjv3-sec{ background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:14px 16px; margin:0 0 12px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+          .cjv3-sec-when > .form-field:first-child, .cjv3-sec-desc > .form-grid{ margin-top:0 !important; }
+          #cjv3RowDetails{ border:1px solid #e5e7eb; padding:12px 16px; margin:0 0 12px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
           </style>
                     <div class="cjv3-row" id="cjv3RowDetails" onclick="window.cjv3Open('Details');">
             <span class="cjv3-r-plus" aria-hidden="true"></span>            <div class="cjv3-r-t"><b>Add Rate &amp; Job Requirements <span class="cjv3-r-opt">(optional)</span></b><small>Rate, positions, hours, skills, tickets, work type, tools, vehicle &amp; site contact</small></div>
@@ -813,7 +883,8 @@ body.cjv3-modal-open{ overflow:hidden; }
               var modal = document.getElementById('ecObModal');
               var yesBtn = document.getElementById('ecObModalYes');
               if(!modal || !yesBtn){ return; }
-              var obPromptShown = false;
+              var obShown = {};
+              var obVarEmp = document.getElementById('ecObVarEmp'), obVarSub = document.getElementById('ecObVarSub');
 
               function ecObOpenModal(){
                 modal.className = 'ec-fmodal-overlay ec-fmodal-open';
@@ -826,11 +897,13 @@ body.cjv3-modal-open{ overflow:hidden; }
 
               yesBtn.onclick = ecObCloseModal;
 
-              [document.getElementById('employee_onboarding_pack'), document.getElementById('quote_onboarding_pack')].forEach(function(sel){
+              [document.getElementById('employee_onboarding_pack'), document.getElementById('quote_onboarding_pack'), document.getElementById('cjv3_emp_onboarding_pack'), document.getElementById('cjv3_cje_onboarding_pack')].forEach(function(sel){
                 if(!sel){ return; }
                 sel.addEventListener('change', function(){
-                  if(sel.value !== '' && !obPromptShown){
-                    obPromptShown = true;
+                  var v = (sel.id === 'cjv3_emp_onboarding_pack' || sel.id === 'cjv3_cje_onboarding_pack') ? 'emp' : 'sub';
+                  if(sel.value !== '' && !obShown[v]){
+                    obShown[v] = true;
+                    if(obVarEmp && obVarSub){ obVarEmp.style.display = (v === 'emp') ? '' : 'none'; obVarSub.style.display = (v === 'emp') ? 'none' : ''; }
                     ecObOpenModal();
                   }
                 });
@@ -890,7 +963,7 @@ body.cjv3-modal-open{ overflow:hidden; }
                 var whyEl = document.getElementById('ecUrgWhy');
                 if(!stdCard || !urgCard){ return; }
 
-                window.ecUrgChoice = '';
+                window.ecUrgChoice = ''; /* hire path: Standard is implied (R17) */
                 var urgentPromptShown = false;
                 var URG_WINDOW_DAYS = 5;
 
@@ -994,13 +1067,23 @@ body.cjv3-modal-open{ overflow:hidden; }
                       window.ecUrgRenderCards();
                       var days = ecUrgDaysUntilEarliest();
                       var win = (days !== null && days >= 0 && days <= URG_WINDOW_DAYS);
-                      if(win && window.ecUrgChoice !== 'urg' && !urgentPromptShown && typeof window.ecUrgMaybePrompt === 'function'){
-                        urgentPromptShown = true;
-                        window.ecUrgMaybePrompt(days);
-                      }
+                      // F10 (Rob 2026-11-03): don't pop up mid-calendar (it used up the next tap).
+                      // Just note it; the prompt shows when the When sheet closes (Done / x).
+                      window.ecUrgPending = !!win;
                       if(typeof window.cjv3ValidateRequired === 'function'){ window.cjv3ValidateRequired(); }
                     });
                   }
+                  window.ecUrgPromptIfPending = function(){
+                    if(false){ window.ecUrgPending = false; return; } /* hire path: never offer Urgent (R17) */
+                    if(!window.ecUrgPending){ return; }
+                    window.ecUrgPending = false;
+                    var days = ecUrgDaysUntilEarliest();
+                    var win = (days !== null && days >= 0 && days <= URG_WINDOW_DAYS);
+                    if(win && window.ecUrgChoice !== 'urg' && !urgentPromptShown && typeof window.ecUrgMaybePrompt === 'function'){
+                      urgentPromptShown = true;
+                      window.ecUrgMaybePrompt(days);
+                    }
+                  };
                   window.ecUrgRenderCards();
                 });
               })();
@@ -1050,8 +1133,8 @@ body.cjv3-modal-open{ overflow:hidden; }
                   <span class="fb-sub">Visible to Selected Contacts Only</span>
                 </button>
                             </div>
-              <p class="cjv3-sub" id="cjv3PostActionsHint" style="margin-top:8px;">Pick Standard or Urgent above to reveal the post buttons.</p>
-            </div>
+                            <p class="cjv3-sub" id="cjv3PostActionsHint" style="margin-top:8px;">Pick Standard or Urgent above to reveal the post buttons.</p>
+                          </div>
             
           </div><!-- /cjv3Howto -->
 
@@ -1065,7 +1148,7 @@ body.cjv3-modal-open{ overflow:hidden; }
               <div class="form-field full-width tap-when-field">
   <label class="field-label">When — tap the days you need</label>
     <label class="tapcal-weekly"><input type="checkbox" id="tapcalWeekly"> Same days every week <span class="tapcal-weekly-hint">(repeats your chosen days for ~3 months)</span></label>
-  <div id="tapcalWrap" class="tapcal" data-preselected='[]' data-today="2026-12-05" data-start-by="" data-no-default="1">
+  <div id="tapcalWrap" class="tapcal" data-preselected='[]' data-today="2026-12-06" data-start-by="" data-no-default="1">
     <div class="tapcal-head">
       <button type="button" class="tapcal-nav" data-nav="-1" aria-label="Previous month">&#8249;</button>
       <span class="tapcal-title" id="tapcalTitle"></span>
@@ -1430,7 +1513,7 @@ body.cjv3-modal-open{ overflow:hidden; }
             (function(){
               var inc = document.getElementById('cjv3Includes');
               if(!inc){ return; }
-              function tog(){ inc.style.display = (typeof window.ecRateBasisVal === 'function' && window.ecRateBasisVal() !== '') ? '' : 'none'; }
+              function tog(){ inc.style.display = (typeof window.ecRateBasisVal === 'function' && window.ecRateBasisVal() !== '' && window.ecRateBasisVal() !== 'tbc') ? '' : 'none'; } /* TB1 3 Dec 2026: no Includes when the rate is TBC */
               var r = document.getElementsByName('rate_basis');
               for(var i=0;i<r.length;i++){ if(r[i].addEventListener){ r[i].addEventListener('change', tog); } }
               tog();
@@ -1489,7 +1572,7 @@ body.cjv3-modal-open{ overflow:hidden; }
               <div class="form-section-title">Supporting Documents</div>
               <div class="form-field full-width" id="quote_files_wrapper">
                 <label class="field-label">Upload Quote Files <small>(Max 4 files, 2MB each)</small></label>
-                <div id="quote_file_inputs">
+                                <div id="quote_file_inputs">
                   <div class="quote-file-row" style="margin-bottom:6px;">
                     <input type="file" name="quote_files[]" class="quote_file_input" accept="application/pdf,.csv,.xls,.xlsx, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" />
                   </div>
@@ -1569,7 +1652,7 @@ body.cjv3-modal-open{ overflow:hidden; }
                   </div>
                 </div>
               </div>
-              <div class="form-grid" style="margin-top:16px;">
+              <div class="form-grid" id="cjv3EmpQtyRow" style="margin-top:16px;">
                 <div class="form-field full-width">
                   <label class="field-label">How many workers are required?</label>
                   <select autocomplete="off" class="quantity" name="cje_quantity[]" disabled="disabled" style="width:calc((100% - 16px) / 3);height:36px;min-height:36px;">
@@ -1603,7 +1686,7 @@ body.cjv3-modal-open{ overflow:hidden; }
                 var b = basis();
                 if(b === 'tbc'){ rate.value = ''; }
                 rate.parentNode.style.display = (b === '' || b === 'tbc') ? 'none' : '';
-                inc.style.display = (b !== '') ? '' : 'none';
+                inc.style.display = (b !== '' && b !== 'tbc') ? '' : 'none'; /* TB1 3 Dec 2026: no Includes when the rate is TBC */
               }
               var r = document.getElementsByName('cje_rate_basis');
               for(var i=0;i<r.length;i++){ if(r[i].addEventListener){ r[i].addEventListener('change', tog); } }
@@ -1732,7 +1815,7 @@ body.psp-noscroll{overflow:hidden;}
 .psp-acc-body label{display:inline-flex;align-items:center;cursor:pointer;padding:6px 10px;border:1.5px solid #e5e7eb;border-radius:999px;margin:0 6px 6px 0;font-size:.82rem;color:#374151;}
 .psp-acc-body label input{margin-right:7px;pointer-events:none;}
 .psp-acc-body label.sel{border-color:#ff4136;background:#fff5f5;color:#ff4136;font-weight:500;}
-@media(max-width:560px){ #pspOverlay{padding:10px;} #pspOverlay .psp-modal{max-width:calc(100vw - 20px);max-height:577px;} }
+@media(max-width:560px){ #pspOverlay{padding:10px;} #pspOverlay .psp-modal{max-width:calc(100vw - 20px);max-height:577px;max-height:min(577px, calc(100vh - 32px));max-height:min(577px, calc(100dvh - 32px));} }
 </style>
 
 <div id="pspOverlay">
@@ -1745,7 +1828,7 @@ body.psp-noscroll{overflow:hidden;}
 
 <script type="text/javascript">
 (function(){
-  var PSP = {"industries":[{"id":1,"name":"Residential"},{"id":2,"name":"Commercial"},{"id":3,"name":"Industrial"},{"id":4,"name":"Maintenance"},{"id":5,"name":"Mining & Resources"},{"id":6,"name":"Oil & Gas"},{"id":7,"name":"Transport & Logistics"},{"id":8,"name":"Civil & Infrastructure"},{"id":9,"name":"Automotive \/ Mechanical"},{"id":10,"name":"Insurance Work"},{"id":11,"name":"Events & Festivals"},{"id":12,"name":"Emergency Call out"}],"trades":[{"id":211,"name":"Abrasive Blaster \/ Industrial Coater","industry_id":36},{"id":212,"name":"Arborist \/ Tree Services","industry_id":36},{"id":213,"name":"Asbestos Removalist","industry_id":36},{"id":214,"name":"Auto Electrician","industry_id":36},{"id":215,"name":"Boilermaker \/ Welder \/ Fabricator","industry_id":36},{"id":216,"name":"Bricklayer \/ Stonemason","industry_id":36},{"id":217,"name":"Cabinet Maker","industry_id":36},{"id":218,"name":"Carpenter \/ Joiner","industry_id":36},{"id":219,"name":"Cladding \/ Facade Installer","industry_id":36},{"id":220,"name":"Cleaner","industry_id":36},{"id":221,"name":"Communications \/ Data Technician","industry_id":36},{"id":285,"name":"Concrete Sawing & Drilling Operator","industry_id":36},{"id":222,"name":"Concreter","industry_id":36},{"id":223,"name":"Crane Operator","industry_id":36},{"id":224,"name":"Delivery Driver \/ Courier","industry_id":36},{"id":225,"name":"Demolition Worker","industry_id":36},{"id":226,"name":"Dogman \/ Rigger","industry_id":36},{"id":227,"name":"Door \/ Window Installer","industry_id":36},{"id":228,"name":"Driller (Exploration \/ Water Bore \/ Geotech)","industry_id":36},{"id":229,"name":"Electrician","industry_id":36},{"id":230,"name":"Fencer","industry_id":36},{"id":231,"name":"Festival \/ Events Crew","industry_id":36},{"id":232,"name":"Fire Protection Technician","industry_id":36},{"id":233,"name":"First Aid \/ Site Medic","industry_id":36},{"id":234,"name":"Fitter & Turner","industry_id":36},{"id":235,"name":"Flooring Installer","industry_id":36},{"id":236,"name":"Forklift Operator","industry_id":36},{"id":237,"name":"Formworker","industry_id":36},{"id":238,"name":"Garage \/ Shed Installer","industry_id":36},{"id":239,"name":"Gardener \/ Groundskeeper","industry_id":36},{"id":240,"name":"Gas Fitter","industry_id":36},{"id":241,"name":"General Builder","industry_id":36},{"id":242,"name":"Glazier","industry_id":36},{"id":243,"name":"Gyprocker \/ Plasterer","industry_id":36},{"id":244,"name":"Handyperson \/ Property Maintenance","industry_id":36},{"id":245,"name":"Heavy Diesel Mechanic \/ Fitter","industry_id":36},{"id":246,"name":"Heavy Vehicle \/ Truck Driver","industry_id":36},{"id":247,"name":"HVAC \/ Refrigeration Technician","industry_id":36},{"id":248,"name":"Industrial Pipefitter","industry_id":36},{"id":249,"name":"Instrument \/ E&I Technician","industry_id":36},{"id":250,"name":"Insulation Installer","industry_id":36},{"id":251,"name":"Insurance Restoration Worker","industry_id":36},{"id":252,"name":"Labourer \/ Trades Assistant","industry_id":36},{"id":253,"name":"Landscaper","industry_id":36},{"id":254,"name":"Light Vehicle Mechanic","industry_id":36},{"id":255,"name":"Lineworker \/ Powerline","industry_id":36},{"id":256,"name":"Locksmith","industry_id":36},{"id":257,"name":"Mechanical Fitter","industry_id":36},{"id":258,"name":"Mobile Plant Mechanic","industry_id":36},{"id":259,"name":"Painter \/ Decorator","industry_id":36},{"id":260,"name":"Panel Beater","industry_id":36},{"id":261,"name":"Pest Control Technician","industry_id":36},{"id":286,"name":"Piling Rig Operator (Civil Foundations)","industry_id":36},{"id":262,"name":"Pipelayer \/ Drainage Worker","industry_id":36},{"id":263,"name":"Plant \/ Machinery Operator","industry_id":36},{"id":264,"name":"Plumber \/ Drainer","industry_id":36},{"id":265,"name":"Road \/ Asphalt Worker","industry_id":36},{"id":266,"name":"Roof Plumber","industry_id":36},{"id":267,"name":"Roofer (Tile \/ Metal)","industry_id":36},{"id":268,"name":"Rope Access Technician","industry_id":36},{"id":269,"name":"Scaffolder","industry_id":36},{"id":270,"name":"Security \/ Crowd Control","industry_id":36},{"id":271,"name":"Security Systems Technician","industry_id":36},{"id":277,"name":"Setout \/ Survey Technician","industry_id":36},{"id":272,"name":"Shop Fitter","industry_id":36},{"id":273,"name":"Solar Installer","industry_id":36},{"id":274,"name":"Steel Fixer","industry_id":36},{"id":275,"name":"Storeperson \/ Warehouse Worker","industry_id":36},{"id":276,"name":"Supervisor \/ Foreman \/ Leading Hand","industry_id":36},{"id":278,"name":"Tiler \/ Waterproofer","industry_id":36},{"id":279,"name":"Traffic Controller","industry_id":36},{"id":284,"name":"Tyre Fitter (Mining, Heavy Fleet & Commercial)","industry_id":36},{"id":280,"name":"Vehicle Painter","industry_id":36},{"id":281,"name":"Vehicle Trimmer","industry_id":36},{"id":282,"name":"Waste Removal \/ Skip Bins","industry_id":36},{"id":283,"name":"WHS \/ Safety Officer","industry_id":36}],"skills":{"211":[{"id":2410,"name":"Abrasive Blasting"},{"id":2413,"name":"Airless Spray Application"},{"id":2414,"name":"Coating Inspection (DFT)"},{"id":2417,"name":"Containment & Encapsulation"},{"id":2415,"name":"Galvanising Repair"},{"id":2411,"name":"Hydro \/ Water Blasting"},{"id":2412,"name":"Protective & Industrial Coatings"},{"id":2416,"name":"Tank & Vessel Linings"}],"212":[{"id":2421,"name":"Climbing & Rigging"},{"id":2424,"name":"Green Waste & Chipping"},{"id":2426,"name":"Palm & Hedge Work"},{"id":2422,"name":"Powerline Clearance"},{"id":2419,"name":"Pruning & Lopping"},{"id":2423,"name":"Storm & Emergency Make-Safe"},{"id":2420,"name":"Stump Grinding"},{"id":2425,"name":"Tree Health & Risk Assessment"},{"id":2418,"name":"Tree Removal & Felling"}],"213":[{"id":2432,"name":"Asbestos Waste Disposal & Transport"},{"id":2431,"name":"Decontamination & Air Monitoring"},{"id":2430,"name":"Enclosure & Containment"},{"id":2428,"name":"Friable (Class A) Removal"},{"id":2427,"name":"Non-Friable (Class B) Sheeting & Eaves"},{"id":2429,"name":"Roof & Sheeting Removal"}],"214":[{"id":2438,"name":"Accessories & Fitouts"},{"id":2436,"name":"Auto Air Conditioning"},{"id":2434,"name":"Battery & Charging Systems"},{"id":2443,"name":"Caravan & RV Electrical"},{"id":2435,"name":"Fault Finding & Diagnostics"},{"id":2441,"name":"Heavy Vehicle Electrical (24V)"},{"id":2442,"name":"Marine Electrical"},{"id":2440,"name":"Mine-Spec Fitouts"},{"id":2444,"name":"Mobile Plant & Machinery Electrical"},{"id":2437,"name":"Security & Alarm Systems"},{"id":2439,"name":"Solar & Dual Battery"},{"id":2445,"name":"Trailer Brakes & Anderson Plugs"},{"id":2433,"name":"Wiring & Rewiring"}],"215":[{"id":2456,"name":"Aluminium & Stainless"},{"id":2457,"name":"Blueprint Reading"},{"id":2453,"name":"Cutting & Gouging"},{"id":2449,"name":"Flux-Cored Welding (FCAW)"},{"id":2455,"name":"Hardfacing & Wear Plate"},{"id":2446,"name":"MIG Welding"},{"id":2451,"name":"Pipe Welding & Spooling"},{"id":2452,"name":"Pressure \/ Coded Welding"},{"id":2454,"name":"Steel Erection & Install"},{"id":2448,"name":"Stick \/ Arc Welding"},{"id":2450,"name":"Structural Steel Fabrication"},{"id":2447,"name":"TIG Welding"},{"id":2458,"name":"Weld Inspection & NDT"}],"216":[{"id":2460,"name":"Blockwork"},{"id":2464,"name":"Chimneys & Fireplaces"},{"id":2466,"name":"Decorative & Feature Work"},{"id":2459,"name":"Face & Common Brickwork"},{"id":2463,"name":"Paving & Hardscaping"},{"id":2465,"name":"Restoration & Repointing"},{"id":2462,"name":"Retaining Walls"},{"id":2461,"name":"Stonemasonry"}],"217":[{"id":2470,"name":"Benchtops (Laminate\/Stone\/Timber)"},{"id":2472,"name":"CNC & Machining"},{"id":2474,"name":"Custom & Architectural Joinery"},{"id":2473,"name":"Flat Pack & Install"},{"id":2467,"name":"Kitchens"},{"id":2475,"name":"Restoration & Repair"},{"id":2471,"name":"Shopfitting & Commercial Joinery"},{"id":2468,"name":"Vanities & Bathrooms"},{"id":2469,"name":"Wardrobes & Storage"}],"218":[{"id":2481,"name":"Cladding & Eaves"},{"id":2479,"name":"Decks & Pergolas"},{"id":2480,"name":"Doors & Windows"},{"id":2487,"name":"Fencing & Gates"},{"id":2483,"name":"Formwork"},{"id":2476,"name":"Framing (1st Fix)"},{"id":2485,"name":"Heritage & Restoration"},{"id":2477,"name":"Lock-Up & Fit-Out (2nd Fix)"},{"id":2486,"name":"Plan Reading"},{"id":2484,"name":"Renovations & Alterations"},{"id":2478,"name":"Roof Trusses"},{"id":2482,"name":"Stairs & Handrails"}],"219":[{"id":2494,"name":"Brackets & Subframes"},{"id":2495,"name":"Facade Repairs"},{"id":2488,"name":"Fibre Cement Cladding"},{"id":2491,"name":"Insulated Panels"},{"id":2489,"name":"Metal & Composite Panels"},{"id":2493,"name":"Render & EIFS Systems"},{"id":2490,"name":"Timber Cladding"},{"id":2492,"name":"Weatherboards"}],"220":[{"id":2497,"name":"Bond \/ End-of-Lease"},{"id":2498,"name":"Builders \/ Post-Construction"},{"id":2499,"name":"Carpet & Floor Care"},{"id":2496,"name":"General \/ Routine Cleaning"},{"id":2502,"name":"Kitchen & Bathroom Deep Clean"},{"id":2501,"name":"Pressure Washing"},{"id":2504,"name":"Sanitisation & Infection Control"},{"id":2503,"name":"Waste & Bin Servicing"},{"id":2500,"name":"Window Cleaning"}],"221":[{"id":2507,"name":"Coaxial & MATV"},{"id":2505,"name":"Data Cabling (Cat6\/6A)"},{"id":2506,"name":"Fibre Optic Splicing"},{"id":2512,"name":"Intercom & Audio"},{"id":2513,"name":"Intercoms"},{"id":2508,"name":"NBN Lead-In & Relocations"},{"id":2510,"name":"Networking & Patching"},{"id":2509,"name":"Phone & VoIP (PABX)"},{"id":2515,"name":"Server Rack Fitout"},{"id":2514,"name":"Testing & Certification"},{"id":2511,"name":"Wi-Fi & Access Points"}],"285":[{"id":3139,"name":"Concrete Scanning (GPR)"},{"id":3137,"name":"Core Drilling"},{"id":3136,"name":"Floor & Road Sawing"},{"id":3135,"name":"Wall Sawing"},{"id":3138,"name":"Wire Sawing"}],"222":[{"id":2529,"name":"Concrete Grinding & Polishing"},{"id":2527,"name":"Concrete Pumping & Placing"},{"id":2521,"name":"Decorative (Exposed\/Coloured\/Stamped)"},{"id":2517,"name":"Driveways & Paths"},{"id":2523,"name":"Edge Forms & Formwork"},{"id":2522,"name":"Finishing & Sealing"},{"id":2516,"name":"House Slabs & Footings"},{"id":2518,"name":"Kerb & Guttering"},{"id":2524,"name":"Mesh Laying"},{"id":2526,"name":"Pools"},{"id":2528,"name":"Retaining Walls"},{"id":2525,"name":"Roads & Carparks"},{"id":2519,"name":"Suspended Slabs & Multi-Storey"},{"id":2520,"name":"Tilt-Up & Precast"}],"223":[{"id":2536,"name":"Bridge & Gantry Crane"},{"id":2540,"name":"Crane Setup & Rigging"},{"id":2532,"name":"Crawler Crane"},{"id":2537,"name":"Load Chart & Lift Planning"},{"id":2531,"name":"Mobile \/ Slewing Crane"},{"id":2533,"name":"Non-Slewing Mobile Crane (Franna)"},{"id":2535,"name":"Personnel & Materials Hoist"},{"id":2538,"name":"Precast & Steel Placement"},{"id":2539,"name":"Tandem & Blind Lifts"},{"id":2530,"name":"Tower Crane"},{"id":2534,"name":"Vehicle Loading Crane (Hiab)"}],"224":[{"id":2545,"name":"Express \/ Hot-Shot"},{"id":2548,"name":"Fragile & Furniture Freight"},{"id":2542,"name":"Light Rigid (LR) Truck"},{"id":2547,"name":"Load Restraint"},{"id":2543,"name":"Medium Rigid (MR) Truck"},{"id":2544,"name":"Multi-Drop Runs"},{"id":2546,"name":"Tail-Lift & Pallet Handling"},{"id":2541,"name":"Van \/ Ute Deliveries"}],"225":[{"id":2552,"name":"Concrete Cutting & Core Drilling"},{"id":2550,"name":"Interior Strip-Out"},{"id":2551,"name":"Jackhammering & Breaking"},{"id":2553,"name":"Salvage & Material Recovery"},{"id":2554,"name":"Site Clearing & Debris Sorting"},{"id":2549,"name":"Structural Demolition"},{"id":2555,"name":"Temporary Propping"}],"226":[{"id":2563,"name":"Building Hoist & Mast Climber Erection"},{"id":2560,"name":"Chain Blocks & Winches"},{"id":2557,"name":"Crane Signalling"},{"id":2559,"name":"Precast Panel Erection"},{"id":2562,"name":"Rigging Gear Setup"},{"id":2561,"name":"Safety Netting & Platforms"},{"id":2556,"name":"Slinging & Load Rigging"},{"id":2558,"name":"Structural Steel Erection"}],"227":[{"id":2566,"name":"Aluminium Windows & Doors"},{"id":2574,"name":"Automatic Doors"},{"id":2572,"name":"Blinds & Shutters"},{"id":2565,"name":"Door Hanging & Install"},{"id":2568,"name":"Fire & Security Doors"},{"id":2570,"name":"Flyscreens & Seals"},{"id":2573,"name":"Garage & Roller Doors"},{"id":2569,"name":"Locks & Hardware"},{"id":2571,"name":"Repairs & Servicing"},{"id":2567,"name":"Sliding & Bi-Fold"},{"id":2564,"name":"Window Installation"}],"228":[{"id":2578,"name":"Drill Offsiding"},{"id":2575,"name":"Exploration Drilling (RC\/Diamond)"},{"id":2577,"name":"Geotechnical Drilling"},{"id":2576,"name":"Water Bore Drilling"}],"229":[{"id":2586,"name":"Controls, Automation & PLC"},{"id":2580,"name":"Data Cabling (Cat6\/6A)"},{"id":2579,"name":"Domestic Rough-In & Fit-Off"},{"id":2584,"name":"EV Chargers"},{"id":2581,"name":"Fault Finding, Testing & Maintenance"},{"id":2592,"name":"Generator Connections"},{"id":2589,"name":"Hardwired Smoke Alarms"},{"id":2593,"name":"Hazardous Areas (Ex)"},{"id":2587,"name":"High Voltage"},{"id":2591,"name":"Instrumentation (E&I)"},{"id":2585,"name":"Lighting & Power"},{"id":2588,"name":"Security, CCTV & Access Systems"},{"id":2583,"name":"Solar PV & Battery Systems"},{"id":2582,"name":"Switchboards, Mains & RCDs"},{"id":2590,"name":"Test & Tag"}],"230":[{"id":2600,"name":"Brick \/ Stone \/ Masonry Fencing"},{"id":2596,"name":"Chainwire & Security"},{"id":2595,"name":"Colorbond & Metal Fencing"},{"id":2603,"name":"Electric Fencing"},{"id":2599,"name":"Gates & Automation"},{"id":2597,"name":"Pool & Safety Fencing"},{"id":2601,"name":"Privacy Screens"},{"id":2598,"name":"Rural & Farm Fencing"},{"id":2602,"name":"Temporary Fencing"},{"id":2594,"name":"Timber Fencing"}],"231":[{"id":2614,"name":"Access & Disability Ramps"},{"id":2613,"name":"Event Waste & Recycling"},{"id":2607,"name":"Fencing & Crowd Barriers"},{"id":2606,"name":"Grandstands & Seating"},{"id":2609,"name":"Lighting Rig"},{"id":2605,"name":"Marquees & Tents"},{"id":2611,"name":"Portable Toilets & Amenities"},{"id":2608,"name":"Power & Generators"},{"id":2616,"name":"Signage & Branding"},{"id":2612,"name":"Site Set-Up & Pack-Down"},{"id":2604,"name":"Stage Building"},{"id":2615,"name":"Temporary Flooring & Decking"},{"id":2610,"name":"Truss & Rigging"}],"232":[{"id":2621,"name":"Emergency & Exit Lighting"},{"id":2620,"name":"Extinguishers & Fire Blankets"},{"id":2619,"name":"Fire Alarm & Detection"},{"id":2623,"name":"Fire Doors Inspection"},{"id":2618,"name":"Fire Hydrants & Hose Reels"},{"id":2624,"name":"Fire Pump Testing"},{"id":2622,"name":"Passive Fire & Penetration Sealing"},{"id":2625,"name":"Routine Testing & Certification"},{"id":2617,"name":"Sprinkler Systems"}],"233":[{"id":2628,"name":"Confined Space Rescue"},{"id":2632,"name":"Drug & Alcohol Testing"},{"id":2633,"name":"Emergency Response Team (ERT)"},{"id":2627,"name":"Event Medical Standby"},{"id":2630,"name":"Injury Management & Reporting"},{"id":2629,"name":"Low Voltage Rescue"},{"id":2631,"name":"Mental Health First Aid"},{"id":2626,"name":"Site First Aid Officer"}],"234":[{"id":2642,"name":"Bushing & Keyway Work"},{"id":2635,"name":"CNC Machining (Lathe \/ Mill)"},{"id":2634,"name":"Manual Lathe Machining"},{"id":2636,"name":"Milling"},{"id":2637,"name":"Precision Boring & Reaming"},{"id":2641,"name":"Reverse Engineering"},{"id":2640,"name":"Shaft & Spindle Repair"},{"id":2639,"name":"Surface Grinding"},{"id":2638,"name":"Thread Cutting"}],"235":[{"id":2645,"name":"Carpet Laying"},{"id":2651,"name":"Concrete Grinding & Polishing"},{"id":2647,"name":"Floor Prep & Levelling"},{"id":2646,"name":"Floor Sanding & Polishing"},{"id":2649,"name":"Old Floor Removal"},{"id":2650,"name":"Parquetry"},{"id":2648,"name":"Screeds & Underlay"},{"id":2643,"name":"Timber Flooring"},{"id":2644,"name":"Vinyl & Hybrid"}],"236":[{"id":2656,"name":"Container Unloading"},{"id":2652,"name":"Counterbalance Forklift"},{"id":2659,"name":"Freight & Palletising"},{"id":2653,"name":"High Reach Forklift"},{"id":2654,"name":"Order Picker"},{"id":2657,"name":"Pick & Pack"},{"id":2655,"name":"Racking & Storage"},{"id":2658,"name":"Stock Take & Inventory"},{"id":2660,"name":"Yard & Warehouse Operation"}],"237":[{"id":2663,"name":"Beam & Shutter Forms"},{"id":2662,"name":"Column & Wall Forms"},{"id":2664,"name":"Doka \/ Peri Systems"},{"id":2665,"name":"Falsework & Shoring"},{"id":2661,"name":"Slab & Deck Formwork"},{"id":2667,"name":"Stripping & Levelling"},{"id":2666,"name":"Tilt-up & Precast Beds"}],"238":[{"id":2669,"name":"Carports"},{"id":2671,"name":"Colorbond Sheeting"},{"id":2674,"name":"Gutters & Flashings"},{"id":2668,"name":"Kit Shed Assembly"},{"id":2675,"name":"Mezzanine Framing"},{"id":2673,"name":"PA Doors & Windows"},{"id":2672,"name":"Roller & Motorised Doors"},{"id":2670,"name":"Steel Frame Erection"},{"id":2676,"name":"Supply & Design"}],"239":[{"id":2679,"name":"Garden Clean-Ups"},{"id":2683,"name":"Green Waste Removal"},{"id":2678,"name":"Hedge & Pruning"},{"id":2682,"name":"Irrigation Repair"},{"id":2677,"name":"Lawn Mowing & Edging"},{"id":2681,"name":"Mulching & Fertilising"},{"id":2684,"name":"Ride-On & Equipment Operation"},{"id":2680,"name":"Weed & Pest Spraying"}],"240":[{"id":2686,"name":"Appliance Installation"},{"id":2692,"name":"Commercial Kitchen Gas"},{"id":2691,"name":"Compliance & Certification"},{"id":2690,"name":"Flue & Venting"},{"id":2688,"name":"Gas Leak Detection & Repair"},{"id":2685,"name":"Gas Rough-In & Fit-Off"},{"id":2687,"name":"Hot Water (Gas)"},{"id":2689,"name":"LPG & Cylinders"}],"241":[{"id":2702,"name":"Council Approvals & Certification"},{"id":2698,"name":"Decks & Outdoor Structures"},{"id":2699,"name":"Defect Rectification"},{"id":2694,"name":"Extensions & Additions"},{"id":2696,"name":"Granny Flats & Dual Occupancy"},{"id":2700,"name":"Heritage Restoration"},{"id":2697,"name":"Multi-Storey"},{"id":2693,"name":"New Home Construction"},{"id":2701,"name":"Project Management & Supervision"},{"id":2695,"name":"Renovations (Kitchen\/Bathroom)"}],"242":[{"id":2713,"name":"Aluminium Frame Fabrication"},{"id":2708,"name":"Curtain Wall & Structural Glazing"},{"id":2709,"name":"Double Glazing"},{"id":2712,"name":"Emergency Board-Up"},{"id":2705,"name":"Glass Balustrades & Pool Fencing"},{"id":2710,"name":"Glass Cutting"},{"id":2707,"name":"Shopfronts & Commercial Glazing"},{"id":2704,"name":"Shower Screens"},{"id":2706,"name":"Splashbacks & Mirrors"},{"id":2711,"name":"Tinting & Film"},{"id":2703,"name":"Window & Door Glass Replacement"}],"243":[{"id":2716,"name":"Cornice Installation"},{"id":2722,"name":"Decorative & Level 5 Finish"},{"id":2720,"name":"Fire-Rated Systems"},{"id":2715,"name":"Flushing & Finishing (Set)"},{"id":2719,"name":"Insulation & Soundproofing"},{"id":2718,"name":"Metal Stud Partitions"},{"id":2721,"name":"Patching & Repair"},{"id":2714,"name":"Sheet Hanging (Fix)"},{"id":2717,"name":"Suspended Ceilings"},{"id":2723,"name":"Wet Area & Villaboard"}],"244":[{"id":2737,"name":"Appliance & Fixture Replacement"},{"id":2735,"name":"End-of-Lease Make-Good"},{"id":2729,"name":"Fence & Gate Repairs"},{"id":2728,"name":"Flat Pack Assembly"},{"id":2730,"name":"Gutter Cleaning"},{"id":2725,"name":"Minor Carpentry"},{"id":2726,"name":"Minor Plumbing"},{"id":2724,"name":"Odd Jobs & General Repairs"},{"id":2727,"name":"Painting Touch-Ups"},{"id":2734,"name":"Patching & Repair"},{"id":2733,"name":"Pressure Washing"},{"id":2738,"name":"Smoke Alarm Compliance (Battery \/ Interconnect Checks)"},{"id":2731,"name":"Tiling & Grout Repair"},{"id":2736,"name":"Vacancy Turnaround"},{"id":2732,"name":"Wall Mounting & Hanging"}],"245":[{"id":2742,"name":"Air Brakes"},{"id":2743,"name":"Electrical (24V)"},{"id":2744,"name":"Emissions (DPF\/SCR)"},{"id":2739,"name":"Engine Diagnostics & Overhaul"},{"id":2745,"name":"Field Service & Breakdowns"},{"id":2749,"name":"Heavy Vehicle Inspections"},{"id":2741,"name":"Hydraulics"},{"id":2746,"name":"Preventative Maintenance"},{"id":2747,"name":"Track & Undercarriage"},{"id":2740,"name":"Transmission & Diff"},{"id":2748,"name":"Welding Repairs"}],"246":[{"id":2755,"name":"Agitator (Concrete)"},{"id":2758,"name":"Bulk Haulage"},{"id":2757,"name":"Dangerous Goods (DG)"},{"id":2756,"name":"Float \/ Low Loader"},{"id":2762,"name":"General Freight \/ Tautliner"},{"id":2761,"name":"Hooklift \/ Skip Truck"},{"id":2759,"name":"Load Restraint & Tarping"},{"id":2765,"name":"Pilot \/ Escort Vehicle"},{"id":2763,"name":"Refrigerated Freight"},{"id":2752,"name":"Rigid \/ Bogie Tipper"},{"id":2751,"name":"Road Train \/ Multi-Combination"},{"id":2750,"name":"Semi-Trailer"},{"id":2754,"name":"Side Tipper"},{"id":2766,"name":"Tanker (Fuel \/ Liquid)"},{"id":2753,"name":"Truck & Dog"},{"id":2764,"name":"Vehicle Loading Crane (Hiab)"},{"id":2760,"name":"Water Cart"}],"247":[{"id":2770,"name":"Chilled Water Systems"},{"id":2769,"name":"Commercial Refrigeration & Coolrooms"},{"id":2774,"name":"Controls & Automation"},{"id":2768,"name":"Ducted Air Conditioning"},{"id":2773,"name":"Gas Charging & Recovery"},{"id":2772,"name":"HVAC Fault Finding & Diagnostics"},{"id":2775,"name":"HVAC Servicing & Repairs"},{"id":2776,"name":"Hydronic Heating"},{"id":2767,"name":"Split System Install & Service"},{"id":2771,"name":"Ventilation & Ductwork"}],"248":[{"id":2779,"name":"Flanged Joints & Torquing"},{"id":2780,"name":"Hydrotesting"},{"id":2783,"name":"Isometric Drawing Reading"},{"id":2777,"name":"Pipe Fabrication & Spooling"},{"id":2778,"name":"Pipe Install & Supports"},{"id":2782,"name":"Process & Plant Pipework"},{"id":2784,"name":"Shutdown & Turnaround Work"},{"id":2781,"name":"Valve Installation"}],"249":[{"id":2791,"name":"Cable Termination & Glanding"},{"id":2790,"name":"Control Valves"},{"id":2786,"name":"Field Instrument Installation"},{"id":2789,"name":"Hazardous Areas (Ex)"},{"id":2785,"name":"Instrument Calibration"},{"id":2792,"name":"Instrument Fault Finding"},{"id":2787,"name":"Loop Checks & Commissioning"},{"id":2788,"name":"PLC & SCADA"}],"250":[{"id":2798,"name":"Acoustic Insulation"},{"id":2796,"name":"Blow-In \/ Loose Fill"},{"id":2793,"name":"Ceiling Batts"},{"id":2800,"name":"Insulation Removal"},{"id":2799,"name":"Pipe & Industrial Lagging"},{"id":2795,"name":"Sarking & Wall Wrap"},{"id":2797,"name":"Spray Foam Insulation"},{"id":2794,"name":"Wall & Underfloor Insulation"}],"251":[{"id":2806,"name":"Contents Restoration"},{"id":2808,"name":"Defect Rectification"},{"id":2802,"name":"Fire Damage Restoration"},{"id":2801,"name":"Make Safe & Emergency"},{"id":2805,"name":"Mould Remediation"},{"id":2807,"name":"Scope & Quoting"},{"id":2804,"name":"Storm & Impact Repairs"},{"id":2803,"name":"Water Damage Restoration"}],"252":[{"id":2812,"name":"Civil, Drainage & Earthworks Labour"},{"id":2813,"name":"Concreting Assistance"},{"id":2815,"name":"Demolition & Strip-Out"},{"id":2814,"name":"Formwork & Steel Fixing Assistance"},{"id":2809,"name":"General Labouring & Site Housekeeping"},{"id":2820,"name":"Hydro \/ Water Blasting"},{"id":2816,"name":"Landscaping Labour"},{"id":2819,"name":"Level & Laser"},{"id":2810,"name":"Material Handling"},{"id":2818,"name":"Scaffold Assist"},{"id":2811,"name":"Trades Assisting"},{"id":2817,"name":"Waste Handling"}],"253":[{"id":2831,"name":"Artificial Turf"},{"id":2829,"name":"Design"},{"id":2826,"name":"Earth Shaping & Levelling"},{"id":2828,"name":"Garden Lighting"},{"id":2825,"name":"Irrigation"},{"id":2830,"name":"Maintenance"},{"id":2823,"name":"Paving & Hardscaping"},{"id":2824,"name":"Retaining Walls"},{"id":2821,"name":"Soft Landscaping (Planting\/Gardens)"},{"id":2822,"name":"Turf & Lawns"},{"id":2827,"name":"Water Features & Ponds"}],"254":[{"id":2840,"name":"Auto Electrical Diagnostics"},{"id":2834,"name":"Brakes"},{"id":2836,"name":"Clutch & Driveline"},{"id":2837,"name":"Cooling Systems"},{"id":2833,"name":"Engine Diagnostics & Repair"},{"id":2841,"name":"EV & Hybrid"},{"id":2832,"name":"Logbook Servicing"},{"id":2839,"name":"Roadworthy & Inspections"},{"id":2835,"name":"Suspension & Steering"},{"id":2838,"name":"Tyres & Wheels"}],"255":[{"id":2849,"name":"EWP & Bucket Truck Operation"},{"id":2845,"name":"Live Line Work (LV\/HV)"},{"id":2842,"name":"Overhead Line Construction"},{"id":2843,"name":"Pole Installation & Replacement"},{"id":2847,"name":"Service Connections"},{"id":2846,"name":"Street Lighting"},{"id":2848,"name":"Substation Assist"},{"id":2844,"name":"Underground Cable Laying & Jointing"},{"id":2850,"name":"Vegetation Clearance"}],"256":[{"id":2855,"name":"Automotive Keys"},{"id":2857,"name":"Digital & Smart Locks"},{"id":2859,"name":"Door Hardware & Repair"},{"id":2853,"name":"Emergency Lockout"},{"id":2854,"name":"Key Cutting"},{"id":2851,"name":"Lock Installation & Repair"},{"id":2852,"name":"Rekeying & Master Keying"},{"id":2856,"name":"Safes"},{"id":2858,"name":"Security Hardware"}],"257":[{"id":2862,"name":"Bearings & Seals"},{"id":2867,"name":"Breakdown Repairs"},{"id":2863,"name":"Conveyor Systems"},{"id":2868,"name":"Fixed Plant Preventative Maintenance"},{"id":2861,"name":"Gearbox & Drives"},{"id":2864,"name":"Hydraulics & Pneumatics"},{"id":2865,"name":"Industrial Pipefitting"},{"id":2860,"name":"Pump Overhauls"},{"id":2866,"name":"Shaft Alignment"},{"id":2869,"name":"Shutdown & Turnaround Work"},{"id":2870,"name":"Valves"}],"258":[{"id":2871,"name":"Engine Diagnostics"},{"id":2875,"name":"Field Breakdowns"},{"id":2873,"name":"Final Drives & Transmission"},{"id":2872,"name":"Hydraulics"},{"id":2877,"name":"Machine Calibration"},{"id":2879,"name":"Pins, Bushes & GET"},{"id":2876,"name":"Preventative Servicing"},{"id":2874,"name":"Track & Undercarriage"},{"id":2878,"name":"Welding & Fabrication Repairs"}],"259":[{"id":2885,"name":"Epoxy & Floor Coatings"},{"id":2881,"name":"Exterior Painting"},{"id":2880,"name":"Interior Painting"},{"id":2888,"name":"Line Marking"},{"id":2884,"name":"Protective & Industrial Coatings"},{"id":2889,"name":"Roof Painting"},{"id":2882,"name":"Spray Painting"},{"id":2883,"name":"Texture & Decorative Coatings"},{"id":2887,"name":"Timber Staining & Varnish"},{"id":2886,"name":"Wallpaper Hanging"}],"260":[{"id":2894,"name":"Bog & Body Filling"},{"id":2892,"name":"Chassis & Frame Straightening"},{"id":2891,"name":"Dent & Hail Repair (incl. Paintless)"},{"id":2895,"name":"Fibreglass & Plastic Repair"},{"id":2897,"name":"Heavy Vehicle Panels"},{"id":2890,"name":"Panel Replacement"},{"id":2893,"name":"Rust & Cut-Out Repair"},{"id":2896,"name":"Welding (Panel\/Spot)"}],"261":[{"id":2902,"name":"Bird Control & Proofing"},{"id":2906,"name":"Eco-Friendly Treatments"},{"id":2903,"name":"Fumigation"},{"id":2900,"name":"General Pest (Ants\/Cockroaches\/Spiders)"},{"id":2904,"name":"Possum & Wildlife Removal"},{"id":2905,"name":"Pre-Construction Barriers"},{"id":2901,"name":"Rodent Control"},{"id":2899,"name":"Termite Barriers & Reticulation"},{"id":2898,"name":"Termite Inspections & Treatment"}],"286":[{"id":3141,"name":"CFA & Bored Piling"},{"id":3143,"name":"Driven Piling"},{"id":3144,"name":"Piling Hand \/ Offsider"},{"id":3140,"name":"Piling Rig Operation"},{"id":3142,"name":"Screw Piling"}],"262":[{"id":2912,"name":"Backfill & Compaction"},{"id":2913,"name":"Live Connections"},{"id":2910,"name":"Manholes & Pits"},{"id":2909,"name":"Poly Pipe Electrofusion"},{"id":2908,"name":"Pressure Main Laying"},{"id":2907,"name":"Sewer & Stormwater Pipe Laying"},{"id":2914,"name":"Testing & Inspection"},{"id":2911,"name":"Trenching & Shoring"}],"263":[{"id":2922,"name":"Articulated Dump Truck"},{"id":2918,"name":"Backhoe"},{"id":2932,"name":"Concrete Boom Pump"},{"id":2920,"name":"Dozer"},{"id":2915,"name":"Excavator"},{"id":2928,"name":"Final Trim & Levelling"},{"id":2917,"name":"Front End Loader"},{"id":2929,"name":"GPS \/ Laser Guidance"},{"id":2921,"name":"Grader"},{"id":2931,"name":"Land Clearing"},{"id":2923,"name":"Rigid Haul Truck (Mining)"},{"id":2930,"name":"Rock Breaking"},{"id":2919,"name":"Roller \/ Compaction"},{"id":2926,"name":"Scraper"},{"id":2916,"name":"Skid Steer \/ Bobcat"},{"id":2925,"name":"Telehandler"},{"id":2927,"name":"Trencher"},{"id":2933,"name":"Vacuum \/ Hydro Excavation"},{"id":2924,"name":"Water Cart"}],"264":[{"id":2942,"name":"Backflow & Testing"},{"id":2936,"name":"Blocked Drains & CCTV"},{"id":2940,"name":"Drainage & Stormwater"},{"id":2944,"name":"Fire Services"},{"id":2938,"name":"Gas Fitting"},{"id":2937,"name":"Hot Water"},{"id":2935,"name":"Plumbing Maintenance & Repairs"},{"id":2945,"name":"Rainwater & Sustainable"},{"id":2939,"name":"Roof Plumbing"},{"id":2934,"name":"Rough-In & Fit-Off"},{"id":2941,"name":"Sewer & Sanitary"},{"id":2943,"name":"Water Supply & Mains"}],"265":[{"id":2947,"name":"Asphalt Compaction"},{"id":2946,"name":"Asphalt Laying & Screeding"},{"id":2950,"name":"Crack Sealing"},{"id":2953,"name":"Kerbing & Edging"},{"id":2952,"name":"Line Marking"},{"id":2948,"name":"Pothole Patching & Repair"},{"id":2949,"name":"Profiling \/ Cold Planing"},{"id":2951,"name":"Road Surface Prep"},{"id":2954,"name":"Traffic Signs & Cones Setup"}],"266":[{"id":2958,"name":"Box Gutters & Sumps"},{"id":2957,"name":"Flashings & Cappings"},{"id":2956,"name":"Gutters & Downpipes"},{"id":2955,"name":"Metal Roofing (Colorbond)"},{"id":2962,"name":"Rainwater Harvesting"},{"id":2960,"name":"Re-Roof & Restoration"},{"id":2959,"name":"Roof Repairs & Leak Tracing"},{"id":2961,"name":"Roof Ventilation & Skylights"},{"id":2965,"name":"Sarking & Insulation"},{"id":2966,"name":"Skylights"},{"id":2964,"name":"Tile Roofing"},{"id":2963,"name":"Waterproofing & Insulation"}],"267":[{"id":2973,"name":"Box Gutters & Sumps"},{"id":2971,"name":"Flashings & Cappings"},{"id":2972,"name":"Gutters & Downpipes"},{"id":2968,"name":"Metal Roofing (Colorbond)"},{"id":2969,"name":"Re-Roof & Restoration"},{"id":2976,"name":"Roof Cleaning & Painting"},{"id":2970,"name":"Roof Repairs & Leak Tracing"},{"id":2974,"name":"Sarking & Insulation"},{"id":2975,"name":"Skylights"},{"id":2967,"name":"Tile Roofing"}],"268":[{"id":2977,"name":"Abseiling & Descent"},{"id":2978,"name":"Anchor & Rigging Setup"},{"id":2983,"name":"Concrete Remediation"},{"id":2986,"name":"Confined Space Access"},{"id":2980,"name":"Facade Inspection"},{"id":2981,"name":"High-Rise Window Cleaning"},{"id":2982,"name":"Industrial Painting at Height"},{"id":2985,"name":"NDT & Structural Inspection"},{"id":2979,"name":"Rescue & Retrieval"},{"id":2984,"name":"Sealant & Caulking"}],"269":[{"id":2991,"name":"Birdcage Scaffolding"},{"id":2992,"name":"Cantilever & Hung Scaffolds"},{"id":2996,"name":"Dismantling & Stripping"},{"id":2998,"name":"Gin Wheels & Small Materials Hoists"},{"id":2994,"name":"Handrails & Fall Protection"},{"id":2987,"name":"Kwikstage Scaffolding"},{"id":2990,"name":"Mobile Towers"},{"id":2989,"name":"Ringlock \/ Layher Systems"},{"id":2997,"name":"Shade Cloth & Encapsulation"},{"id":2993,"name":"Swing Stage & Suspended Scaffolds"},{"id":2995,"name":"Tie-Ins & Loading Bays"},{"id":2988,"name":"Tube & Coupler Scaffolding"}],"270":[{"id":3005,"name":"Access & Gate Control"},{"id":3007,"name":"Alarm Response"},{"id":3004,"name":"CCTV Monitoring"},{"id":3003,"name":"Construction Site Security"},{"id":3001,"name":"Crowd Control"},{"id":3008,"name":"Incident Reporting"},{"id":3006,"name":"Loss Prevention"},{"id":3000,"name":"Mobile Patrols"},{"id":2999,"name":"Static Guarding"},{"id":3002,"name":"Venue & Event Security"}],"271":[{"id":3011,"name":"Access Control & Keypads"},{"id":3009,"name":"Alarm Install & Programming"},{"id":3010,"name":"CCTV & IP Cameras"},{"id":3015,"name":"Electronic Locks & Strikes"},{"id":3016,"name":"Fault Finding & Commissioning"},{"id":3012,"name":"Intercoms"},{"id":3013,"name":"Motion & Perimeter Sensors"},{"id":3014,"name":"Networking & Remote Monitoring"}],"277":[{"id":3063,"name":"As-Built Surveys"},{"id":3059,"name":"Construction Setout"},{"id":3064,"name":"Feature & Level Surveys"},{"id":3061,"name":"GPS \/ GNSS Surveying"},{"id":3062,"name":"Level & Laser"},{"id":3065,"name":"Machine Control Models"},{"id":3060,"name":"Total Station"},{"id":3067,"name":"Underground Service Locating"},{"id":3066,"name":"Volume Calculations"}],"272":[{"id":3020,"name":"Counters & Display Joinery"},{"id":3025,"name":"Flooring & Cladding"},{"id":3023,"name":"Glass Showcases & Mirrors"},{"id":3019,"name":"Hospitality & Cafe Fitouts"},{"id":3018,"name":"Office Fitouts"},{"id":3022,"name":"Partitions & Ceilings"},{"id":3017,"name":"Retail Shopfront Fitouts"},{"id":3021,"name":"Shelving & Gondola Systems"},{"id":3024,"name":"Signage"}],"273":[{"id":3028,"name":"Battery Storage"},{"id":3027,"name":"Commercial Solar PV"},{"id":3032,"name":"EV Chargers"},{"id":3029,"name":"Inverter Installation"},{"id":3031,"name":"Off-Grid Systems"},{"id":3030,"name":"Panel Mounting & Racking"},{"id":3026,"name":"Residential Solar PV"},{"id":3033,"name":"Solar Maintenance & Cleaning"}],"274":[{"id":3034,"name":"Bar Cutting & Bending"},{"id":3036,"name":"Column & Wall Steel"},{"id":3035,"name":"Footing & Ground Beam Cages"},{"id":3038,"name":"Mesh Laying"},{"id":3040,"name":"Post-Tension Assist"},{"id":3041,"name":"Precast & Retaining Steel"},{"id":3037,"name":"Suspended Slab Steel"},{"id":3039,"name":"Tying & Ligatures"}],"275":[{"id":3049,"name":"Dangerous Goods Handling"},{"id":3044,"name":"Inventory & Stock Take"},{"id":3048,"name":"Order Picker"},{"id":3047,"name":"Pallet Jack & Walkie Stacker"},{"id":3043,"name":"Pick & Pack"},{"id":3046,"name":"Racking & Storage"},{"id":3042,"name":"Receiving & Dispatch"},{"id":3050,"name":"Returns & Quarantine"},{"id":3045,"name":"RF Scanning"}],"276":[{"id":3052,"name":"Leading Hand \/ Crew Lead"},{"id":3057,"name":"Plan & Spec Reading"},{"id":3053,"name":"Programming & Scheduling"},{"id":3056,"name":"Quality & ITPs"},{"id":3058,"name":"Site Diaries & Reporting"},{"id":3051,"name":"Site Supervision"},{"id":3054,"name":"Subcontractor Coordination"},{"id":3055,"name":"Toolbox Talks & WHS"}],"278":[{"id":3080,"name":"Balcony & Deck Membranes"},{"id":3070,"name":"Bathrooms & Kitchens"},{"id":3079,"name":"Below-Ground & Basement Waterproofing"},{"id":3078,"name":"External & Outdoor"},{"id":3068,"name":"Floor & Wall Tiling"},{"id":3076,"name":"Grouting & Sealing"},{"id":3072,"name":"Large Format & Porcelain"},{"id":3073,"name":"Natural Stone & Mosaic"},{"id":3071,"name":"Pool Tiling"},{"id":3075,"name":"Screeding"},{"id":3074,"name":"Substrate Prep & Levelling"},{"id":3077,"name":"Tile Removal"},{"id":3069,"name":"Waterproofing (Wet Areas)"}],"279":[{"id":3082,"name":"Lane Closures"},{"id":3085,"name":"Pedestrian Management"},{"id":3088,"name":"Site Vehicle Escort"},{"id":3081,"name":"Stop\/Slow Operation"},{"id":3087,"name":"TMA Spotting"},{"id":3084,"name":"Traffic Guidance Scheme (TGS)"},{"id":3089,"name":"Traffic Management Design (TGS \/ TMP)"},{"id":3083,"name":"Traffic Signs & Cones Setup"},{"id":3086,"name":"VMS & Lighting Setup"}],"284":[{"id":3130,"name":"Earthmover \/ OTR Tyres"},{"id":3128,"name":"Light & Commercial Tyres"},{"id":3134,"name":"Mine Site Field Service"},{"id":3129,"name":"Truck & Heavy Vehicle Tyres"},{"id":3131,"name":"Tyre Handler Operation"},{"id":3133,"name":"Tyre Repairs"},{"id":3132,"name":"Wheel Alignment & Balancing"}],"280":[{"id":3093,"name":"Automotive Surface Prep & Sanding"},{"id":3091,"name":"Colour Matching"},{"id":3096,"name":"Custom Paint & Graphics"},{"id":3094,"name":"Cut & Polish \/ Buffing"},{"id":3097,"name":"Fleet & Heavy Vehicle"},{"id":3095,"name":"Primer & Undercoat"},{"id":3090,"name":"Spray Booth Painting"},{"id":3092,"name":"Two-Pack & Clear Coat"}],"281":[{"id":3104,"name":"Canopies & Tonneau Covers"},{"id":3100,"name":"Carpet & Flooring"},{"id":3101,"name":"Custom Seat Fabrication"},{"id":3099,"name":"Headlining & Roof"},{"id":3102,"name":"Leather & Vinyl"},{"id":3103,"name":"Marine & Caravan Trimming"},{"id":3098,"name":"Seat Upholstery & Repair"},{"id":3106,"name":"Stitching & Sewing"},{"id":3105,"name":"Sunroof & Seals"}],"282":[{"id":3114,"name":"Asbestos"},{"id":3108,"name":"Building & Construction Waste"},{"id":3110,"name":"Concrete \/ Brick \/ Hard Fill"},{"id":3115,"name":"E-Waste"},{"id":3117,"name":"Furniture & Appliances"},{"id":3107,"name":"General & Household Waste"},{"id":3109,"name":"Green Waste"},{"id":3113,"name":"Hazardous \/ Chemical"},{"id":3116,"name":"Liquid Waste & Pump-Out"},{"id":3112,"name":"Metals"},{"id":3118,"name":"Skip Bin Hire"},{"id":3111,"name":"Soil & Dirt"}],"283":[{"id":3126,"name":"Emergency Planning"},{"id":3125,"name":"Hazardous Substances Management"},{"id":3121,"name":"Incident Investigation"},{"id":3124,"name":"Permit to Work Systems"},{"id":3120,"name":"Risk Assessments, JSAs & SWMS"},{"id":3122,"name":"Safety Audits & Inspections"},{"id":3119,"name":"Site Inductions"},{"id":3123,"name":"Toolbox Talks & WHS"},{"id":3127,"name":"WHS Compliance & Reporting"}]},"cards":[{"id":1,"name":"White Card","category":"General \/ Safety"},{"id":2,"name":"Working at Heights","category":"General \/ Safety"},{"id":3,"name":"Confined Space Entry","category":"General \/ Safety"},{"id":4,"name":"Gas Test Atmospheres","category":"General \/ Safety"},{"id":5,"name":"First Aid","category":"General \/ Safety"},{"id":6,"name":"CPR","category":"General \/ Safety"},{"id":7,"name":"LF \u2014 Forklift","category":"High Risk"},{"id":8,"name":"DG \u2014 Dogging","category":"High Risk"},{"id":9,"name":"RB \u2014 Basic Rigging","category":"High Risk"},{"id":10,"name":"SB \u2014 Basic Scaffolding","category":"High Risk"},{"id":11,"name":"WP \u2014 Boom EWP \u226511m","category":"High Risk"},{"id":12,"name":"CV \u2014 Vehicle Loading Crane","category":"High Risk"},{"id":13,"name":"C \u2014 Car","category":"Driver"},{"id":14,"name":"LR \u2014 Light Rigid","category":"Driver"},{"id":15,"name":"MR \u2014 Medium Rigid","category":"Driver"},{"id":16,"name":"HR \u2014 Heavy Rigid","category":"Driver"},{"id":17,"name":"HC \u2014 Heavy Combination","category":"Driver"},{"id":18,"name":"EWP under 11m","category":"Plant & Equipment"},{"id":19,"name":"Scissor Lift","category":"Plant & Equipment"},{"id":20,"name":"Telehandler","category":"Plant & Equipment"},{"id":21,"name":"Excavator","category":"Plant & Equipment"},{"id":22,"name":"Skid Steer \/ Bobcat","category":"Plant & Equipment"},{"id":23,"name":"Rope Access \u2014 Level 1","category":"Specialist"},{"id":24,"name":"Police Clearance","category":"Checks \/ Clearances"},{"id":25,"name":"Working with Children Check (WWCC)","category":"Checks \/ Clearances"}]};
+  var PSP = {"industries":[{"id":1,"name":"Residential"},{"id":2,"name":"Commercial"},{"id":3,"name":"Industrial"},{"id":4,"name":"Maintenance"},{"id":5,"name":"Mining & Resources"},{"id":6,"name":"Oil & Gas"},{"id":7,"name":"Transport & Logistics"},{"id":8,"name":"Civil & Infrastructure"},{"id":9,"name":"Automotive \/ Mechanical"},{"id":10,"name":"Insurance Work"},{"id":11,"name":"Events & Festivals"},{"id":12,"name":"Emergency Call out"}],"trades":[{"id":211,"name":"Abrasive Blaster \/ Industrial Coater","industry_id":36},{"id":212,"name":"Arborist \/ Tree Services","industry_id":36},{"id":213,"name":"Asbestos Removalist","industry_id":36},{"id":214,"name":"Auto Electrician","industry_id":36},{"id":215,"name":"Boilermaker \/ Welder \/ Fabricator","industry_id":36},{"id":216,"name":"Bricklayer \/ Stonemason","industry_id":36},{"id":217,"name":"Cabinet Maker","industry_id":36},{"id":218,"name":"Carpenter \/ Joiner","industry_id":36},{"id":219,"name":"Cladding \/ Facade Installer","industry_id":36},{"id":220,"name":"Cleaner","industry_id":36},{"id":221,"name":"Communications \/ Data Technician","industry_id":36},{"id":285,"name":"Concrete Sawing & Drilling Operator","industry_id":36},{"id":222,"name":"Concreter","industry_id":36},{"id":223,"name":"Crane Operator","industry_id":36},{"id":224,"name":"Delivery Driver \/ Courier","industry_id":36},{"id":225,"name":"Demolition Worker","industry_id":36},{"id":226,"name":"Dogman \/ Rigger","industry_id":36},{"id":227,"name":"Door \/ Window Installer","industry_id":36},{"id":228,"name":"Driller (Exploration \/ Water Bore \/ Geotech)","industry_id":36},{"id":229,"name":"Electrician","industry_id":36},{"id":230,"name":"Fencer","industry_id":36},{"id":231,"name":"Festival \/ Events Crew","industry_id":36},{"id":232,"name":"Fire Protection Technician","industry_id":36},{"id":233,"name":"First Aid \/ Site Medic","industry_id":36},{"id":234,"name":"Fitter & Turner","industry_id":36},{"id":235,"name":"Flooring Installer","industry_id":36},{"id":236,"name":"Forklift Operator","industry_id":36},{"id":237,"name":"Formworker","industry_id":36},{"id":238,"name":"Garage \/ Shed Installer","industry_id":36},{"id":239,"name":"Gardener \/ Groundskeeper","industry_id":36},{"id":240,"name":"Gas Fitter","industry_id":36},{"id":210,"name":"General","industry_id":36},{"id":241,"name":"General Builder","industry_id":36},{"id":242,"name":"Glazier","industry_id":36},{"id":243,"name":"Gyprocker \/ Plasterer","industry_id":36},{"id":244,"name":"Handyperson \/ Property Maintenance","industry_id":36},{"id":245,"name":"Heavy Diesel Mechanic \/ Fitter","industry_id":36},{"id":246,"name":"Heavy Vehicle \/ Truck Driver","industry_id":36},{"id":247,"name":"HVAC \/ Refrigeration Technician","industry_id":36},{"id":248,"name":"Industrial Pipefitter","industry_id":36},{"id":249,"name":"Instrument \/ E&I Technician","industry_id":36},{"id":250,"name":"Insulation Installer","industry_id":36},{"id":251,"name":"Insurance Restoration Worker","industry_id":36},{"id":252,"name":"Labourer \/ Trades Assistant","industry_id":36},{"id":253,"name":"Landscaper","industry_id":36},{"id":254,"name":"Light Vehicle Mechanic","industry_id":36},{"id":255,"name":"Lineworker \/ Powerline","industry_id":36},{"id":256,"name":"Locksmith","industry_id":36},{"id":257,"name":"Mechanical Fitter","industry_id":36},{"id":258,"name":"Mobile Plant Mechanic","industry_id":36},{"id":259,"name":"Painter \/ Decorator","industry_id":36},{"id":260,"name":"Panel Beater","industry_id":36},{"id":261,"name":"Pest Control Technician","industry_id":36},{"id":286,"name":"Piling Rig Operator (Civil Foundations)","industry_id":36},{"id":262,"name":"Pipelayer \/ Drainage Worker","industry_id":36},{"id":263,"name":"Plant \/ Machinery Operator","industry_id":36},{"id":264,"name":"Plumber \/ Drainer","industry_id":36},{"id":265,"name":"Road \/ Asphalt Worker","industry_id":36},{"id":266,"name":"Roof Plumber","industry_id":36},{"id":267,"name":"Roofer (Tile \/ Metal)","industry_id":36},{"id":268,"name":"Rope Access Technician","industry_id":36},{"id":269,"name":"Scaffolder","industry_id":36},{"id":270,"name":"Security \/ Crowd Control","industry_id":36},{"id":271,"name":"Security Systems Technician","industry_id":36},{"id":277,"name":"Setout \/ Survey Technician","industry_id":36},{"id":272,"name":"Shop Fitter","industry_id":36},{"id":273,"name":"Solar Installer","industry_id":36},{"id":274,"name":"Steel Fixer","industry_id":36},{"id":275,"name":"Storeperson \/ Warehouse Worker","industry_id":36},{"id":276,"name":"Supervisor \/ Foreman \/ Leading Hand","industry_id":36},{"id":278,"name":"Tiler \/ Waterproofer","industry_id":36},{"id":279,"name":"Traffic Controller","industry_id":36},{"id":284,"name":"Tyre Fitter (Mining, Heavy Fleet & Commercial)","industry_id":36},{"id":280,"name":"Vehicle Painter","industry_id":36},{"id":281,"name":"Vehicle Trimmer","industry_id":36},{"id":282,"name":"Waste Removal \/ Skip Bins","industry_id":36},{"id":283,"name":"WHS \/ Safety Officer","industry_id":36}],"skills":{"211":[{"id":2410,"name":"Abrasive Blasting"},{"id":2413,"name":"Airless Spray Application"},{"id":2414,"name":"Coating Inspection (DFT)"},{"id":2417,"name":"Containment & Encapsulation"},{"id":2415,"name":"Galvanising Repair"},{"id":2411,"name":"Hydro \/ Water Blasting"},{"id":2412,"name":"Protective & Industrial Coatings"},{"id":2416,"name":"Tank & Vessel Linings"}],"212":[{"id":2421,"name":"Climbing & Rigging"},{"id":2424,"name":"Green Waste & Chipping"},{"id":2426,"name":"Palm & Hedge Work"},{"id":2422,"name":"Powerline Clearance"},{"id":2419,"name":"Pruning & Lopping"},{"id":2423,"name":"Storm & Emergency Make-Safe"},{"id":2420,"name":"Stump Grinding"},{"id":2425,"name":"Tree Health & Risk Assessment"},{"id":2418,"name":"Tree Removal & Felling"}],"213":[{"id":2432,"name":"Asbestos Waste Disposal & Transport"},{"id":2431,"name":"Decontamination & Air Monitoring"},{"id":2430,"name":"Enclosure & Containment"},{"id":2428,"name":"Friable (Class A) Removal"},{"id":2427,"name":"Non-Friable (Class B) Sheeting & Eaves"},{"id":2429,"name":"Roof & Sheeting Removal"}],"214":[{"id":2438,"name":"Accessories & Fitouts"},{"id":2436,"name":"Auto Air Conditioning"},{"id":2434,"name":"Battery & Charging Systems"},{"id":2443,"name":"Caravan & RV Electrical"},{"id":2435,"name":"Fault Finding & Diagnostics"},{"id":2441,"name":"Heavy Vehicle Electrical (24V)"},{"id":2442,"name":"Marine Electrical"},{"id":2440,"name":"Mine-Spec Fitouts"},{"id":2444,"name":"Mobile Plant & Machinery Electrical"},{"id":2437,"name":"Security & Alarm Systems"},{"id":2439,"name":"Solar & Dual Battery"},{"id":2445,"name":"Trailer Brakes & Anderson Plugs"},{"id":2433,"name":"Wiring & Rewiring"}],"215":[{"id":2456,"name":"Aluminium & Stainless"},{"id":2457,"name":"Blueprint Reading"},{"id":2453,"name":"Cutting & Gouging"},{"id":2449,"name":"Flux-Cored Welding (FCAW)"},{"id":2455,"name":"Hardfacing & Wear Plate"},{"id":2446,"name":"MIG Welding"},{"id":2451,"name":"Pipe Welding & Spooling"},{"id":2452,"name":"Pressure \/ Coded Welding"},{"id":2454,"name":"Steel Erection & Install"},{"id":2448,"name":"Stick \/ Arc Welding"},{"id":2450,"name":"Structural Steel Fabrication"},{"id":2447,"name":"TIG Welding"},{"id":2458,"name":"Weld Inspection & NDT"}],"216":[{"id":2460,"name":"Blockwork"},{"id":2464,"name":"Chimneys & Fireplaces"},{"id":2466,"name":"Decorative & Feature Work"},{"id":2459,"name":"Face & Common Brickwork"},{"id":2463,"name":"Paving & Hardscaping"},{"id":2465,"name":"Restoration & Repointing"},{"id":2462,"name":"Retaining Walls"},{"id":2461,"name":"Stonemasonry"}],"217":[{"id":2470,"name":"Benchtops (Laminate\/Stone\/Timber)"},{"id":2472,"name":"CNC & Machining"},{"id":2474,"name":"Custom & Architectural Joinery"},{"id":2473,"name":"Flat Pack & Install"},{"id":2467,"name":"Kitchens"},{"id":2475,"name":"Restoration & Repair"},{"id":2471,"name":"Shopfitting & Commercial Joinery"},{"id":2468,"name":"Vanities & Bathrooms"},{"id":2469,"name":"Wardrobes & Storage"}],"218":[{"id":2481,"name":"Cladding & Eaves"},{"id":2479,"name":"Decks & Pergolas"},{"id":2480,"name":"Doors & Windows"},{"id":2487,"name":"Fencing & Gates"},{"id":2483,"name":"Formwork"},{"id":2476,"name":"Framing (1st Fix)"},{"id":2485,"name":"Heritage & Restoration"},{"id":2477,"name":"Lock-Up & Fit-Out (2nd Fix)"},{"id":2486,"name":"Plan Reading"},{"id":2484,"name":"Renovations & Alterations"},{"id":2478,"name":"Roof Trusses"},{"id":2482,"name":"Stairs & Handrails"}],"219":[{"id":2494,"name":"Brackets & Subframes"},{"id":2495,"name":"Facade Repairs"},{"id":2488,"name":"Fibre Cement Cladding"},{"id":2491,"name":"Insulated Panels"},{"id":2489,"name":"Metal & Composite Panels"},{"id":2493,"name":"Render & EIFS Systems"},{"id":2490,"name":"Timber Cladding"},{"id":2492,"name":"Weatherboards"}],"220":[{"id":2497,"name":"Bond \/ End-of-Lease"},{"id":2498,"name":"Builders \/ Post-Construction"},{"id":2499,"name":"Carpet & Floor Care"},{"id":2496,"name":"General \/ Routine Cleaning"},{"id":2502,"name":"Kitchen & Bathroom Deep Clean"},{"id":2501,"name":"Pressure Washing"},{"id":2504,"name":"Sanitisation & Infection Control"},{"id":2503,"name":"Waste & Bin Servicing"},{"id":2500,"name":"Window Cleaning"}],"221":[{"id":2507,"name":"Coaxial & MATV"},{"id":2505,"name":"Data Cabling (Cat6\/6A)"},{"id":2506,"name":"Fibre Optic Splicing"},{"id":2512,"name":"Intercom & Audio"},{"id":2513,"name":"Intercoms"},{"id":2508,"name":"NBN Lead-In & Relocations"},{"id":2510,"name":"Networking & Patching"},{"id":2509,"name":"Phone & VoIP (PABX)"},{"id":2515,"name":"Server Rack Fitout"},{"id":2514,"name":"Testing & Certification"},{"id":2511,"name":"Wi-Fi & Access Points"}],"285":[{"id":3139,"name":"Concrete Scanning (GPR)"},{"id":3137,"name":"Core Drilling"},{"id":3136,"name":"Floor & Road Sawing"},{"id":3135,"name":"Wall Sawing"},{"id":3138,"name":"Wire Sawing"}],"222":[{"id":2529,"name":"Concrete Grinding & Polishing"},{"id":2527,"name":"Concrete Pumping & Placing"},{"id":2521,"name":"Decorative (Exposed\/Coloured\/Stamped)"},{"id":2517,"name":"Driveways & Paths"},{"id":2523,"name":"Edge Forms & Formwork"},{"id":2522,"name":"Finishing & Sealing"},{"id":2516,"name":"House Slabs & Footings"},{"id":2518,"name":"Kerb & Guttering"},{"id":2524,"name":"Mesh Laying"},{"id":2526,"name":"Pools"},{"id":2528,"name":"Retaining Walls"},{"id":2525,"name":"Roads & Carparks"},{"id":2519,"name":"Suspended Slabs & Multi-Storey"},{"id":2520,"name":"Tilt-Up & Precast"}],"223":[{"id":2536,"name":"Bridge & Gantry Crane"},{"id":2540,"name":"Crane Setup & Rigging"},{"id":2532,"name":"Crawler Crane"},{"id":2537,"name":"Load Chart & Lift Planning"},{"id":2531,"name":"Mobile \/ Slewing Crane"},{"id":2533,"name":"Non-Slewing Mobile Crane (Franna)"},{"id":2535,"name":"Personnel & Materials Hoist"},{"id":2538,"name":"Precast & Steel Placement"},{"id":2539,"name":"Tandem & Blind Lifts"},{"id":2530,"name":"Tower Crane"},{"id":2534,"name":"Vehicle Loading Crane (Hiab)"}],"224":[{"id":2545,"name":"Express \/ Hot-Shot"},{"id":2548,"name":"Fragile & Furniture Freight"},{"id":2542,"name":"Light Rigid (LR) Truck"},{"id":2547,"name":"Load Restraint"},{"id":2543,"name":"Medium Rigid (MR) Truck"},{"id":2544,"name":"Multi-Drop Runs"},{"id":2546,"name":"Tail-Lift & Pallet Handling"},{"id":2541,"name":"Van \/ Ute Deliveries"}],"225":[{"id":2552,"name":"Concrete Cutting & Core Drilling"},{"id":2550,"name":"Interior Strip-Out"},{"id":2551,"name":"Jackhammering & Breaking"},{"id":2553,"name":"Salvage & Material Recovery"},{"id":2554,"name":"Site Clearing & Debris Sorting"},{"id":2549,"name":"Structural Demolition"},{"id":2555,"name":"Temporary Propping"}],"226":[{"id":2563,"name":"Building Hoist & Mast Climber Erection"},{"id":2560,"name":"Chain Blocks & Winches"},{"id":2557,"name":"Crane Signalling"},{"id":2559,"name":"Precast Panel Erection"},{"id":2562,"name":"Rigging Gear Setup"},{"id":2561,"name":"Safety Netting & Platforms"},{"id":2556,"name":"Slinging & Load Rigging"},{"id":2558,"name":"Structural Steel Erection"}],"227":[{"id":2566,"name":"Aluminium Windows & Doors"},{"id":2574,"name":"Automatic Doors"},{"id":2572,"name":"Blinds & Shutters"},{"id":2565,"name":"Door Hanging & Install"},{"id":2568,"name":"Fire & Security Doors"},{"id":2570,"name":"Flyscreens & Seals"},{"id":2573,"name":"Garage & Roller Doors"},{"id":2569,"name":"Locks & Hardware"},{"id":2571,"name":"Repairs & Servicing"},{"id":2567,"name":"Sliding & Bi-Fold"},{"id":2564,"name":"Window Installation"}],"228":[{"id":2578,"name":"Drill Offsiding"},{"id":2575,"name":"Exploration Drilling (RC\/Diamond)"},{"id":2577,"name":"Geotechnical Drilling"},{"id":2576,"name":"Water Bore Drilling"}],"229":[{"id":2586,"name":"Controls, Automation & PLC"},{"id":2580,"name":"Data Cabling (Cat6\/6A)"},{"id":2579,"name":"Domestic Rough-In & Fit-Off"},{"id":2584,"name":"EV Chargers"},{"id":2581,"name":"Fault Finding, Testing & Maintenance"},{"id":2592,"name":"Generator Connections"},{"id":2589,"name":"Hardwired Smoke Alarms"},{"id":2593,"name":"Hazardous Areas (Ex)"},{"id":2587,"name":"High Voltage"},{"id":2591,"name":"Instrumentation (E&I)"},{"id":2585,"name":"Lighting & Power"},{"id":2588,"name":"Security, CCTV & Access Systems"},{"id":2583,"name":"Solar PV & Battery Systems"},{"id":2582,"name":"Switchboards, Mains & RCDs"},{"id":2590,"name":"Test & Tag"}],"230":[{"id":2600,"name":"Brick \/ Stone \/ Masonry Fencing"},{"id":2596,"name":"Chainwire & Security"},{"id":2595,"name":"Colorbond & Metal Fencing"},{"id":2603,"name":"Electric Fencing"},{"id":2599,"name":"Gates & Automation"},{"id":2597,"name":"Pool & Safety Fencing"},{"id":2601,"name":"Privacy Screens"},{"id":2598,"name":"Rural & Farm Fencing"},{"id":2602,"name":"Temporary Fencing"},{"id":2594,"name":"Timber Fencing"}],"231":[{"id":2614,"name":"Access & Disability Ramps"},{"id":2613,"name":"Event Waste & Recycling"},{"id":2607,"name":"Fencing & Crowd Barriers"},{"id":2606,"name":"Grandstands & Seating"},{"id":2609,"name":"Lighting Rig"},{"id":2605,"name":"Marquees & Tents"},{"id":2611,"name":"Portable Toilets & Amenities"},{"id":2608,"name":"Power & Generators"},{"id":2616,"name":"Signage & Branding"},{"id":2612,"name":"Site Set-Up & Pack-Down"},{"id":2604,"name":"Stage Building"},{"id":2615,"name":"Temporary Flooring & Decking"},{"id":2610,"name":"Truss & Rigging"}],"232":[{"id":2621,"name":"Emergency & Exit Lighting"},{"id":2620,"name":"Extinguishers & Fire Blankets"},{"id":2619,"name":"Fire Alarm & Detection"},{"id":2623,"name":"Fire Doors Inspection"},{"id":2618,"name":"Fire Hydrants & Hose Reels"},{"id":2624,"name":"Fire Pump Testing"},{"id":2622,"name":"Passive Fire & Penetration Sealing"},{"id":2625,"name":"Routine Testing & Certification"},{"id":2617,"name":"Sprinkler Systems"}],"233":[{"id":2628,"name":"Confined Space Rescue"},{"id":2632,"name":"Drug & Alcohol Testing"},{"id":2633,"name":"Emergency Response Team (ERT)"},{"id":2627,"name":"Event Medical Standby"},{"id":2630,"name":"Injury Management & Reporting"},{"id":2629,"name":"Low Voltage Rescue"},{"id":2631,"name":"Mental Health First Aid"},{"id":2626,"name":"Site First Aid Officer"}],"234":[{"id":2642,"name":"Bushing & Keyway Work"},{"id":2635,"name":"CNC Machining (Lathe \/ Mill)"},{"id":2634,"name":"Manual Lathe Machining"},{"id":2636,"name":"Milling"},{"id":2637,"name":"Precision Boring & Reaming"},{"id":2641,"name":"Reverse Engineering"},{"id":2640,"name":"Shaft & Spindle Repair"},{"id":2639,"name":"Surface Grinding"},{"id":2638,"name":"Thread Cutting"}],"235":[{"id":2645,"name":"Carpet Laying"},{"id":2651,"name":"Concrete Grinding & Polishing"},{"id":2647,"name":"Floor Prep & Levelling"},{"id":2646,"name":"Floor Sanding & Polishing"},{"id":2649,"name":"Old Floor Removal"},{"id":2650,"name":"Parquetry"},{"id":2648,"name":"Screeds & Underlay"},{"id":2643,"name":"Timber Flooring"},{"id":2644,"name":"Vinyl & Hybrid"}],"236":[{"id":2656,"name":"Container Unloading"},{"id":2652,"name":"Counterbalance Forklift"},{"id":2659,"name":"Freight & Palletising"},{"id":2653,"name":"High Reach Forklift"},{"id":2654,"name":"Order Picker"},{"id":2657,"name":"Pick & Pack"},{"id":2655,"name":"Racking & Storage"},{"id":2658,"name":"Stock Take & Inventory"},{"id":2660,"name":"Yard & Warehouse Operation"}],"237":[{"id":2663,"name":"Beam & Shutter Forms"},{"id":2662,"name":"Column & Wall Forms"},{"id":2664,"name":"Doka \/ Peri Systems"},{"id":2665,"name":"Falsework & Shoring"},{"id":2661,"name":"Slab & Deck Formwork"},{"id":2667,"name":"Stripping & Levelling"},{"id":2666,"name":"Tilt-up & Precast Beds"}],"238":[{"id":2669,"name":"Carports"},{"id":2671,"name":"Colorbond Sheeting"},{"id":2674,"name":"Gutters & Flashings"},{"id":2668,"name":"Kit Shed Assembly"},{"id":2675,"name":"Mezzanine Framing"},{"id":2673,"name":"PA Doors & Windows"},{"id":2672,"name":"Roller & Motorised Doors"},{"id":2670,"name":"Steel Frame Erection"},{"id":2676,"name":"Supply & Design"}],"239":[{"id":2679,"name":"Garden Clean-Ups"},{"id":2683,"name":"Green Waste Removal"},{"id":2678,"name":"Hedge & Pruning"},{"id":2682,"name":"Irrigation Repair"},{"id":2677,"name":"Lawn Mowing & Edging"},{"id":2681,"name":"Mulching & Fertilising"},{"id":2684,"name":"Ride-On & Equipment Operation"},{"id":2680,"name":"Weed & Pest Spraying"}],"240":[{"id":2686,"name":"Appliance Installation"},{"id":2692,"name":"Commercial Kitchen Gas"},{"id":2691,"name":"Compliance & Certification"},{"id":2690,"name":"Flue & Venting"},{"id":2688,"name":"Gas Leak Detection & Repair"},{"id":2685,"name":"Gas Rough-In & Fit-Off"},{"id":2687,"name":"Hot Water (Gas)"},{"id":2689,"name":"LPG & Cylinders"}],"210":[{"id":2409,"name":"I can drive a manual car"},{"id":2408,"name":"I can reverse a trailer"}],"241":[{"id":2702,"name":"Council Approvals & Certification"},{"id":2698,"name":"Decks & Outdoor Structures"},{"id":2699,"name":"Defect Rectification"},{"id":2694,"name":"Extensions & Additions"},{"id":2696,"name":"Granny Flats & Dual Occupancy"},{"id":2700,"name":"Heritage Restoration"},{"id":2697,"name":"Multi-Storey"},{"id":2693,"name":"New Home Construction"},{"id":2701,"name":"Project Management & Supervision"},{"id":2695,"name":"Renovations (Kitchen\/Bathroom)"}],"242":[{"id":2713,"name":"Aluminium Frame Fabrication"},{"id":2708,"name":"Curtain Wall & Structural Glazing"},{"id":2709,"name":"Double Glazing"},{"id":2712,"name":"Emergency Board-Up"},{"id":2705,"name":"Glass Balustrades & Pool Fencing"},{"id":2710,"name":"Glass Cutting"},{"id":2707,"name":"Shopfronts & Commercial Glazing"},{"id":2704,"name":"Shower Screens"},{"id":2706,"name":"Splashbacks & Mirrors"},{"id":2711,"name":"Tinting & Film"},{"id":2703,"name":"Window & Door Glass Replacement"}],"243":[{"id":2716,"name":"Cornice Installation"},{"id":2722,"name":"Decorative & Level 5 Finish"},{"id":2720,"name":"Fire-Rated Systems"},{"id":2715,"name":"Flushing & Finishing (Set)"},{"id":2719,"name":"Insulation & Soundproofing"},{"id":2718,"name":"Metal Stud Partitions"},{"id":2721,"name":"Patching & Repair"},{"id":2714,"name":"Sheet Hanging (Fix)"},{"id":2717,"name":"Suspended Ceilings"},{"id":2723,"name":"Wet Area & Villaboard"}],"244":[{"id":2737,"name":"Appliance & Fixture Replacement"},{"id":2735,"name":"End-of-Lease Make-Good"},{"id":2729,"name":"Fence & Gate Repairs"},{"id":2728,"name":"Flat Pack Assembly"},{"id":2730,"name":"Gutter Cleaning"},{"id":2725,"name":"Minor Carpentry"},{"id":2726,"name":"Minor Plumbing"},{"id":2724,"name":"Odd Jobs & General Repairs"},{"id":2727,"name":"Painting Touch-Ups"},{"id":2734,"name":"Patching & Repair"},{"id":2733,"name":"Pressure Washing"},{"id":2738,"name":"Smoke Alarm Compliance (Battery \/ Interconnect Checks)"},{"id":2731,"name":"Tiling & Grout Repair"},{"id":2736,"name":"Vacancy Turnaround"},{"id":2732,"name":"Wall Mounting & Hanging"}],"245":[{"id":2742,"name":"Air Brakes"},{"id":2743,"name":"Electrical (24V)"},{"id":2744,"name":"Emissions (DPF\/SCR)"},{"id":2739,"name":"Engine Diagnostics & Overhaul"},{"id":2745,"name":"Field Service & Breakdowns"},{"id":2749,"name":"Heavy Vehicle Inspections"},{"id":2741,"name":"Hydraulics"},{"id":2746,"name":"Preventative Maintenance"},{"id":2747,"name":"Track & Undercarriage"},{"id":2740,"name":"Transmission & Diff"},{"id":2748,"name":"Welding Repairs"}],"246":[{"id":2755,"name":"Agitator (Concrete)"},{"id":2758,"name":"Bulk Haulage"},{"id":2757,"name":"Dangerous Goods (DG)"},{"id":2756,"name":"Float \/ Low Loader"},{"id":2762,"name":"General Freight \/ Tautliner"},{"id":2761,"name":"Hooklift \/ Skip Truck"},{"id":2759,"name":"Load Restraint & Tarping"},{"id":2765,"name":"Pilot \/ Escort Vehicle"},{"id":2763,"name":"Refrigerated Freight"},{"id":2752,"name":"Rigid \/ Bogie Tipper"},{"id":2751,"name":"Road Train \/ Multi-Combination"},{"id":2750,"name":"Semi-Trailer"},{"id":2754,"name":"Side Tipper"},{"id":2766,"name":"Tanker (Fuel \/ Liquid)"},{"id":2753,"name":"Truck & Dog"},{"id":2764,"name":"Vehicle Loading Crane (Hiab)"},{"id":2760,"name":"Water Cart"}],"247":[{"id":2770,"name":"Chilled Water Systems"},{"id":2769,"name":"Commercial Refrigeration & Coolrooms"},{"id":2774,"name":"Controls & Automation"},{"id":2768,"name":"Ducted Air Conditioning"},{"id":2773,"name":"Gas Charging & Recovery"},{"id":2772,"name":"HVAC Fault Finding & Diagnostics"},{"id":2775,"name":"HVAC Servicing & Repairs"},{"id":2776,"name":"Hydronic Heating"},{"id":2767,"name":"Split System Install & Service"},{"id":2771,"name":"Ventilation & Ductwork"}],"248":[{"id":2779,"name":"Flanged Joints & Torquing"},{"id":2780,"name":"Hydrotesting"},{"id":2783,"name":"Isometric Drawing Reading"},{"id":2777,"name":"Pipe Fabrication & Spooling"},{"id":2778,"name":"Pipe Install & Supports"},{"id":2782,"name":"Process & Plant Pipework"},{"id":2784,"name":"Shutdown & Turnaround Work"},{"id":2781,"name":"Valve Installation"}],"249":[{"id":2791,"name":"Cable Termination & Glanding"},{"id":2790,"name":"Control Valves"},{"id":2786,"name":"Field Instrument Installation"},{"id":2789,"name":"Hazardous Areas (Ex)"},{"id":2785,"name":"Instrument Calibration"},{"id":2792,"name":"Instrument Fault Finding"},{"id":2787,"name":"Loop Checks & Commissioning"},{"id":2788,"name":"PLC & SCADA"}],"250":[{"id":2798,"name":"Acoustic Insulation"},{"id":2796,"name":"Blow-In \/ Loose Fill"},{"id":2793,"name":"Ceiling Batts"},{"id":2800,"name":"Insulation Removal"},{"id":2799,"name":"Pipe & Industrial Lagging"},{"id":2795,"name":"Sarking & Wall Wrap"},{"id":2797,"name":"Spray Foam Insulation"},{"id":2794,"name":"Wall & Underfloor Insulation"}],"251":[{"id":2806,"name":"Contents Restoration"},{"id":2808,"name":"Defect Rectification"},{"id":2802,"name":"Fire Damage Restoration"},{"id":2801,"name":"Make Safe & Emergency"},{"id":2805,"name":"Mould Remediation"},{"id":2807,"name":"Scope & Quoting"},{"id":2804,"name":"Storm & Impact Repairs"},{"id":2803,"name":"Water Damage Restoration"}],"252":[{"id":2812,"name":"Civil, Drainage & Earthworks Labour"},{"id":2813,"name":"Concreting Assistance"},{"id":2815,"name":"Demolition & Strip-Out"},{"id":2814,"name":"Formwork & Steel Fixing Assistance"},{"id":2809,"name":"General Labouring & Site Housekeeping"},{"id":2820,"name":"Hydro \/ Water Blasting"},{"id":2816,"name":"Landscaping Labour"},{"id":2819,"name":"Level & Laser"},{"id":2810,"name":"Material Handling"},{"id":2818,"name":"Scaffold Assist"},{"id":2811,"name":"Trades Assisting"},{"id":2817,"name":"Waste Handling"}],"253":[{"id":2831,"name":"Artificial Turf"},{"id":2829,"name":"Design"},{"id":2826,"name":"Earth Shaping & Levelling"},{"id":2828,"name":"Garden Lighting"},{"id":2825,"name":"Irrigation"},{"id":2830,"name":"Maintenance"},{"id":2823,"name":"Paving & Hardscaping"},{"id":2824,"name":"Retaining Walls"},{"id":2821,"name":"Soft Landscaping (Planting\/Gardens)"},{"id":2822,"name":"Turf & Lawns"},{"id":2827,"name":"Water Features & Ponds"}],"254":[{"id":2840,"name":"Auto Electrical Diagnostics"},{"id":2834,"name":"Brakes"},{"id":2836,"name":"Clutch & Driveline"},{"id":2837,"name":"Cooling Systems"},{"id":2833,"name":"Engine Diagnostics & Repair"},{"id":2841,"name":"EV & Hybrid"},{"id":2832,"name":"Logbook Servicing"},{"id":2839,"name":"Roadworthy & Inspections"},{"id":2835,"name":"Suspension & Steering"},{"id":2838,"name":"Tyres & Wheels"}],"255":[{"id":2849,"name":"EWP & Bucket Truck Operation"},{"id":2845,"name":"Live Line Work (LV\/HV)"},{"id":2842,"name":"Overhead Line Construction"},{"id":2843,"name":"Pole Installation & Replacement"},{"id":2847,"name":"Service Connections"},{"id":2846,"name":"Street Lighting"},{"id":2848,"name":"Substation Assist"},{"id":2844,"name":"Underground Cable Laying & Jointing"},{"id":2850,"name":"Vegetation Clearance"}],"256":[{"id":2855,"name":"Automotive Keys"},{"id":2857,"name":"Digital & Smart Locks"},{"id":2859,"name":"Door Hardware & Repair"},{"id":2853,"name":"Emergency Lockout"},{"id":2854,"name":"Key Cutting"},{"id":2851,"name":"Lock Installation & Repair"},{"id":2852,"name":"Rekeying & Master Keying"},{"id":2856,"name":"Safes"},{"id":2858,"name":"Security Hardware"}],"257":[{"id":2862,"name":"Bearings & Seals"},{"id":2867,"name":"Breakdown Repairs"},{"id":2863,"name":"Conveyor Systems"},{"id":2868,"name":"Fixed Plant Preventative Maintenance"},{"id":2861,"name":"Gearbox & Drives"},{"id":2864,"name":"Hydraulics & Pneumatics"},{"id":2865,"name":"Industrial Pipefitting"},{"id":2860,"name":"Pump Overhauls"},{"id":2866,"name":"Shaft Alignment"},{"id":2869,"name":"Shutdown & Turnaround Work"},{"id":2870,"name":"Valves"}],"258":[{"id":2871,"name":"Engine Diagnostics"},{"id":2875,"name":"Field Breakdowns"},{"id":2873,"name":"Final Drives & Transmission"},{"id":2872,"name":"Hydraulics"},{"id":2877,"name":"Machine Calibration"},{"id":2879,"name":"Pins, Bushes & GET"},{"id":2876,"name":"Preventative Servicing"},{"id":2874,"name":"Track & Undercarriage"},{"id":2878,"name":"Welding & Fabrication Repairs"}],"259":[{"id":2885,"name":"Epoxy & Floor Coatings"},{"id":2881,"name":"Exterior Painting"},{"id":2880,"name":"Interior Painting"},{"id":2888,"name":"Line Marking"},{"id":2884,"name":"Protective & Industrial Coatings"},{"id":2889,"name":"Roof Painting"},{"id":2882,"name":"Spray Painting"},{"id":2883,"name":"Texture & Decorative Coatings"},{"id":2887,"name":"Timber Staining & Varnish"},{"id":2886,"name":"Wallpaper Hanging"}],"260":[{"id":2894,"name":"Bog & Body Filling"},{"id":2892,"name":"Chassis & Frame Straightening"},{"id":2891,"name":"Dent & Hail Repair (incl. Paintless)"},{"id":2895,"name":"Fibreglass & Plastic Repair"},{"id":2897,"name":"Heavy Vehicle Panels"},{"id":2890,"name":"Panel Replacement"},{"id":2893,"name":"Rust & Cut-Out Repair"},{"id":2896,"name":"Welding (Panel\/Spot)"}],"261":[{"id":2902,"name":"Bird Control & Proofing"},{"id":2906,"name":"Eco-Friendly Treatments"},{"id":2903,"name":"Fumigation"},{"id":2900,"name":"General Pest (Ants\/Cockroaches\/Spiders)"},{"id":2904,"name":"Possum & Wildlife Removal"},{"id":2905,"name":"Pre-Construction Barriers"},{"id":2901,"name":"Rodent Control"},{"id":2899,"name":"Termite Barriers & Reticulation"},{"id":2898,"name":"Termite Inspections & Treatment"}],"286":[{"id":3141,"name":"CFA & Bored Piling"},{"id":3143,"name":"Driven Piling"},{"id":3144,"name":"Piling Hand \/ Offsider"},{"id":3140,"name":"Piling Rig Operation"},{"id":3142,"name":"Screw Piling"}],"262":[{"id":2912,"name":"Backfill & Compaction"},{"id":2913,"name":"Live Connections"},{"id":2910,"name":"Manholes & Pits"},{"id":2909,"name":"Poly Pipe Electrofusion"},{"id":2908,"name":"Pressure Main Laying"},{"id":2907,"name":"Sewer & Stormwater Pipe Laying"},{"id":2914,"name":"Testing & Inspection"},{"id":2911,"name":"Trenching & Shoring"}],"263":[{"id":2922,"name":"Articulated Dump Truck"},{"id":2918,"name":"Backhoe"},{"id":2932,"name":"Concrete Boom Pump"},{"id":2920,"name":"Dozer"},{"id":2915,"name":"Excavator"},{"id":2928,"name":"Final Trim & Levelling"},{"id":2917,"name":"Front End Loader"},{"id":2929,"name":"GPS \/ Laser Guidance"},{"id":2921,"name":"Grader"},{"id":2931,"name":"Land Clearing"},{"id":2923,"name":"Rigid Haul Truck (Mining)"},{"id":2930,"name":"Rock Breaking"},{"id":2919,"name":"Roller \/ Compaction"},{"id":2926,"name":"Scraper"},{"id":2916,"name":"Skid Steer \/ Bobcat"},{"id":2925,"name":"Telehandler"},{"id":2927,"name":"Trencher"},{"id":2933,"name":"Vacuum \/ Hydro Excavation"},{"id":2924,"name":"Water Cart"}],"264":[{"id":2942,"name":"Backflow & Testing"},{"id":2936,"name":"Blocked Drains & CCTV"},{"id":2940,"name":"Drainage & Stormwater"},{"id":2944,"name":"Fire Services"},{"id":2938,"name":"Gas Fitting"},{"id":2937,"name":"Hot Water"},{"id":2935,"name":"Plumbing Maintenance & Repairs"},{"id":2945,"name":"Rainwater & Sustainable"},{"id":2939,"name":"Roof Plumbing"},{"id":2934,"name":"Rough-In & Fit-Off"},{"id":2941,"name":"Sewer & Sanitary"},{"id":2943,"name":"Water Supply & Mains"}],"265":[{"id":2947,"name":"Asphalt Compaction"},{"id":2946,"name":"Asphalt Laying & Screeding"},{"id":2950,"name":"Crack Sealing"},{"id":2953,"name":"Kerbing & Edging"},{"id":2952,"name":"Line Marking"},{"id":2948,"name":"Pothole Patching & Repair"},{"id":2949,"name":"Profiling \/ Cold Planing"},{"id":2951,"name":"Road Surface Prep"},{"id":2954,"name":"Traffic Signs & Cones Setup"}],"266":[{"id":2958,"name":"Box Gutters & Sumps"},{"id":2957,"name":"Flashings & Cappings"},{"id":2956,"name":"Gutters & Downpipes"},{"id":2955,"name":"Metal Roofing (Colorbond)"},{"id":2962,"name":"Rainwater Harvesting"},{"id":2960,"name":"Re-Roof & Restoration"},{"id":2959,"name":"Roof Repairs & Leak Tracing"},{"id":2961,"name":"Roof Ventilation & Skylights"},{"id":2965,"name":"Sarking & Insulation"},{"id":2966,"name":"Skylights"},{"id":2964,"name":"Tile Roofing"},{"id":2963,"name":"Waterproofing & Insulation"}],"267":[{"id":2973,"name":"Box Gutters & Sumps"},{"id":2971,"name":"Flashings & Cappings"},{"id":2972,"name":"Gutters & Downpipes"},{"id":2968,"name":"Metal Roofing (Colorbond)"},{"id":2969,"name":"Re-Roof & Restoration"},{"id":2976,"name":"Roof Cleaning & Painting"},{"id":2970,"name":"Roof Repairs & Leak Tracing"},{"id":2974,"name":"Sarking & Insulation"},{"id":2975,"name":"Skylights"},{"id":2967,"name":"Tile Roofing"}],"268":[{"id":2977,"name":"Abseiling & Descent"},{"id":2978,"name":"Anchor & Rigging Setup"},{"id":2983,"name":"Concrete Remediation"},{"id":2986,"name":"Confined Space Access"},{"id":2980,"name":"Facade Inspection"},{"id":2981,"name":"High-Rise Window Cleaning"},{"id":2982,"name":"Industrial Painting at Height"},{"id":2985,"name":"NDT & Structural Inspection"},{"id":2979,"name":"Rescue & Retrieval"},{"id":2984,"name":"Sealant & Caulking"}],"269":[{"id":2991,"name":"Birdcage Scaffolding"},{"id":2992,"name":"Cantilever & Hung Scaffolds"},{"id":2996,"name":"Dismantling & Stripping"},{"id":2998,"name":"Gin Wheels & Small Materials Hoists"},{"id":2994,"name":"Handrails & Fall Protection"},{"id":2987,"name":"Kwikstage Scaffolding"},{"id":2990,"name":"Mobile Towers"},{"id":2989,"name":"Ringlock \/ Layher Systems"},{"id":2997,"name":"Shade Cloth & Encapsulation"},{"id":2993,"name":"Swing Stage & Suspended Scaffolds"},{"id":2995,"name":"Tie-Ins & Loading Bays"},{"id":2988,"name":"Tube & Coupler Scaffolding"}],"270":[{"id":3005,"name":"Access & Gate Control"},{"id":3007,"name":"Alarm Response"},{"id":3004,"name":"CCTV Monitoring"},{"id":3003,"name":"Construction Site Security"},{"id":3001,"name":"Crowd Control"},{"id":3008,"name":"Incident Reporting"},{"id":3006,"name":"Loss Prevention"},{"id":3000,"name":"Mobile Patrols"},{"id":2999,"name":"Static Guarding"},{"id":3002,"name":"Venue & Event Security"}],"271":[{"id":3011,"name":"Access Control & Keypads"},{"id":3009,"name":"Alarm Install & Programming"},{"id":3010,"name":"CCTV & IP Cameras"},{"id":3015,"name":"Electronic Locks & Strikes"},{"id":3016,"name":"Fault Finding & Commissioning"},{"id":3012,"name":"Intercoms"},{"id":3013,"name":"Motion & Perimeter Sensors"},{"id":3014,"name":"Networking & Remote Monitoring"}],"277":[{"id":3063,"name":"As-Built Surveys"},{"id":3059,"name":"Construction Setout"},{"id":3064,"name":"Feature & Level Surveys"},{"id":3061,"name":"GPS \/ GNSS Surveying"},{"id":3062,"name":"Level & Laser"},{"id":3065,"name":"Machine Control Models"},{"id":3060,"name":"Total Station"},{"id":3067,"name":"Underground Service Locating"},{"id":3066,"name":"Volume Calculations"}],"272":[{"id":3020,"name":"Counters & Display Joinery"},{"id":3025,"name":"Flooring & Cladding"},{"id":3023,"name":"Glass Showcases & Mirrors"},{"id":3019,"name":"Hospitality & Cafe Fitouts"},{"id":3018,"name":"Office Fitouts"},{"id":3022,"name":"Partitions & Ceilings"},{"id":3017,"name":"Retail Shopfront Fitouts"},{"id":3021,"name":"Shelving & Gondola Systems"},{"id":3024,"name":"Signage"}],"273":[{"id":3028,"name":"Battery Storage"},{"id":3027,"name":"Commercial Solar PV"},{"id":3032,"name":"EV Chargers"},{"id":3029,"name":"Inverter Installation"},{"id":3031,"name":"Off-Grid Systems"},{"id":3030,"name":"Panel Mounting & Racking"},{"id":3026,"name":"Residential Solar PV"},{"id":3033,"name":"Solar Maintenance & Cleaning"}],"274":[{"id":3034,"name":"Bar Cutting & Bending"},{"id":3036,"name":"Column & Wall Steel"},{"id":3035,"name":"Footing & Ground Beam Cages"},{"id":3038,"name":"Mesh Laying"},{"id":3040,"name":"Post-Tension Assist"},{"id":3041,"name":"Precast & Retaining Steel"},{"id":3037,"name":"Suspended Slab Steel"},{"id":3039,"name":"Tying & Ligatures"}],"275":[{"id":3049,"name":"Dangerous Goods Handling"},{"id":3044,"name":"Inventory & Stock Take"},{"id":3048,"name":"Order Picker"},{"id":3047,"name":"Pallet Jack & Walkie Stacker"},{"id":3043,"name":"Pick & Pack"},{"id":3046,"name":"Racking & Storage"},{"id":3042,"name":"Receiving & Dispatch"},{"id":3050,"name":"Returns & Quarantine"},{"id":3045,"name":"RF Scanning"}],"276":[{"id":3052,"name":"Leading Hand \/ Crew Lead"},{"id":3057,"name":"Plan & Spec Reading"},{"id":3053,"name":"Programming & Scheduling"},{"id":3056,"name":"Quality & ITPs"},{"id":3058,"name":"Site Diaries & Reporting"},{"id":3051,"name":"Site Supervision"},{"id":3054,"name":"Subcontractor Coordination"},{"id":3055,"name":"Toolbox Talks & WHS"}],"278":[{"id":3080,"name":"Balcony & Deck Membranes"},{"id":3070,"name":"Bathrooms & Kitchens"},{"id":3079,"name":"Below-Ground & Basement Waterproofing"},{"id":3078,"name":"External & Outdoor"},{"id":3068,"name":"Floor & Wall Tiling"},{"id":3076,"name":"Grouting & Sealing"},{"id":3072,"name":"Large Format & Porcelain"},{"id":3073,"name":"Natural Stone & Mosaic"},{"id":3071,"name":"Pool Tiling"},{"id":3075,"name":"Screeding"},{"id":3074,"name":"Substrate Prep & Levelling"},{"id":3077,"name":"Tile Removal"},{"id":3069,"name":"Waterproofing (Wet Areas)"}],"279":[{"id":3082,"name":"Lane Closures"},{"id":3085,"name":"Pedestrian Management"},{"id":3088,"name":"Site Vehicle Escort"},{"id":3081,"name":"Stop\/Slow Operation"},{"id":3087,"name":"TMA Spotting"},{"id":3084,"name":"Traffic Guidance Scheme (TGS)"},{"id":3089,"name":"Traffic Management Design (TGS \/ TMP)"},{"id":3083,"name":"Traffic Signs & Cones Setup"},{"id":3086,"name":"VMS & Lighting Setup"}],"284":[{"id":3130,"name":"Earthmover \/ OTR Tyres"},{"id":3128,"name":"Light & Commercial Tyres"},{"id":3134,"name":"Mine Site Field Service"},{"id":3129,"name":"Truck & Heavy Vehicle Tyres"},{"id":3131,"name":"Tyre Handler Operation"},{"id":3133,"name":"Tyre Repairs"},{"id":3132,"name":"Wheel Alignment & Balancing"}],"280":[{"id":3093,"name":"Automotive Surface Prep & Sanding"},{"id":3091,"name":"Colour Matching"},{"id":3096,"name":"Custom Paint & Graphics"},{"id":3094,"name":"Cut & Polish \/ Buffing"},{"id":3097,"name":"Fleet & Heavy Vehicle"},{"id":3095,"name":"Primer & Undercoat"},{"id":3090,"name":"Spray Booth Painting"},{"id":3092,"name":"Two-Pack & Clear Coat"}],"281":[{"id":3104,"name":"Canopies & Tonneau Covers"},{"id":3100,"name":"Carpet & Flooring"},{"id":3101,"name":"Custom Seat Fabrication"},{"id":3099,"name":"Headlining & Roof"},{"id":3102,"name":"Leather & Vinyl"},{"id":3103,"name":"Marine & Caravan Trimming"},{"id":3098,"name":"Seat Upholstery & Repair"},{"id":3106,"name":"Stitching & Sewing"},{"id":3105,"name":"Sunroof & Seals"}],"282":[{"id":3114,"name":"Asbestos"},{"id":3108,"name":"Building & Construction Waste"},{"id":3110,"name":"Concrete \/ Brick \/ Hard Fill"},{"id":3115,"name":"E-Waste"},{"id":3117,"name":"Furniture & Appliances"},{"id":3107,"name":"General & Household Waste"},{"id":3109,"name":"Green Waste"},{"id":3113,"name":"Hazardous \/ Chemical"},{"id":3116,"name":"Liquid Waste & Pump-Out"},{"id":3112,"name":"Metals"},{"id":3118,"name":"Skip Bin Hire"},{"id":3111,"name":"Soil & Dirt"}],"283":[{"id":3126,"name":"Emergency Planning"},{"id":3125,"name":"Hazardous Substances Management"},{"id":3121,"name":"Incident Investigation"},{"id":3124,"name":"Permit to Work Systems"},{"id":3120,"name":"Risk Assessments, JSAs & SWMS"},{"id":3122,"name":"Safety Audits & Inspections"},{"id":3119,"name":"Site Inductions"},{"id":3123,"name":"Toolbox Talks & WHS"},{"id":3127,"name":"WHS Compliance & Reporting"}]},"cards":[{"id":1,"name":"White Card","category":"General \/ Safety"},{"id":2,"name":"Working at Heights","category":"General \/ Safety"},{"id":3,"name":"Confined Space Entry","category":"General \/ Safety"},{"id":4,"name":"Gas Test Atmospheres","category":"General \/ Safety"},{"id":5,"name":"First Aid","category":"General \/ Safety"},{"id":6,"name":"CPR","category":"General \/ Safety"},{"id":7,"name":"LF \u2014 Forklift","category":"High Risk"},{"id":8,"name":"DG \u2014 Dogging","category":"High Risk"},{"id":9,"name":"RB \u2014 Basic Rigging","category":"High Risk"},{"id":10,"name":"SB \u2014 Basic Scaffolding","category":"High Risk"},{"id":11,"name":"WP \u2014 Boom EWP \u226511m","category":"High Risk"},{"id":12,"name":"CV \u2014 Vehicle Loading Crane","category":"High Risk"},{"id":13,"name":"C \u2014 Car","category":"Driver"},{"id":14,"name":"LR \u2014 Light Rigid","category":"Driver"},{"id":15,"name":"MR \u2014 Medium Rigid","category":"Driver"},{"id":16,"name":"HR \u2014 Heavy Rigid","category":"Driver"},{"id":17,"name":"HC \u2014 Heavy Combination","category":"Driver"},{"id":18,"name":"EWP under 11m","category":"Plant & Equipment"},{"id":19,"name":"Scissor Lift","category":"Plant & Equipment"},{"id":20,"name":"Telehandler","category":"Plant & Equipment"},{"id":21,"name":"Excavator","category":"Plant & Equipment"},{"id":22,"name":"Skid Steer \/ Bobcat","category":"Plant & Equipment"},{"id":23,"name":"Rope Access \u2014 Level 1","category":"Specialist"},{"id":24,"name":"Police Clearance","category":"Checks \/ Clearances"},{"id":25,"name":"Working with Children Check (WWCC)","category":"Checks \/ Clearances"}]};
 
   /* canonical trades (dedup by name) + industry membership for the accordion */
   var tradeCanon={}, canonName={}, canonInds={};
@@ -2574,7 +2657,7 @@ $(function(){
             <div class="cjv3-sechead">Site Contact &amp; Address</div>
             <div class="form-grid" style="margin-top:16px;">
               <div class="form-field full-width">
-                <label class="field-label">Job Location - Address</label>
+                <label class="field-label">Site Address</label>
                 <input autocomplete="off" placeholder="supplied when agreement made" type="text" name="exact_location" value="" style="width:100%;" />
               </div>
             </div>
@@ -2592,7 +2675,7 @@ $(function(){
 
             </div><!-- /cjv3-secbox -->
 
-            <button type="button" class="cjv3-sheet-done" onclick="window.cjv3MarkDone('Details');window.cjv3Close('Details');">Done</button>
+            <button type="button" class="cjv3-sheet-done" onclick="window.cjv3DetailsDone();">Done</button>
           </div>
         </div>
         <script>
@@ -2616,12 +2699,22 @@ $(function(){
 
                 <div class="ec-fmodal-overlay" id="ecObModal" role="alertdialog" aria-modal="true" aria-labelledby="ecObModalTitle">
           <div class="ec-fmodal" style="border-top-color:#e08600;">
-                      <h3 class="ec-fmodal-title" id="ecObModalTitle" style="font-weight:700;">I will onboard them myself</h3>
+                    <div id="ecObVarEmp" style="display:none;">
+            <h3 class="ec-fmodal-title" id="ecObModalTitleEmp" style="font-weight:700;">I will onboard myself</h3>
+            <div class="ec-fmodal-body" style="max-height:60vh;overflow:auto;">
+              <p style="margin:0 0 10px;"><strong>Onboarding is</strong> verifying and gathering an employee's details before they start &mdash; right-to-work, tax file number, superannuation, bank details and any licences or checks the role needs.</p>
+              <p style="margin:0 0 10px;"><strong>What e-contract does:</strong> we assist with digital document preparation and transmission only. We don't send, collect or store onboarding forms, and we don't provide legal advice. (Digital onboarding &mdash; a standard Commencement Pack &mdash; is coming soon.)</p>
+              <p style="margin:0;"><strong>What you're responsible for (including but not limited to):</strong> all employment onboarding yourself &mdash; TFN, super, bank, right-to-work, WHS and record keeping &mdash; plus Fair Work, NES, award/classification, payroll, tax, superannuation and workers compensation.</p>
+            </div>
+          </div>
+                              <div id="ecObVarSub">
+            <h3 class="ec-fmodal-title" id="ecObModalTitle" style="font-weight:700;">I will onboard them myself</h3>
             <div class="ec-fmodal-body" style="max-height:60vh;overflow:auto;">
               <p style="margin:0 0 10px;"><strong>Onboarding is</strong> verifying and gathering a subcontractor's details before they start &mdash; ABN, insurances, licences, White Card, superannuation, tax and bank details.</p>
               <p style="margin:0 0 10px;"><strong>What e-contract does:</strong> we assist with digital document preparation and transmission only. We don't collect, verify or store onboarding documents, and we don't provide legal advice. (Digital onboarding &mdash; a standard Commencement Pack &mdash; is coming soon.)</p>
               <p style="margin:0;"><strong>What you're responsible for (including but not limited to):</strong> verifying the subcontractor's ABN, insurances, licences, White Card and bank details yourself, and checking your own obligations for workers compensation, long service leave and superannuation (these may apply depending on the engagement and your state). You remain responsible for verifying all information about this subcontractor.</p>
             </div>
+          </div>
                       <button type="button" class="ec-fmodal-btn" id="ecObModalYes" style="background:#e08600;">Yes, I understand</button>
           </div>
         </div>
@@ -2648,6 +2741,15 @@ $(function(){
                         <button type="button" class="ec-fmodal-btn" id="cjv3LeaveModalSave">Save for later</button>
             <button type="button" class="ec-fmodal-btn" id="cjv3LeaveModalDelete" style="background:#fff;color:#374151;border:1px solid #cfcfcf;margin-top:8px;">Delete</button>
             <span class="ec-fmodal-later" id="cjv3LeaveModalCancel">Cancel</span>
+          </div>
+        </div>
+
+                <div class="ec-fmodal-overlay" id="cjv3DetailsAskModal" role="alertdialog" aria-modal="true" aria-labelledby="cjv3DetailsAskTitle">
+          <div class="ec-fmodal" style="border-top-color:#e8281e;">
+            <h3 class="ec-fmodal-title" id="cjv3DetailsAskTitle">Add the rate and job requirements?</h3>
+            <div class="ec-fmodal-body">Workers can see what the job pays and needs. This part is optional.</div>
+            <button type="button" class="ec-fmodal-btn" id="cjv3DetailsAskAdd">Add now</button>
+            <button type="button" class="ec-fmodal-btn" id="cjv3DetailsAskSkip" style="background:#fff;color:#374151;border:1px solid #cfcfcf;margin-top:8px;">Post without</button>
           </div>
         </div>
 
@@ -2802,16 +2904,16 @@ $(function(){
 body.ec-msp-noscroll{ overflow:hidden; }
 
 @media (max-width:560px){
-  /* Phone: box grows to fit the options shown, but is capped at 577px tall so
+  /* Phone: box grows to fit the options shown, but is capped at 577px tall (less on a phone shorter than that) so
      it stays inside the screen with the page still visible behind it. */
   .ec-msp-overlay{ padding:10px; align-items:center; }
-  /* AGREED SPEC (tag popout-final-2026-07-04): 10px margin, 577px max height.
+  /* AGREED SPEC (tag popout-final-2026-07-04): 10px margin; 577px max height. 22 Nov 2026: on a phone shorter than that the cap is the visible screen height less 32px, so the box never runs off screen.
      max-width is the ONLY change (Rob 2026-08-07, "still wider than the
      screen"): 100% resolves against the PAGE, so if anything on the page is
      wider than the phone the fixed overlay stretches with it and the modal
      follows. 100vw is the SCREEN, so the modal can never exceed it -- minus
      the same 10px margin each side. Height and margin untouched. */
-  .ec-msp{ max-width:calc(100vw - 20px); max-height:577px; border-radius:14px; }
+  .ec-msp{ max-width:calc(100vw - 20px); max-height:577px; max-height:min(577px, calc(100vh - 32px)); max-height:min(577px, calc(100dvh - 32px)); border-radius:14px; }
 }
 </style>
 <script type="text/javascript">
@@ -3042,9 +3144,15 @@ body.ec-msp-noscroll{ overflow:hidden; }
     if (!ov) { return; }
     ov.className = 'cjv3-ov';
     document.body.className = document.body.className.replace(/\s*cjv3-modal-open/g, '');
+    if (name === 'When' && typeof window.ecUrgPromptIfPending === 'function') { window.ecUrgPromptIfPending(); } // F10
+    if (typeof window.cjv3RefreshPostActions === 'function') { window.cjv3RefreshPostActions(); }
   };
   $(document).on('click', '.cjv3-ov', function(e){
-    if (e.target === this) { this.className = 'cjv3-ov'; document.body.className = document.body.className.replace(/\s*cjv3-modal-open/g, ''); }
+    if (e.target === this) {
+      this.className = 'cjv3-ov'; document.body.className = document.body.className.replace(/\s*cjv3-modal-open/g, '');
+      if (this.id === 'cjv3WhenModal' && typeof window.ecUrgPromptIfPending === 'function') { window.ecUrgPromptIfPending(); } // F10
+      if (typeof window.cjv3RefreshPostActions === 'function') { window.cjv3RefreshPostActions(); }
+    }
   });
 
     window.cjv3MarkDone = function(name){
@@ -3075,8 +3183,9 @@ body.ec-msp-noscroll{ overflow:hidden; }
   };
 
     window.cjv3PostNow = function(){
-    var essentialsOk = (typeof window.cjv3ValidateRequired === 'function') ? window.cjv3ValidateRequired(true, true, true) : true;
-    if (!essentialsOk) {
+    var hirePath = false; /* hire path: full check (incl. onboarding), and the Send button is shown even if something is missing */
+    var essentialsOk = (typeof window.cjv3ValidateRequired === 'function') ? window.cjv3ValidateRequired(true, true, !hirePath) : true;
+    if (!essentialsOk && !hirePath) {
       if (typeof window.cjv3ShowIncomplete === 'function') { window.cjv3ShowIncomplete('post'); }
       return;
     }
@@ -3096,6 +3205,13 @@ body.ec-msp-noscroll{ overflow:hidden; }
       if (typeof window.ecUrgRenderCards === 'function') { window.ecUrgRenderCards(); }
       var urgOk = (typeof window.cjv3ValidateRequired === 'function') ? window.cjv3ValidateRequired(true, true) : true;
       if (urgOk && typeof window.cjv3SetPostActionsVisible === 'function') { window.cjv3SetPostActionsVisible(true); }
+    }
+    if (hirePath) {
+      if (typeof window.cjv3SetPostActionsVisible === 'function') { window.cjv3SetPostActionsVisible(true); }
+      if (!essentialsOk) {
+        if (typeof window.cjv3ShowIncomplete === 'function') { window.cjv3ShowIncomplete('post'); }
+        return;
+      }
     }
     if (howto.scrollIntoView) { howto.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   };
@@ -3451,6 +3567,57 @@ body.ec-msp-noscroll{ overflow:hidden; }
       if (postBad) { ok = false; }
     }
 
+        var $qPrice = $('input[name="quote_price"]');
+    if ($qPrice.length && !$qPrice.first().prop('disabled')) {
+      var qOn = !skipOnboarding;
+      var qChecks = [
+        ['quote_date_required', 'Please choose Fixed Date or Flexible Dates for the quote.'],
+        ['quote_price', 'Please choose Fixed Price or Charge Up for the quote.'],
+        ['quote_materials', 'Please choose who supplies the materials.']
+      ];
+      for (var qi = 0; qi < qChecks.length; qi++) {
+        var $qr = $('input[name="' + qChecks[qi][0] + '"]');
+        var qBad = qOn && $qr.filter(':checked').length === 0;
+        cjv3FieldInvalid($qr.first().closest('.form-radio-group'), qBad, qChecks[qi][1], mark);
+        if (qBad) { ok = false; }
+      }
+      var $qFrom = $('input[name="quote_date_from"]'), $qTo = $('input[name="quote_date_to"]');
+      var qFromBad = qOn && $.trim($qFrom.val()) === '';
+      var qToBad = qOn && $.trim($qTo.val()) === '';
+      cjv3FieldInvalid($qFrom, qFromBad, 'Please add the quote start date.', mark);
+      cjv3FieldInvalid($qTo, qToBad, 'Please add the quote finish date.', mark);
+      if (qFromBad || qToBad) { ok = false; }
+            var qdP = ($('input[name="quote_date"]').val() || '').match(/^(\d{2})-(\d{2})-(\d{4})$/) || ($('input[name="quote_date"]').val() || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      var qfP = ($qFrom.val() || '').match(/^(\d{2})-(\d{2})-(\d{4})$/) || ($qFrom.val() || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      var qOrderBad = false;
+      if (qdP && qfP) {
+        var qdT = qdP[1].length === 4 ? new Date(+qdP[1], +qdP[2] - 1, +qdP[3]) : new Date(+qdP[3], +qdP[2] - 1, +qdP[1]);
+        var qfT = qfP[1].length === 4 ? new Date(+qfP[1], +qfP[2] - 1, +qfP[3]) : new Date(+qfP[3], +qfP[2] - 1, +qfP[1]);
+        qOrderBad = qdT.getTime() >= qfT.getTime();
+      }
+      if (qOrderBad) {
+        cjv3FieldInvalid($qFrom, true, 'Quote due date must be before the quote start date.', mark);
+        if (!dateMissing) { cjv3FieldInvalid($('#cjv3WhenBtn'), true, 'Quote due date must be before the quote start date.', mark); }
+        ok = false;
+      }
+            var qvFrom = $.trim($qFrom.val() || ''), qvTo = $.trim($qTo.val() || '');
+      var qdOk = function(v){
+        var m = v.match(/^(\d{2})-(\d{2})-(\d{4})$/) || v.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) { return null; }
+        var dt = m[1].length === 4 ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(+m[3], +m[2] - 1, +m[1]);
+        return isNaN(dt.getTime()) ? null : dt;
+      };
+      var qFromD = qvFrom === '' ? null : qdOk(qvFrom), qToD = qvTo === '' ? null : qdOk(qvTo);
+      var qFromInvalid = (qvFrom !== '' && !qFromD), qToInvalid = (qvTo !== '' && !qToD);
+      var qRangeBad = !!(qFromD && qToD && qToD.getTime() < qFromD.getTime());
+      cjv3FieldInvalid($qFrom, qFromInvalid, 'Please enter a valid date.', mark);
+      cjv3FieldInvalid($qTo, qToInvalid || qRangeBad, qToInvalid ? 'Please enter a valid date.' : "The finish date can't be before the start date.", mark);
+      if (qFromInvalid || qToInvalid || qRangeBad) {
+        if (!dateMissing) { cjv3FieldInvalid($('#cjv3WhenBtn'), true, qRangeBad ? "The finish date can't be before the start date." : 'Please enter a valid date.', mark); }
+        ok = false;
+      }
+    }
+
         var $rateF = $('input[name="rate[]"]').first();
     if ($rateF.length) {
       var rMin = parseFloat($rateF.attr('min'));
@@ -3465,6 +3632,7 @@ body.ec-msp-noscroll{ overflow:hidden; }
       if (rateBad) { ok = false; }
     }
 
+        
         var $rateE = $('#cjeRate');
     if ($rateE.length) {
       var eMin = parseFloat($rateE.attr('min'));
@@ -3474,6 +3642,7 @@ body.ec-msp-noscroll{ overflow:hidden; }
       if (eBad) { ok = false; }
     }
     
+    if (!mark && !window.cjv3InRefresh && typeof window.cjv3RefreshPostActions === 'function') { window.cjv3RefreshPostActions(); }
     return ok;
   };
 
@@ -3486,6 +3655,74 @@ body.ec-msp-noscroll{ overflow:hidden; }
     }
     if (hint) { hint.style.display = visible ? 'none' : ''; }
   };
+
+    window.cjv3InRefresh = false;
+  window.cjv3RefreshPostActions = function(){
+    if (window.cjv3InRefresh) { return; }
+    var howto = document.getElementById('cjv3Howto');
+    var pa = document.getElementById('cjv3PostActions');
+    if (!howto || !pa || howto.style.display === 'none') { return; }
+    if (false) { window.cjv3SetPostActionsVisible(true); return; }
+    var ok = false;
+    if (window.ecUrgChoice) {
+      window.cjv3InRefresh = true;
+      try { ok = window.cjv3ValidateRequired(false, true); } finally { window.cjv3InRefresh = false; }
+    }
+    window.cjv3SetPostActionsVisible(!!ok);
+  };
+
+    window.cjv3DetailsAsked = false;
+  window.cjv3DetailsPendingBtn = null;
+  function cjv3DetailsHasValue(){
+    var box = document.getElementById('cjv3DetailsModal');
+    if (!box) { return false; }
+    var els = box.querySelectorAll('input, select, textarea');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.disabled || el.name === 'rate_basis' || el.name === 'cje_rate_basis') { continue; }
+            var ap = window.cjv3PrimaryAutoPill;
+      if (ap && el.type === 'hidden' && el.parentNode && el.parentNode.id === 'fw-pick-hidden-' + ap.sec + ap.inst && parseInt(el.value, 10) === ap.id) { continue; }
+      if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked) { return true; } continue; }
+      if (el.tagName === 'SELECT') { if (el.value !== '' && el.value !== '0') { return true; } continue; }
+      if ($.trim(el.value) !== '') { return true; }
+    }
+    return false;
+  }
+  function cjv3DetailsUntouched(){
+    var row = document.getElementById('cjv3RowDetails');
+    var box = document.getElementById('cjv3DetailsModal');
+    if (!row || !box || row.className.indexOf('cjv3-row-done') !== -1) { return false; }
+    return !cjv3DetailsHasValue();
+  }
+  window.cjv3DetailsDone = function(){
+    if (cjv3DetailsHasValue()) { window.cjv3MarkDone('Details'); }
+    else { var row = document.getElementById('cjv3RowDetails'); if (row) { row.className = 'cjv3-row'; } }
+    window.cjv3Close('Details');
+  };
+  window.cjv3MaybeAskDetails = function(btn){
+    if (!false || window.cjv3DetailsAsked) { return false; }
+    if (!cjv3DetailsUntouched()) { return false; }
+    if (!window.cjv3ValidateRequired(false)) { return false; }
+    var m = document.getElementById('cjv3DetailsAskModal');
+    if (!m) { return false; }
+    window.cjv3DetailsPendingBtn = btn;
+    m.className = 'ec-fmodal-overlay ec-fmodal-open';
+    return true;
+  };
+  $('#cjv3DetailsAskAdd').on('click', function(){
+    document.getElementById('cjv3DetailsAskModal').className = 'ec-fmodal-overlay';
+    window.cjv3DetailsPendingBtn = null;
+    /* If this came from the contacts picker, close the picker first: it sits above the Details sheet, so the sheet would open hidden behind it. The ticked contacts stay ticked. */
+    $('.stc-modal.is-open').removeClass('is-open');
+    window.cjv3Open('Details');
+  });
+  $('#cjv3DetailsAskSkip').on('click', function(){
+    document.getElementById('cjv3DetailsAskModal').className = 'ec-fmodal-overlay';
+    window.cjv3DetailsAsked = true;
+    var b = window.cjv3DetailsPendingBtn;
+    window.cjv3DetailsPendingBtn = null;
+    if (b) { b.click(); }
+  });
 
     window.cjv3SaveDraft = function(){
     var form = document.getElementById('cjv3Form');
@@ -3505,6 +3742,7 @@ body.ec-msp-noscroll{ overflow:hidden; }
 
     if (typeof window.cjv3ClearDirty === 'function') { window.cjv3ClearDirty(); }
 
+    if (!window.cjv3LockSubmit()) { return; } /* DP1 29 Nov 2026 */
     form.submit();
   };
 
@@ -3648,6 +3886,7 @@ body.ec-msp-noscroll{ overflow:hidden; }
         var anyBadInDrawer = $('.cjv3-invalid').filter(function(){ return detailsModal.contains(this); }).length > 0;
         if (anyBadInDrawer) { window.cjv3Open('Details'); }
       }
+            $('.cjv3-invalid').closest('.cjv3-secbox').addClass('cjv3-sec-open');
       var howto = document.getElementById('cjv3Howto');
       if (howto && howto.contains($firstBad.get(0)) && howto.style.display === 'none') {
         howto.style.display = '';
@@ -3674,6 +3913,33 @@ body.ec-msp-noscroll{ overflow:hidden; }
     return true;
   };
 
+  /* DP1 29 Nov 2026: ignore a second submit once the first real one is on its way. Called only
+     AFTER cjv3CheckForm() passed (never inside it: the gate chain calls that before its modal,
+     which can be closed). Buttons are greyed with a class, never disabled, so pbtype still posts. */
+  window.cjv3Submitting = false;
+  window.cjv3LockSubmit = function(){
+    if (window.cjv3Submitting) { return false; }
+    window.cjv3Submitting = true;
+    setTimeout(function(){
+      var f = document.getElementById('cjv3Form');
+      if (f) { f.className += ' cjv3-sending'; }
+      var bs = document.querySelectorAll('#ecPublishBtn, .stc-send, #cjv3SaveEditBtn');
+      for (var i = 0; i < bs.length; i++) { bs[i].setAttribute('aria-disabled', 'true'); }
+      var m = document.getElementById('ecPublishMain');
+      if (m) { m.textContent = 'Posting...'; }
+    }, 0);
+    return true;
+  };
+  window.addEventListener('pageshow', function(){
+    if (!window.cjv3Submitting) { return; }
+    window.cjv3Submitting = false;
+    var f = document.getElementById('cjv3Form');
+    if (f) { f.className = f.className.replace(/(^|\s)cjv3-sending(?=\s|$)/g, ''); }
+    var bs = document.querySelectorAll('#ecPublishBtn, .stc-send, #cjv3SaveEditBtn');
+    for (var i = 0; i < bs.length; i++) { bs[i].removeAttribute('aria-disabled'); }
+    if (typeof window.ecUrgSyncPublishBtn === 'function') { window.ecUrgSyncPublishBtn(); }
+  });
+
     document.addEventListener('click', function(event){
     var target = event.target;
     if (!target) { return; }
@@ -3686,6 +3952,11 @@ body.ec-msp-noscroll{ overflow:hidden; }
       cjv3ShowIncomplete('post');
       event.preventDefault();
       event.stopImmediatePropagation();
+      return;
+    }
+    if (btn.id === 'ecPublishBtn' && typeof window.cjv3MaybeAskDetails === 'function' && window.cjv3MaybeAskDetails(btn)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
     }
   }, true);
 
@@ -3696,7 +3967,13 @@ body.ec-msp-noscroll{ overflow:hidden; }
     var btn = target.closest('.stc-send');
     if (!btn) { return; }
     var pick = btn.closest('.stc-modal');
-    if (pick && pick.querySelector('input.stc-case:checked:not(:disabled)')) { return; }
+    if (pick && pick.querySelector('input.stc-case:checked:not(:disabled)')) {
+      if (typeof window.cjv3MaybeAskDetails === 'function' && window.cjv3MaybeAskDetails(btn)) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+      return;
+    }
     event.preventDefault();
     event.stopImmediatePropagation();
     var t = document.getElementById('ecIncompleteModalTitle');
@@ -3710,6 +3987,7 @@ body.ec-msp-noscroll{ overflow:hidden; }
   $('#location_search').on('keyup input', function(){ window.cjv3ValidateRequired(); });
   $('#trade_finder').on('keyup input', function(){ window.cjv3ValidateRequired(); });
   $(document).on('click', '#location_list li, #trade_list li', function(){ window.cjv3ValidateRequired(); });
+    $(document).on('change', 'input[name="quote_date_required"], input[name="quote_price"], input[name="quote_materials"], input[name="quote_date_from"], input[name="quote_date_to"]', function(){ window.cjv3ValidateRequired(); });
   $(document).on('change', '#employee_onboarding_pack, #cjv3_emp_onboarding_pack, #cjv3_cje_onboarding_pack, #quote_onboarding_pack', function(){
     window.cjv3ValidateRequired();
     /* If a Standard/Urgent choice is already made, revealing the post buttons was
@@ -3738,7 +4016,7 @@ body.ec-msp-noscroll{ overflow:hidden; }
             && !($e.hasClass('cjv3-emp-only') && !isPerm) && !($e.hasClass('cjv3-sub-only') && isPerm);
       $e.data('cjOff', !on);
       var disp = on ? ($e.attr('data-cjshow') || '') : 'none';
-      if (on && this.id === 'cjv3Includes' && !(typeof window.ecRateBasisVal === 'function' && window.ecRateBasisVal() !== '')) { disp = 'none'; }
+      if (on && this.id === 'cjv3Includes' && !(typeof window.ecRateBasisVal === 'function' && window.ecRateBasisVal() !== '' && window.ecRateBasisVal() !== 'tbc')) { disp = 'none'; } /* TB1 3 Dec 2026 */
       $e.css('display', disp);
     });
     $els.find('select, input, textarea').each(function(){
@@ -3757,6 +4035,16 @@ body.ec-msp-noscroll{ overflow:hidden; }
   }
   /* Short Term "Who can apply?" (sub | emp | both): runs at the end of every cjv3ApplyType(), so the generic
      enable/disable above has already settled -- this only switches whole sections on/off for Short Term. */
+  /* Short Term Both (Rob 2026-11-07): pick a number on one side and the other side's empty box shows 1 (what it saves as anyway).
+     Put the picked side back to Select and an auto-filled 1 goes back to Select too (= nothing picked on either side). */
+  $(document).on('change', 'select[name="quantity[]"], select[name="cje_quantity[]"]', function(){
+    if (window.cjv3TypeKind !== 'short' || window.cjv3Who !== 'both') { return; }
+    var $other = $(this.name === 'quantity[]' ? 'select[name="cje_quantity[]"]' : 'select[name="quantity[]"]').first();
+    var v = parseInt($(this).val(), 10) || 0, ov = parseInt($other.val(), 10) || 0;
+    $(this).removeData('cjAutoOne');
+    if (v > 0 && ov === 0) { $other.val('1').data('cjAutoOne', 1); }
+    else if (v === 0 && $other.data('cjAutoOne')) { $other.val('0').removeData('cjAutoOne'); }
+  });
   function cjv3ApplyWho(kind, sel){
     var short = (kind === 'short'), who = window.cjv3Who;
     var subOn = !short || who !== 'emp', empOn = short && who !== 'sub';
@@ -3784,7 +4072,7 @@ body.ec-msp-noscroll{ overflow:hidden; }
     } else { $('#cjv3PickBox').append($('#cjv3PickBoth')); }
   }
   $('#cjv3WhoSeg').on('click', '.cjv3-whobtn', function(){
-    $('#cjv3WhoSeg .cjv3-whobtn').removeClass('cjv3-on');
+    $('#cjv3WhoSeg .cjv3-whobtn[data-cjwho]').removeClass('cjv3-on');
     $(this).addClass('cjv3-on');
     window.cjv3Who = $(this).attr('data-cjwho');
     window.cjv3Dirty = true;
@@ -3843,6 +4131,11 @@ body.ec-msp-noscroll{ overflow:hidden; }
       var file = this.files[0];
       if (file && file.size > 2 * 1024 * 1024) {
         $('#quote_files_info').css('color', 'red').text('"' + file.name + '" exceeds 2MB limit.');
+        /* QD3 3 Dec 2026: the site's own pop-up as well, so the message cannot be missed (Rob). Same markup and styles as the header flash pop-up. */
+        var qd3 = $('<div class="ec-fmodal-overlay ec-fmodal-open" role="alertdialog" aria-modal="true"><div class="ec-fmodal"><h3 class="ec-fmodal-title">A document did not upload</h3><div class="ec-fmodal-body"></div><button type="button" class="ec-fmodal-btn">OK</button></div></div>');
+        qd3.find('.ec-fmodal-body').text('"' + file.name + '" is bigger than 2MB. Please choose a smaller file.');
+        qd3.on('click', function(e){ if (e.target === this || $(e.target).hasClass('ec-fmodal-btn')) { qd3.remove(); } });
+        $('body').append(qd3);
         this.value = '';
       } else {
         $('#quote_files_info').text('');
@@ -3851,7 +4144,11 @@ body.ec-msp-noscroll{ overflow:hidden; }
 
     if (typeof CKEDITOR !== 'undefined' && document.getElementById('quote')) {
       CKEDITOR.replace('quote', {
+        disableNativeSpellChecker: false,
         height: 250,
+        /* Rob 2026-11-07: the page disables the quote fields until Quote is picked, so the editor started
+           locked and stayed locked. Always editable; the hidden, disabled textarea still isn't sent for other job types. */
+        on: { instanceReady: function (ev) { ev.editor.setReadOnly(false); } },
         filebrowserBrowseUrl: false,
         filebrowserImageBrowseUrl: false,
         filebrowserUploadUrl: false,
@@ -3862,6 +4159,37 @@ body.ec-msp-noscroll{ overflow:hidden; }
     }
   });
 
+})(window.jQuery);
+</script>
+<script>
+/* Hours: To list only offers times after From (or early-morning next-day times when From is 12pm or later); empty pickers open at 6:00 am. */
+(function($){
+  function tp(v){ var p = String(v).split('.'); return parseInt(p[0], 10) + (parseInt(p[1] || 0, 10) / 60); }
+  function pair(el){ var g = $(el).closest('.form-grid'); return { f: g.find('select.time_from').first(), t: g.find('select.time_to').first() }; }
+  function sync(f, t){
+    if (!f.length || !t.length) { return; }
+    var fv = f.val(), fn = (fv === '' || fv === null) ? -1 : tp(fv);
+    t.find('option').each(function(){
+      if (this.value === '') { return; }
+      var o = $(this), lb = o.data('ecLbl'), tv = tp(this.value), nd = (fn >= 12 && tv < fn && tv < 12); /* evening From + early-morning To = finishes next day */
+      if (lb === undefined) { lb = o.text(); o.data('ecLbl', lb); }
+      this.disabled = (fn >= 0 && tv <= fn && !nd);
+      o.text(nd ? lb + ' (next day)' : lb);
+    });
+    if (t[0].value !== '' && t[0].options[t[0].selectedIndex].disabled) { t.val(''); }
+  }
+  $(document).on('change', 'select.time_from', function(){ var p = pair(this); sync(p.f, p.t); });
+  $(document).on('mousedown touchstart focusin', 'select.time_from, select.time_to', function(){
+    var s = $(this);
+    if (s.data('ecOpened')) { return; }
+    s.data('ecOpened', 1);
+    if (this.value !== '') { return; }
+    if (s.hasClass('time_from')) { s.val('6.0'); var p = pair(this); sync(p.f, p.t); return; }
+    var o = s.find('option').not(':disabled').filter(function(){ return this.value !== ''; }).first();
+    var f = pair(this).f.val();
+    s.val((f === '' || f === null) ? '6.0' : (o.length ? o.val() : '6.0'));
+  });
+  $(function(){ $('select.time_from').each(function(){ var p = pair(this); sync(p.f, p.t); }); });
 })(window.jQuery);
 </script>
 
@@ -4167,6 +4495,9 @@ $(document).ready(function(){
         // Skip links that open in a new tab
         if($(this).attr('target') === '_blank') return;
 
+        // Skip mailto:/sms:/tel: links and file downloads (no page unload follows, loader would stick)
+        if(/^(mailto|sms|tel):/i.test($.trim(href)) || $(this).attr('download') !== undefined) return;
+
         // Allow individual links to opt-out with data-no-loader
         if($(this).data('no-loader')) return;
 
@@ -4215,6 +4546,44 @@ window.addEventListener('pageshow', function(event){
 });
 </script>
 
+
+<!-- Local times: rewrite server (Adelaide) times marked .ec-lt into the viewer's own time zone. Text stays as the fallback. -->
+<script>
+(function(){
+  var D = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function p2(n){ return (n < 10 ? '0' : '') + n; }
+  function fmt(d, key, ts){
+    var h = d.getHours(), mi = d.getMinutes(), now = new Date();
+    if (key === 'hm24') { return p2(h) + ':' + p2(mi); }
+    if (key === 'dmy12') { return p2(d.getDate()) + '-' + p2(d.getMonth() + 1) + '-' + d.getFullYear() + ' ' + p2(h % 12 === 0 ? 12 : h % 12) + ':' + p2(mi) + ' ' + (h < 12 ? 'am' : 'pm'); }
+    if (key === 'chatlist') {
+      var day = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      var yest = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1).getTime();
+      if (day === today) { return p2(h) + ':' + p2(mi); }
+      if (day === yest) { return 'Yesterday'; }
+      if (ts > now.getTime() / 1000 - 6 * 86400) { return D[d.getDay()]; }
+      return d.getDate() + ' ' + M[d.getMonth()];
+    }
+    return null;
+  }
+  window.ecLocalTimes = function(root){
+    try {
+      var els = (root || document).querySelectorAll('.ec-lt[data-ts]');
+      for (var i = 0; i < els.length; i++) {
+        var ts = parseInt(els[i].getAttribute('data-ts'), 10);
+        if (!ts) { continue; }
+        var d = new Date(ts * 1000);
+        if (isNaN(d.getTime())) { continue; }
+        var txt = fmt(d, els[i].getAttribute('data-fmt'), ts);
+        if (txt !== null) { els[i].textContent = txt; }
+      }
+    } catch (e) {}
+  };
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function(){ window.ecLocalTimes(); }); } else { window.ecLocalTimes(); }
+})();
+</script>
 
 <!-- Enable browser-native spellcheck on every free-text textarea that hasn't opted out -->
 <script>

@@ -24,8 +24,8 @@
 <!--link href='http://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' type='text/css'-->
 
 <link href="https://e-contract.com.au/favicon.ico" rel="icon" type="image/x-icon" />
-<link href="https://e-contract.com.au/application/css/front_css/style.css?v=1793371492" rel="stylesheet" type="text/css" /><script type="text/javascript" src="https://e-contract.com.au/application/js/front_js/jquery.min.1.11.0.js" charset="utf-8"></script>
-<!--script src="http://code.jquery.com/jquery-1.11.0.min.js?id=1796421790"></script-->
+<link href="https://e-contract.com.au/application/css/front_css/style.css?v=1796464335" rel="stylesheet" type="text/css" /><script type="text/javascript" src="https://e-contract.com.au/application/js/front_js/jquery.min.1.11.0.js" charset="utf-8"></script>
+<!--script src="http://code.jquery.com/jquery-1.11.0.min.js?id=1796508175"></script-->
 
 <script>
 $( document ).ready(function() {
@@ -69,7 +69,7 @@ $(function(){
 <script>
 /* CSRF: auto-attach token to AJAX POSTs AND form POSTs (security P1; inert until csrf_protection=TRUE) */
 (function(){ if(typeof jQuery==='undefined'){return;} var name='ci_csrf_token';
-  function tok(){ var m=document.cookie.match(/(?:^|; )ci_csrf_token=([^;]+)/); return m?decodeURIComponent(m[1]):'7122835ea3101500aa08360dc1a3a665'; }
+  function tok(){ var m=document.cookie.match(/(?:^|; )ci_csrf_token=([^;]+)/); return m?decodeURIComponent(m[1]):'d283b391ca07648061f6581372c76f95'; }
   jQuery.ajaxSetup({ beforeSend:function(xhr,s){ if((s.type||s.method||'').toUpperCase()==='POST'){ var v=tok();
     if(typeof s.data==='string'){ s.data+=(s.data?'&':'')+name+'='+encodeURIComponent(v); }
     else if(window.FormData && s.data instanceof FormData){ s.data.append(name,v); }
@@ -147,6 +147,8 @@ $(function(){
       .top-nav li.tn-has-dd .tn-dropdown li{display:block;float:none;margin:0;width:auto;}
       .top-nav li.tn-has-dd .tn-dropdown a{display:block;margin:0;padding:9px 14px;border-radius:7px;font-size:14px;font-weight:500;line-height:1.2;color:#222;white-space:nowrap;}
       .top-nav li.tn-has-dd .tn-dropdown a:hover{background:#f6f6f7;}
+      /* Row count badge — same look + counts as the phone sheet's .ec-psheet-dot (Rob 2026-11-07). */
+      .top-nav li.tn-has-dd .tn-dropdown .tn-dd-dot{display:none;float:right;margin-left:14px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff4136;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-sizing:border-box;}
       </style>
       <script>
       (function(){
@@ -970,6 +972,9 @@ $(document).ready(function(){
         // Skip links that open in a new tab
         if($(this).attr('target') === '_blank') return;
 
+        // Skip mailto:/sms:/tel: links and file downloads (no page unload follows, loader would stick)
+        if(/^(mailto|sms|tel):/i.test($.trim(href)) || $(this).attr('download') !== undefined) return;
+
         // Allow individual links to opt-out with data-no-loader
         if($(this).data('no-loader')) return;
 
@@ -1018,6 +1023,44 @@ window.addEventListener('pageshow', function(event){
 });
 </script>
 
+
+<!-- Local times: rewrite server (Adelaide) times marked .ec-lt into the viewer's own time zone. Text stays as the fallback. -->
+<script>
+(function(){
+  var D = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function p2(n){ return (n < 10 ? '0' : '') + n; }
+  function fmt(d, key, ts){
+    var h = d.getHours(), mi = d.getMinutes(), now = new Date();
+    if (key === 'hm24') { return p2(h) + ':' + p2(mi); }
+    if (key === 'dmy12') { return p2(d.getDate()) + '-' + p2(d.getMonth() + 1) + '-' + d.getFullYear() + ' ' + p2(h % 12 === 0 ? 12 : h % 12) + ':' + p2(mi) + ' ' + (h < 12 ? 'am' : 'pm'); }
+    if (key === 'chatlist') {
+      var day = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      var yest = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1).getTime();
+      if (day === today) { return p2(h) + ':' + p2(mi); }
+      if (day === yest) { return 'Yesterday'; }
+      if (ts > now.getTime() / 1000 - 6 * 86400) { return D[d.getDay()]; }
+      return d.getDate() + ' ' + M[d.getMonth()];
+    }
+    return null;
+  }
+  window.ecLocalTimes = function(root){
+    try {
+      var els = (root || document).querySelectorAll('.ec-lt[data-ts]');
+      for (var i = 0; i < els.length; i++) {
+        var ts = parseInt(els[i].getAttribute('data-ts'), 10);
+        if (!ts) { continue; }
+        var d = new Date(ts * 1000);
+        if (isNaN(d.getTime())) { continue; }
+        var txt = fmt(d, els[i].getAttribute('data-fmt'), ts);
+        if (txt !== null) { els[i].textContent = txt; }
+      }
+    } catch (e) {}
+  };
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function(){ window.ecLocalTimes(); }); } else { window.ecLocalTimes(); }
+})();
+</script>
 
 <!-- Enable browser-native spellcheck on every free-text textarea that hasn't opted out -->
 <script>

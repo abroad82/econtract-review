@@ -24,8 +24,8 @@
 <!--link href='http://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' type='text/css'-->
 
 <link href="https://e-contract.com.au/favicon.ico" rel="icon" type="image/x-icon" />
-<link href="https://e-contract.com.au/application/css/front_css/style.css?v=1793371492" rel="stylesheet" type="text/css" /><script type="text/javascript" src="https://e-contract.com.au/application/js/front_js/jquery.min.1.11.0.js" charset="utf-8"></script>
-<!--script src="http://code.jquery.com/jquery-1.11.0.min.js?id=1796421798"></script-->
+<link href="https://e-contract.com.au/application/css/front_css/style.css?v=1796464335" rel="stylesheet" type="text/css" /><script type="text/javascript" src="https://e-contract.com.au/application/js/front_js/jquery.min.1.11.0.js" charset="utf-8"></script>
+<!--script src="http://code.jquery.com/jquery-1.11.0.min.js?id=1796508184"></script-->
 
 <script>
 $( document ).ready(function() {
@@ -69,7 +69,7 @@ $(function(){
 <script>
 /* CSRF: auto-attach token to AJAX POSTs AND form POSTs (security P1; inert until csrf_protection=TRUE) */
 (function(){ if(typeof jQuery==='undefined'){return;} var name='ci_csrf_token';
-  function tok(){ var m=document.cookie.match(/(?:^|; )ci_csrf_token=([^;]+)/); return m?decodeURIComponent(m[1]):'2963d49d98328027a26ffbf2e862fa4a'; }
+  function tok(){ var m=document.cookie.match(/(?:^|; )ci_csrf_token=([^;]+)/); return m?decodeURIComponent(m[1]):'b740a194b247de8645ec172bb6f294ce'; }
   jQuery.ajaxSetup({ beforeSend:function(xhr,s){ if((s.type||s.method||'').toUpperCase()==='POST'){ var v=tok();
     if(typeof s.data==='string'){ s.data+=(s.data?'&':'')+name+'='+encodeURIComponent(v); }
     else if(window.FormData && s.data instanceof FormData){ s.data.append(name,v); }
@@ -147,6 +147,8 @@ $(function(){
       .top-nav li.tn-has-dd .tn-dropdown li{display:block;float:none;margin:0;width:auto;}
       .top-nav li.tn-has-dd .tn-dropdown a{display:block;margin:0;padding:9px 14px;border-radius:7px;font-size:14px;font-weight:500;line-height:1.2;color:#222;white-space:nowrap;}
       .top-nav li.tn-has-dd .tn-dropdown a:hover{background:#f6f6f7;}
+      /* Row count badge — same look + counts as the phone sheet's .ec-psheet-dot (Rob 2026-11-07). */
+      .top-nav li.tn-has-dd .tn-dropdown .tn-dd-dot{display:none;float:right;margin-left:14px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff4136;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-sizing:border-box;}
       </style>
       <script>
       (function(){
@@ -455,7 +457,7 @@ $(function(){
   </div>
   <div class="form-grid" style="margin-top:16px;">
     <div class="form-field full-width">
-      <label class="field-label">Job Location</label>
+      <label class="field-label">Site Address</label>
       <input autocomplete="off" type="text" name="exact_location" placeholder="supplied when agreement made" class="exact_location" />
     </div>
   </div>
@@ -504,8 +506,8 @@ $(function(){
     <div class="form-grid" style="margin-top:16px;">
       <div class="form-field full-width tap-when-field">
   <label class="field-label">When — tap the days you need</label>
-  <div class="tap-startby-note">* First day must be on or before 10 Dec 2026</div>  <label class="tapcal-weekly"><input type="checkbox" id="tapcalWeekly"> Same days every week <span class="tapcal-weekly-hint">(repeats your chosen days for ~3 months)</span></label>
-  <div id="tapcalWrap" class="tapcal" data-preselected='[]' data-today="2026-12-05" data-start-by="2026-12-10" data-no-default="1">
+  <div class="tap-startby-note">* First day must be on or before 11 Dec 2026</div>  <label class="tapcal-weekly"><input type="checkbox" id="tapcalWeekly"> Same days every week <span class="tapcal-weekly-hint">(repeats your chosen days for ~3 months)</span></label>
+  <div id="tapcalWrap" class="tapcal" data-preselected='[]' data-today="2026-12-06" data-start-by="2026-12-11" data-no-default="1">
     <div class="tapcal-head">
       <button type="button" class="tapcal-nav" data-nav="-1" aria-label="Previous month">&#8249;</button>
       <span class="tapcal-title" id="tapcalTitle"></span>
@@ -1398,7 +1400,7 @@ if($('.from_date').val() != '' && $('.to_date').val() != ''){
 
 if($('.time_from').val() != '' && $('.time_to').val() != ''){
 
-	if(parseFloat($('.time_from').val()) > parseFloat($('.time_to').val())){
+	if(parseFloat($('.time_from').val()) >= parseFloat($('.time_to').val()) && !(parseFloat($('.time_from').val()) >= 12 && parseFloat($('.time_to').val()) < 12)){
 
 		$('.time_from').after('<small class="error_signup">To time should be greater than From time.</small>');
 
@@ -1738,6 +1740,37 @@ $(function(){
 });
 
 </script>
+<script>
+/* Hours: To list only offers times after From (or early-morning next-day times when From is 12pm or later); empty pickers open at 6:00 am. */
+(function($){
+  function tp(v){ var p = String(v).split('.'); return parseInt(p[0], 10) + (parseInt(p[1] || 0, 10) / 60); }
+  function pair(el){ var g = $(el).closest('.form-grid'); return { f: g.find('select.time_from').first(), t: g.find('select.time_to').first() }; }
+  function sync(f, t){
+    if (!f.length || !t.length) { return; }
+    var fv = f.val(), fn = (fv === '' || fv === null) ? -1 : tp(fv);
+    t.find('option').each(function(){
+      if (this.value === '') { return; }
+      var o = $(this), lb = o.data('ecLbl'), tv = tp(this.value), nd = (fn >= 12 && tv < fn && tv < 12); /* evening From + early-morning To = finishes next day */
+      if (lb === undefined) { lb = o.text(); o.data('ecLbl', lb); }
+      this.disabled = (fn >= 0 && tv <= fn && !nd);
+      o.text(nd ? lb + ' (next day)' : lb);
+    });
+    if (t[0].value !== '' && t[0].options[t[0].selectedIndex].disabled) { t.val(''); }
+  }
+  $(document).on('change', 'select.time_from', function(){ var p = pair(this); sync(p.f, p.t); });
+  $(document).on('mousedown touchstart focusin', 'select.time_from, select.time_to', function(){
+    var s = $(this);
+    if (s.data('ecOpened')) { return; }
+    s.data('ecOpened', 1);
+    if (this.value !== '') { return; }
+    if (s.hasClass('time_from')) { s.val('6.0'); var p = pair(this); sync(p.f, p.t); return; }
+    var o = s.find('option').not(':disabled').filter(function(){ return this.value !== ''; }).first();
+    var f = pair(this).f.val();
+    s.val((f === '' || f === null) ? '6.0' : (o.length ? o.val() : '6.0'));
+  });
+  $(function(){ $('select.time_from').each(function(){ var p = pair(this); sync(p.f, p.t); }); });
+})(window.jQuery);
+</script>
 <link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css">
 <script src="//code.jquery.com/ui/1.10.4/jquery-ui.js"></script>
 <style>
@@ -1853,16 +1886,16 @@ $(function(){
 body.ec-msp-noscroll{ overflow:hidden; }
 
 @media (max-width:560px){
-  /* Phone: box grows to fit the options shown, but is capped at 577px tall so
+  /* Phone: box grows to fit the options shown, but is capped at 577px tall (less on a phone shorter than that) so
      it stays inside the screen with the page still visible behind it. */
   .ec-msp-overlay{ padding:10px; align-items:center; }
-  /* AGREED SPEC (tag popout-final-2026-07-04): 10px margin, 577px max height.
+  /* AGREED SPEC (tag popout-final-2026-07-04): 10px margin; 577px max height. 22 Nov 2026: on a phone shorter than that the cap is the visible screen height less 32px, so the box never runs off screen.
      max-width is the ONLY change (Rob 2026-08-07, "still wider than the
      screen"): 100% resolves against the PAGE, so if anything on the page is
      wider than the phone the fixed overlay stretches with it and the modal
      follows. 100vw is the SCREEN, so the modal can never exceed it -- minus
      the same 10px margin each side. Height and margin untouched. */
-  .ec-msp{ max-width:calc(100vw - 20px); max-height:577px; border-radius:14px; }
+  .ec-msp{ max-width:calc(100vw - 20px); max-height:577px; max-height:min(577px, calc(100vh - 32px)); max-height:min(577px, calc(100dvh - 32px)); border-radius:14px; }
 }
 </style>
 <script type="text/javascript">
@@ -2353,6 +2386,9 @@ $(document).ready(function(){
         // Skip links that open in a new tab
         if($(this).attr('target') === '_blank') return;
 
+        // Skip mailto:/sms:/tel: links and file downloads (no page unload follows, loader would stick)
+        if(/^(mailto|sms|tel):/i.test($.trim(href)) || $(this).attr('download') !== undefined) return;
+
         // Allow individual links to opt-out with data-no-loader
         if($(this).data('no-loader')) return;
 
@@ -2401,6 +2437,44 @@ window.addEventListener('pageshow', function(event){
 });
 </script>
 
+
+<!-- Local times: rewrite server (Adelaide) times marked .ec-lt into the viewer's own time zone. Text stays as the fallback. -->
+<script>
+(function(){
+  var D = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function p2(n){ return (n < 10 ? '0' : '') + n; }
+  function fmt(d, key, ts){
+    var h = d.getHours(), mi = d.getMinutes(), now = new Date();
+    if (key === 'hm24') { return p2(h) + ':' + p2(mi); }
+    if (key === 'dmy12') { return p2(d.getDate()) + '-' + p2(d.getMonth() + 1) + '-' + d.getFullYear() + ' ' + p2(h % 12 === 0 ? 12 : h % 12) + ':' + p2(mi) + ' ' + (h < 12 ? 'am' : 'pm'); }
+    if (key === 'chatlist') {
+      var day = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      var yest = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1).getTime();
+      if (day === today) { return p2(h) + ':' + p2(mi); }
+      if (day === yest) { return 'Yesterday'; }
+      if (ts > now.getTime() / 1000 - 6 * 86400) { return D[d.getDay()]; }
+      return d.getDate() + ' ' + M[d.getMonth()];
+    }
+    return null;
+  }
+  window.ecLocalTimes = function(root){
+    try {
+      var els = (root || document).querySelectorAll('.ec-lt[data-ts]');
+      for (var i = 0; i < els.length; i++) {
+        var ts = parseInt(els[i].getAttribute('data-ts'), 10);
+        if (!ts) { continue; }
+        var d = new Date(ts * 1000);
+        if (isNaN(d.getTime())) { continue; }
+        var txt = fmt(d, els[i].getAttribute('data-fmt'), ts);
+        if (txt !== null) { els[i].textContent = txt; }
+      }
+    } catch (e) {}
+  };
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function(){ window.ecLocalTimes(); }); } else { window.ecLocalTimes(); }
+})();
+</script>
 
 <!-- Enable browser-native spellcheck on every free-text textarea that hasn't opted out -->
 <script>

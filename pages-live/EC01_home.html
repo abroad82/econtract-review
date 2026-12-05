@@ -24,8 +24,8 @@
 <!--link href='http://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' type='text/css'-->
 
 <link href="https://e-contract.com.au/favicon.ico" rel="icon" type="image/x-icon" />
-<link href="https://e-contract.com.au/application/css/front_css/style.css?v=1793371492" rel="stylesheet" type="text/css" /><script type="text/javascript" src="https://e-contract.com.au/application/js/front_js/jquery.min.1.11.0.js" charset="utf-8"></script>
-<!--script src="http://code.jquery.com/jquery-1.11.0.min.js?id=1796421786"></script-->
+<link href="https://e-contract.com.au/application/css/front_css/style.css?v=1796464335" rel="stylesheet" type="text/css" /><script type="text/javascript" src="https://e-contract.com.au/application/js/front_js/jquery.min.1.11.0.js" charset="utf-8"></script>
+<!--script src="http://code.jquery.com/jquery-1.11.0.min.js?id=1796508172"></script-->
 
 <script>
 $( document ).ready(function() {
@@ -69,7 +69,7 @@ $(function(){
 <script>
 /* CSRF: auto-attach token to AJAX POSTs AND form POSTs (security P1; inert until csrf_protection=TRUE) */
 (function(){ if(typeof jQuery==='undefined'){return;} var name='ci_csrf_token';
-  function tok(){ var m=document.cookie.match(/(?:^|; )ci_csrf_token=([^;]+)/); return m?decodeURIComponent(m[1]):'f88d7046d71b704a2f706fcd616464b2'; }
+  function tok(){ var m=document.cookie.match(/(?:^|; )ci_csrf_token=([^;]+)/); return m?decodeURIComponent(m[1]):'c26339953467bf4f9d67b474d6ca309b'; }
   jQuery.ajaxSetup({ beforeSend:function(xhr,s){ if((s.type||s.method||'').toUpperCase()==='POST'){ var v=tok();
     if(typeof s.data==='string'){ s.data+=(s.data?'&':'')+name+'='+encodeURIComponent(v); }
     else if(window.FormData && s.data instanceof FormData){ s.data.append(name,v); }
@@ -131,6 +131,8 @@ $(function(){
       .top-nav li.tn-has-dd .tn-dropdown li{display:block;float:none;margin:0;width:auto;}
       .top-nav li.tn-has-dd .tn-dropdown a{display:block;margin:0;padding:9px 14px;border-radius:7px;font-size:14px;font-weight:500;line-height:1.2;color:#222;white-space:nowrap;}
       .top-nav li.tn-has-dd .tn-dropdown a:hover{background:#f6f6f7;}
+      /* Row count badge — same look + counts as the phone sheet's .ec-psheet-dot (Rob 2026-11-07). */
+      .top-nav li.tn-has-dd .tn-dropdown .tn-dd-dot{display:none;float:right;margin-left:14px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff4136;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-sizing:border-box;}
       </style>
       <script>
       (function(){
@@ -355,6 +357,13 @@ $(function(){
 .ec-lp .ec-lp-btn-primary:hover{background:#cf2018;transform:translateY(-1px);text-decoration:none;color:#fff;}
 .ec-lp .ec-lp-btn-secondary{background:#fff;color:var(--lp-ink);border-color:var(--lp-border);box-shadow:0 1px 3px rgba(0,0,0,.08);}
 .ec-lp .ec-lp-btn-secondary:hover{background:var(--lp-soft);transform:translateY(-1px);text-decoration:none;color:var(--lp-ink);}
+/* Top two white buttons: red words (Rob 11 Nov) */
+.ec-lp .ec-lp-ctas .ec-lp-btn-secondary,.ec-lp .ec-lp-ctas .ec-lp-btn-secondary:hover{color:var(--lp-red);}
+/* ...soft grey edge with a red glow underneath (Rob 11 Nov, style B) */
+.ec-lp .ec-lp-ctas .ec-lp-btn-secondary,.ec-lp .ec-lp-ctas .ec-lp-btn-secondary:hover{border-color:#e5e7eb;box-shadow:0 2px 4px rgba(0,0,0,.06),0 6px 14px rgba(232,40,30,.14);}
+/* Top buttons look pressable: grey strip under the white ones, dark red strip under the red one (Rob 11 Nov, option C) */
+.ec-lp .ec-lp-ctas .ec-lp-btn-secondary,.ec-lp .ec-lp-ctas .ec-lp-btn-secondary:hover{border-bottom:3px solid #d1d5db;}
+.ec-lp .ec-lp-ctas .ec-lp-btn-primary,.ec-lp .ec-lp-ctas .ec-lp-btn-primary:hover{border-bottom:3px solid #b81d15;box-shadow:0 4px 10px rgba(232,40,30,.25);}
 
 /* hero */
 .ec-lp .ec-lp-hero{padding:64px 0 52px;text-align:center;background:linear-gradient(180deg,var(--lp-soft) 0%,#fff 100%);}
@@ -388,13 +397,11 @@ $(function(){
 /* why switch table */
 .ec-lp .ec-lp-table-sec{padding:54px 0;}
 .ec-lp .ec-lp-tablewrap{overflow-x:auto;border-radius:14px;border:1px solid var(--lp-border);box-shadow:0 4px 10px -2px rgba(0,0,0,.06);}
-.ec-lp table.ec-lp-table{width:100%;border-collapse:collapse;text-align:left;min-width:520px;margin:0;}
+.ec-lp table.ec-lp-table{width:100%;border-collapse:collapse;text-align:left;margin:0;}
 .ec-lp table.ec-lp-table th,.ec-lp table.ec-lp-table td{padding:18px 24px;border-bottom:1px solid var(--lp-border);}
 .ec-lp table.ec-lp-table tr:last-child td{border-bottom:0;}
 .ec-lp table.ec-lp-table th{font-size:1rem;font-weight:800;background:var(--lp-soft);color:var(--lp-ink);}
 .ec-lp table.ec-lp-table th.hl,.ec-lp table.ec-lp-table td.hl{background:var(--lp-red-tint);color:var(--lp-ink);font-weight:700;}
-.ec-lp table.ec-lp-table td.old{color:var(--lp-muted);}
-.ec-lp table.ec-lp-table td.old:before{content:"\2717  ";color:#c0362c;font-weight:700;}
 .ec-lp table.ec-lp-table td.hl:before{content:"\2713  ";color:var(--lp-red);font-weight:800;}
 
 /* dual audience */
@@ -406,8 +413,25 @@ $(function(){
 .ec-lp .ec-lp-card p{color:var(--lp-muted);margin:0 0 22px;font-size:1rem;line-height:1.6;}
 .ec-lp .ec-lp-card .ec-lp-btn{align-self:flex-start;}
 
+/* bottom boxes (Rob 26 Nov 2026 mock): How it works / Looking for work? / Why switch? / Need to hire? */
+.ec-lp .ec-lp-hb{padding:16px 0 30px;}
+.ec-lp .ec-lp-hb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;}
+.ec-lp .ec-lp-hbc{background:#fff;border:1px solid var(--lp-border);border-radius:14px;padding:18px 18px 16px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.ec-lp .ec-lp-hbc h3{font-size:1.08rem;font-weight:700;color:var(--lp-ink);margin:0 0 8px;line-height:1.3;}
+.ec-lp .ec-lp-hbc p{color:#4b5563;font-size:.92rem;line-height:1.45;margin:0 0 12px;}
+.ec-lp .ec-lp-hb-step{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:.95rem;font-weight:600;color:var(--lp-ink);line-height:1.35;}
+.ec-lp .ec-lp-hb-n{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#eef0f2;color:#4b5563;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.ec-lp .ec-lp-hb-tick{position:relative;padding:3px 0 3px 26px;font-size:.95rem;font-weight:600;color:var(--lp-ink);line-height:1.35;}
+.ec-lp .ec-lp-hb-tick:before{content:"\2713";position:absolute;left:3px;top:3px;color:var(--lp-ink);font-weight:700;}
+.ec-lp .ec-lp-hbc .ec-lp-btn{display:block;width:100%;text-align:center;padding:12px 16px;}
+
 /* phone */
 @media(max-width:768px){
+  .ec-lp .ec-lp-hb{padding:12px 0 22px;}
+  .ec-lp .ec-lp-hb-grid{grid-template-columns:1fr;gap:12px;}
+  .ec-lp .ec-lp-hb .ec-lp-wrap{padding:0 14px;}
+  .ec-lp .ec-lp-hbc{padding:16px 16px 14px;}
+  .ec-lp .ec-lp-hb-step,.ec-lp .ec-lp-hb-tick{font-size:.9rem;}
   .ec-lp .ec-lp-hero{padding:44px 0 36px;}
   .ec-lp .ec-lp-h1{font-size:1.8rem;}
   .ec-lp .ec-lp-sub{font-size:1.02rem;}
@@ -440,106 +464,49 @@ $(function(){
   <section class="ec-lp-hero">
     <div class="ec-lp-wrap">
       <span class="ec-lp-badge">Fast &amp; direct hiring</span>
-      <h1 class="ec-lp-h1">Need trades or labour on site fast?<br>Stop the ring-around.</h1>
-      <p class="ec-lp-sub">Post a job in under 5 minutes. Connect with available contractors and workers in your area in minutes &mdash; straight from your phone.</p>
+      <h1 class="ec-lp-h1">Workers on site. Fast.</h1>
+      <p class="ec-lp-sub">Post a job. Locals apply. You pick who turns&nbsp;up.</p>
       <div class="ec-lp-ctas">
         <a href="https://e-contract.com.au/home/find_work" class="ec-lp-btn ec-lp-btn-secondary">Find Work</a>
         <a href="https://e-contract.com.au/home/hire_workers" class="ec-lp-btn ec-lp-btn-secondary">Find Workers</a>
         <a href="https://e-contract.com.au/signup?open=signup" class="ec-lp-btn ec-lp-btn-primary ec-lp-btn-post">Post a Job for <span class="ec-lp-strike ec-lp-strike-btn">$29</span><span class="ec-lp-stamp" aria-hidden="true">Free for now</span></a>
       </div>
-      <p class="ec-lp-free"><span class="ec-lp-strike">$29</span> <b>Free to post right now</b> &mdash; you're an early adopter, so it's on us while we start up.</p>
-      <div class="ec-lp-micro">No agency markups. No lock-in contracts. <b>Full control over who you hire.</b></div>
+      <p class="ec-lp-free"><span class="ec-lp-strike">$29</span> <b>Free right now</b>, early adopter deal.</p>
+      <div class="ec-lp-micro">No agency fees. No lock-ins. <b>You choose who works.</b></div>
     </div>
   </section>
 
   
-  <!-- HOW IT WORKS -->
-  <section class="ec-lp-steps">
-    <div class="ec-lp-wrap">
-      <div class="ec-lp-head">
-        <h2>How it works</h2>
-        <p>Sorted from the ute, in three steps.</p>
+  <!-- BOTTOM BOXES (Rob 26 Nov 2026 mock): four compact boxes replace the old How it works steps, Why switch table and
+       the two wide cards. The two boxes with a button are still trimmed on the logged-in home (hide_boxes), as before. -->
+  <section class="ec-lp-hb">
+    <div class="ec-lp-wrap ec-lp-hb-grid">
+      <div class="ec-lp-hbc">
+        <h3>How it works</h3>
+        <div class="ec-lp-hb-step"><span class="ec-lp-hb-n">1</span>Post in under 5 minutes</div>
+        <div class="ec-lp-hb-step"><span class="ec-lp-hb-n">2</span>Nearby workers get alerted and apply</div>
+        <div class="ec-lp-hb-step"><span class="ec-lp-hb-n">3</span>You pick who turns up</div>
       </div>
-      <div class="ec-lp-steps-grid">
-        <div class="ec-lp-step">
-          <div class="ec-lp-n">1</div>
-          <h3>Post in under 5 mins</h3>
-          <p>Enter the trade, date, rate and location for $29.</p>
-        </div>
-        <div class="ec-lp-step">
-          <div class="ec-lp-n">2</div>
-          <h3>Matched in minutes</h3>
-          <p>Available workers and contractors nearby get alerted and apply directly.</p>
-        </div>
-        <div class="ec-lp-step">
-          <div class="ec-lp-n">3</div>
-          <h3>You pick who turns up</h3>
-          <p>Check their profile and rate, approve them on your phone, get the job done.</p>
-        </div>
+            <div class="ec-lp-hbc">
+        <h3>Looking for work?</h3>
+        <p>Set your trade and rate. Get matched with jobs near you and apply directly.</p>
+        <a href="https://e-contract.com.au/home/find_work" class="ec-lp-btn ec-lp-btn-secondary">Find work near me</a>
       </div>
-    </div>
+            <div class="ec-lp-hbc">
+        <h3>Why switch?</h3>
+        <div class="ec-lp-hb-tick">Under 5 minutes to post</div>
+        <div class="ec-lp-hb-tick">Direct relationship, no markup</div>
+        <div class="ec-lp-hb-tick">You pick exactly who you hire</div>
+        <div class="ec-lp-hb-tick">Local labour from your phone</div>
+      </div>
+            <div class="ec-lp-hbc">
+        <h3>Need to hire?</h3>
+        <p>Workers on site tomorrow. Review verified profiles, agree rates, book direct.</p>
+        <a href="https://e-contract.com.au/signup?open=signup" class="ec-lp-btn ec-lp-btn-primary">Post a job, free</a>
+      </div>
+          </div>
   </section>
 
-  <!-- WHY SWITCH -->
-  <section class="ec-lp-table-sec">
-    <div class="ec-lp-wrap">
-      <div class="ec-lp-head">
-        <h2>Why switch?</h2>
-        <p>A simpler, faster, cheaper way to keep the job moving.</p>
-      </div>
-      <div class="ec-lp-tablewrap">
-        <table class="ec-lp-table">
-          <thead>
-            <tr>
-              <th>The old way</th>
-              <th class="hl">The e-contract way</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="old">2 hours calling mates &amp; begging favours</td>
-              <td class="hl">Under 5 mins to post from your ute</td>
-            </tr>
-            <tr>
-              <td class="old">Paying massive agency markups</td>
-              <td class="hl">Flat $29 job post, direct relationship</td>
-            </tr>
-            <tr>
-              <td class="old">You get sent whoever is free</td>
-              <td class="hl">You pick and choose exactly who you hire</td>
-            </tr>
-            <tr>
-              <td class="old">Waiting days while a job stands still</td>
-              <td class="hl">Connect with ready-to-work labour in minutes</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-    <!-- DUAL AUDIENCE -->
-  <section class="ec-lp-split">
-    <div class="ec-lp-wrap">
-      <div class="ec-lp-cards">
-        <div class="ec-lp-card lead">
-          <div>
-            <h3>Need to hire?</h3>
-            <p>Get workers on site tomorrow for just $29. Review verified profiles, agree on rates, and book direct &mdash; without the agency markup.</p>
-          </div>
-          <a href="https://e-contract.com.au/signup?open=signup" class="ec-lp-btn ec-lp-btn-primary">Post a Job ($29)</a>
-        </div>
-        <div class="ec-lp-card">
-          <div>
-            <h3>Looking for work?</h3>
-            <p>Set your trade, set your rate, and get matched with active jobs near you. Apply directly and take home what you earn &mdash; free.</p>
-          </div>
-          <a href="https://e-contract.com.au/signup?open=signup" class="ec-lp-btn ec-lp-btn-secondary">Create free profile</a>
-        </div>
-      </div>
-    </div>
-  </section>
-  
 </div>
 
  <!---End-content---->
@@ -843,6 +810,9 @@ $(document).ready(function(){
         // Skip links that open in a new tab
         if($(this).attr('target') === '_blank') return;
 
+        // Skip mailto:/sms:/tel: links and file downloads (no page unload follows, loader would stick)
+        if(/^(mailto|sms|tel):/i.test($.trim(href)) || $(this).attr('download') !== undefined) return;
+
         // Allow individual links to opt-out with data-no-loader
         if($(this).data('no-loader')) return;
 
@@ -891,6 +861,44 @@ window.addEventListener('pageshow', function(event){
 });
 </script>
 
+
+<!-- Local times: rewrite server (Adelaide) times marked .ec-lt into the viewer's own time zone. Text stays as the fallback. -->
+<script>
+(function(){
+  var D = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function p2(n){ return (n < 10 ? '0' : '') + n; }
+  function fmt(d, key, ts){
+    var h = d.getHours(), mi = d.getMinutes(), now = new Date();
+    if (key === 'hm24') { return p2(h) + ':' + p2(mi); }
+    if (key === 'dmy12') { return p2(d.getDate()) + '-' + p2(d.getMonth() + 1) + '-' + d.getFullYear() + ' ' + p2(h % 12 === 0 ? 12 : h % 12) + ':' + p2(mi) + ' ' + (h < 12 ? 'am' : 'pm'); }
+    if (key === 'chatlist') {
+      var day = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      var yest = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1).getTime();
+      if (day === today) { return p2(h) + ':' + p2(mi); }
+      if (day === yest) { return 'Yesterday'; }
+      if (ts > now.getTime() / 1000 - 6 * 86400) { return D[d.getDay()]; }
+      return d.getDate() + ' ' + M[d.getMonth()];
+    }
+    return null;
+  }
+  window.ecLocalTimes = function(root){
+    try {
+      var els = (root || document).querySelectorAll('.ec-lt[data-ts]');
+      for (var i = 0; i < els.length; i++) {
+        var ts = parseInt(els[i].getAttribute('data-ts'), 10);
+        if (!ts) { continue; }
+        var d = new Date(ts * 1000);
+        if (isNaN(d.getTime())) { continue; }
+        var txt = fmt(d, els[i].getAttribute('data-fmt'), ts);
+        if (txt !== null) { els[i].textContent = txt; }
+      }
+    } catch (e) {}
+  };
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function(){ window.ecLocalTimes(); }); } else { window.ecLocalTimes(); }
+})();
+</script>
 
 <!-- Enable browser-native spellcheck on every free-text textarea that hasn't opted out -->
 <script>
