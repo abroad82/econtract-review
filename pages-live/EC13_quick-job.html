@@ -25,7 +25,7 @@
 
 <link href="https://e-contract.com.au/favicon.ico" rel="icon" type="image/x-icon" />
 <link href="https://e-contract.com.au/application/css/front_css/style.css?v=1796464335" rel="stylesheet" type="text/css" /><script type="text/javascript" src="https://e-contract.com.au/application/js/front_js/jquery.min.1.11.0.js" charset="utf-8"></script>
-<!--script src="http://code.jquery.com/jquery-1.11.0.min.js?id=1797890579"></script-->
+<!--script src="http://code.jquery.com/jquery-1.11.0.min.js?id=1797976985"></script-->
 
 <script>
 $( document ).ready(function() {
@@ -69,7 +69,7 @@ $(function(){
 <script>
 /* CSRF: auto-attach token to AJAX POSTs AND form POSTs (security P1; inert until csrf_protection=TRUE) */
 (function(){ if(typeof jQuery==='undefined'){return;} var name='ci_csrf_token';
-  function tok(){ var m=document.cookie.match(/(?:^|; )ci_csrf_token=([^;]+)/); return m?decodeURIComponent(m[1]):'6236a8daa514003dc173b7aa94923f4e'; }
+  function tok(){ var m=document.cookie.match(/(?:^|; )ci_csrf_token=([^;]+)/); return m?decodeURIComponent(m[1]):'e800a1ebb8b33344cc1717f56ee44805'; }
   jQuery.ajaxSetup({ beforeSend:function(xhr,s){ if((s.type||s.method||'').toUpperCase()==='POST'){ var v=tok();
     if(typeof s.data==='string'){ s.data+=(s.data?'&':'')+name+'='+encodeURIComponent(v); }
     else if(window.FormData && s.data instanceof FormData){ s.data.append(name,v); }
@@ -506,8 +506,8 @@ $(function(){
     <div class="form-grid" style="margin-top:16px;">
       <div class="form-field full-width tap-when-field">
   <label class="field-label">When — tap the days you need</label>
-  <div class="tap-startby-note">* First day must be on or before 27 Dec 2026</div>  <label class="tapcal-weekly"><input type="checkbox" id="tapcalWeekly"> Same days every week <span class="tapcal-weekly-hint">(repeats your chosen days for ~3 months)</span></label>
-  <div id="tapcalWrap" class="tapcal" data-preselected='[]' data-today="2026-12-22" data-start-by="2026-12-27" data-no-default="1">
+  <div class="tap-startby-note">* First day must be on or before 28 Dec 2026</div>  <label class="tapcal-weekly"><input type="checkbox" id="tapcalWeekly"> Same days every week <span class="tapcal-weekly-hint">(repeats your chosen days for ~3 months)</span></label>
+  <div id="tapcalWrap" class="tapcal" data-preselected='[]' data-today="2026-12-23" data-start-by="2026-12-28" data-no-default="1">
     <div class="tapcal-head">
       <button type="button" class="tapcal-nav" data-nav="-1" aria-label="Previous month">&#8249;</button>
       <span class="tapcal-title" id="tapcalTitle"></span>
